@@ -2,8 +2,12 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>鐵人三國 v3.7 鐵人三國・覺醒霸氣劇情成就</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a0e14">
+<title>鐵人三國 v3.7.1 鐵人三國・手機橫向全螢幕</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:#2b2620;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2e2a24}
@@ -80,6 +84,18 @@ html,body{background:#0a0e14;color:#e8f2f8}
 select.btn{color:#dff4ff}
 input,textarea{background:#0d1828;color:#e8f2f8;border:1px solid #33506e;border-radius:8px}
 a{color:#7fdcff}
+/* 手機橫向全螢幕 */
+html,body{height:100dvh;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0}
+body{display:flex;align-items:center;justify-content:center}
+#wrap{width:min(100vw,177.78dvh);height:min(56.25vw,100dvh);aspect-ratio:auto;flex:none}
+#wrap:fullscreen{width:100vw;height:100dvh}
+.bar{padding-left:max(1.2%,env(safe-area-inset-left));padding-right:max(1.2%,env(safe-area-inset-right))}
+#hint{bottom:max(1.2%,env(safe-area-inset-bottom))}
+@media (orientation:portrait){
+  #rotate{display:flex;position:absolute;inset:0;z-index:30;align-items:center;justify-content:center;
+    background:rgba(6,10,16,.92);color:#ffd75e;font-size:20px;font-weight:900;letter-spacing:.1em;
+    transform:none;left:0;top:0;border-radius:0;white-space:normal;text-align:center;padding:24px}
+}
 </style>
 </head>
 <body>
@@ -98,9 +114,10 @@ a{color:#7fdcff}
   <button class="btn" id="btnSound">音效 開</button>
   <button class="btn" id="btnBgm">音樂 關</button>
   <button class="btn" id="btnHelp">說明</button>
+<button class="btn" id="btnFull">⛶ 全螢幕</button>
   <button class="btn primary" id="btnEnd">結束回合</button>
 </div>
-<div id="rotate">建議將手機橫放遊玩</div>
+<div id="rotate">📱 請將手機橫放<br>《鐵人三國》為橫向全螢幕遊戲</div>
 <div id="info"></div>
 <div id="forecast"></div>
 <div id="hint">點選我方武將開始行動</div>
@@ -1745,6 +1762,19 @@ $("btnEnd").onclick=()=>{
 $("btnSpeed").onclick=()=>{speed=speed===1?2:1;$("btnSpeed").textContent="倍速 "+speed+"×";};
 $("btnSound").onclick=()=>{soundOn=!soundOn;$("btnSound").textContent="音效 "+(soundOn?"開":"關");};
 $("btnHelp").onclick=()=>showHelp();
+async function toggleFullscreen(){
+  try{
+    if(document.fullscreenElement){await document.exitFullscreen();}
+    else{
+      await document.documentElement.requestFullscreen({navigationUI:"hide"}).catch(()=>document.documentElement.requestFullscreen());
+      if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock("landscape").catch(()=>{});
+    }
+  }catch(e){hint("此瀏覽器不支援全螢幕，請橫放手機遊玩");}
+  updateFullBtn();
+}
+function updateFullBtn(){$("btnFull").textContent=document.fullscreenElement?"⛶ 退出全螢幕":"⛶ 全螢幕";}
+$("btnFull").onclick=toggleFullscreen;
+document.addEventListener("fullscreenchange",updateFullBtn);
 $("btnBgm").onclick=()=>toggleBgm();
 
 
