@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>鐵人三國 v3.6 鐵人三國・變身立繪特寫</title>
+<title>鐵人三國 v3.7 鐵人三國・覺醒霸氣劇情成就</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:#2b2620;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2e2a24}
@@ -996,6 +996,9 @@ const FRUITS=[
  {id:"f_phoenix",name:"朱雀果實",sys:"動物系",stage:208,mods:{atk:6,res:5},skill:{name:"朱雀烈焰",kind:"aoeTarget",range:3,mult:1.35,cost:80,desc:"烈焰焚燒目標周圍"},desc:"攻+6抗+5"},
  {id:"f_qilin",name:"麒麟果實",sys:"動物系",stage:6,mods:{atk:5,def:5,res:5},skill:{name:"麒麟祥瑞",kind:"healAll",amount:34,def:3,cost:80,desc:"全軍回復34 HP防+3"},desc:"攻防抗+5"}];
 function fruitById(id){return FRUITS.find(f=>f.id===id)||null;}
+const HAKI={armament:{name:"武裝色霸氣",mods:{atk:5,def:2},desc:"攻+5防+2"},
+ observation:{name:"見聞色霸氣",mods:{eva:12,crit:6},desc:"迴避+12暴擊+6"},
+ conqueror:{name:"霸王色霸氣",mods:{atk:4,def:4,res:4},desc:"攻防抗+4（主君專屬）"}};
 function fruitUnlocked(meta,fruit){return fruit.stage===0||!!(meta&&meta.campaign&&meta.campaign.treasures[fruit.stage])||!!(meta&&meta.fruits&&meta.fruits.includes(fruit.id));}
 function skillIconSrc(unit,sk,i){
   const key=sk.fruit?("skill_fruit_"+(unit.fruitId||"").replace("f_","")):("skill_"+unit.id+"_"+(i+1));
@@ -1012,7 +1015,10 @@ function skillListFor(unit){
   const ult=SKILLS[unit.id]||SKILL_BY_CLASS[unit.cls];
   if(ult)list.push({...ult,cost:100});
   const fruit=unit.fruitId?fruitById(unit.fruitId):null;
-  if(fruit)list.push({...fruit.skill,fruit:true});
+  if(fruit){const sk={...fruit.skill,fruit:true};
+    if(unit.fruitAwakened){if(sk.mult)sk.mult=Math.round((sk.mult+0.3)*100)/100;
+      if(sk.amount)sk.amount+=15;sk.name=sk.name+"・覺醒";}
+    list.push(sk);}
   return list;
 }
 function skillFor(unit){return SKILLS[unit.id]||SKILL_BY_CLASS[unit.cls]||null;}
@@ -1175,7 +1181,7 @@ function defaultMeta(){
     "caocao","xiahoudun","zhangliao_w","guojia","dianwei","xuhuang","xunyu",
     "sunquan","zhouyu","ganning","taishici","lumeng","luxun","daqiao"]);
   ROSTER_IDS.forEach(id=>heroes[id]={lv:BASE_LV[id],exp:0,promos:[],
-    deployed:DEFAULT_DEPLOYED.has(id),treasure:null,mount:null,fruit:null});
+    deployed:DEFAULT_DEPLOYED.has(id),treasure:null,mount:null,fruit:null,haki:null});
   return{v:1,merit:4,gold:300,heroes,
     city:{farm:0,market:0,barracks:0,clinic:0,academy:0},
     buffs:{hpNext:0},stats:{battles:0,wins:0},difficulty:"normal",tutorialDone:false,modes:{endlessBest:0,dailyDate:"",dailyScore:0,dailyBest:0,arenaWins:0,arenaBattles:0},
@@ -1190,8 +1196,12 @@ function loadMeta(){
       if(!m.campaign)m.campaign={cleared:{},ratings:{},branch:{},treasures:{}};
       ROSTER_IDS.forEach(id=>{if(!("treasure" in m.heroes[id]))m.heroes[id].treasure=null;
         if(!("mount" in m.heroes[id]))m.heroes[id].mount=null;
-        if(!("fruit" in m.heroes[id]))m.heroes[id].fruit=null;});
+        if(!("fruit" in m.heroes[id]))m.heroes[id].fruit=null;
+        if(!("haki" in m.heroes[id]))m.heroes[id].haki=null;});
       if(!Array.isArray(m.fruits))m.fruits=[];
+      if(!Array.isArray(m.awakened))m.awakened=[];
+      if(typeof m.shards!=="number")m.shards=0;
+      if(!m.ach)m.ach={};
       if(typeof m.gold!=="number")m.gold=300;
       if(!m.city)m.city={farm:0,market:0,barracks:0,clinic:0,academy:0};
       if(!m.buffs)m.buffs={hpNext:0};
@@ -1222,7 +1232,10 @@ function applyMeta(u){
     if(item&&itemUnlocked(meta,item)){applyItemMods(u,item);u[slot+"Name"]=item.name;}
   });
   const fruit=fruitById(m.fruit);
-  if(fruit&&fruitUnlocked(meta,fruit)){applyItemMods(u,fruit);u.fruitId=fruit.id;u.fruitName=fruit.name;}
+  if(fruit&&fruitUnlocked(meta,fruit)){applyItemMods(u,fruit);u.fruitId=fruit.id;u.fruitName=fruit.name;
+    u.fruitAwakened=(meta.awakened||[]).includes(fruit.id);}
+  const haki=HAKI[m.haki];
+  if(haki&&(m.haki!=="conqueror"||u.lord)){applyItemMods(u,haki);u.hakiName=haki.name;}
   return u;
 }
 function rosterUnits(){
@@ -2001,12 +2014,21 @@ function endGame(win,msg){
   const income=Math.round(stageIncome(meta.city,win)*(DIFFICULTY[meta.difficulty]||DIFFICULTY.normal).incomeMult);
   meta.gold+=income;
   meta.stats.battles++;if(win)meta.stats.wins++;
+  const achNew=[];
+  const grant=(id,name)=>{if(!meta.ach[id]){meta.ach[id]=true;achNew.push(name);meta.merit+=1;}};
+  if(win)grant("first_win","初陣告捷");
+  if(rating==="S")grant("first_s","S評價");
+  if(Object.keys(meta.campaign.cleared).length>=12)grant("shu_done","蜀漢篇通關");
+  if(Object.keys(meta.campaign.cleared).length>=28)grant("all_done","三國全篇通關");
+  if(FRUITS.filter(f=>fruitUnlocked(meta,f)).length>=15)grant("fruit_all","果實全收集");
+  if((meta.awakened||[]).length>=1)grant("awaken1","果實覺醒");
+  if(achNew.length)msg+=`<br>🏆 成就達成：${achNew.join("、")}（功勳+${achNew.length}）`;
   saveMeta();
   const nextStage=nextStageOf(currentStage);
   const hasNext=!!nextStage;
   const campaignDone=win&&!nextStage;
   $("overlay").innerHTML=`<div class="card"><h1>${win?"勝 利":"敗 北"}</h1>
-  <h2>評價 ${rating}</h2><p style="text-align:center">${msg}<br>
+  <h2>評價 ${rating}</h2><p style="text-align:center">${win&&units.find(u=>u.boss)?`「${units.find(u=>u.boss).name}：……想不到，我竟敗於此地！」<br>`:""}${msg}<br>
   用了 ${Math.min(turn,TURN_LIMIT)} 回合｜我方撤退 ${deaths} 人｜剩餘敵軍 ${alive("E").length} 人<br>
   ${meritGain?`獲得功勳 +${meritGain}（目前 ${meta.merit}），回整備可轉職`:"經驗已保留，回整備調整陣容再戰"}</p>
   <div class="row">
@@ -2060,7 +2082,7 @@ function showHelp(){
   ・<b>計謀</b>：謀士系可施放火計／落石／水攻／伏兵（每場 2 次），敵方謀士也會放火計。<br>
   ・<b>羈絆</b>：桃園三結義等夥伴相距 2 格內傷害+10%命中+8，夥伴貼著目標時觸發合擊追打。<br>
   ・<b>寶物坐騎</b>：整備畫面裝備，找到各關隱藏寶物解鎖（青釭劍、赤兔馬……）。<br>
-  ・<b>三招技能</b>：每位武將有小招（能量30）、中招（60）、奧義（100），攻擊／受擊／治療累積能量，點武將按技能鈕施放；自動戰鬥也會用。<br>・<b>惡魔果實</b>：整備畫面裝備果實（初始火焰／屏障，其餘靠各關隱藏寶物解鎖），多一招果實技能（能量80）與屬性加成，但靠水時受傷加重。<br>
+  ・<b>三招技能</b>：每位武將有小招（能量30）、中招（60）、奧義（100），攻擊／受擊／治療累積能量，點武將按技能鈕施放；自動戰鬥也會用。<br>・<b>惡魔果實</b>：整備畫面裝備果實（初始火焰／屏障，其餘靠隱藏寶物或內政碎片合成解鎖），多一招果實技能（能量80），靠水受傷加重；功勳3可覺醒強化。<br>・<b>霸氣</b>：整備畫面修煉武裝色／見聞色（主君另有霸王色），需功勳2。<br>・<b>成就</b>：通關、S評價、果實全收集等成就各獎勵功勳1。<br>
   ・<b>難度</b>：選關畫面可選簡單／普通／困難，困難敵軍更強但功勳與收入更多。<br>
   ・<b>新模式</b>：無盡試煉（波次生存）、每日挑戰（日期詞綴計分）、競技場（陣容碼挑戰）、修羅難度（二周目高獎勵）。<br>
   ・<b>內政</b>：選關畫面進成都，用軍資升級農田／市場／兵營／醫館／書院，或募兵、訪賢、安民、訓練；存檔可匯出匯入。</p>
@@ -2132,7 +2154,17 @@ function showPrep(){
   寶物：<select onchange="equipItem('${sel.id}','treasure',this.value)">${equipOptions(sel,"treasure")}</select>
   坐騎：<select onchange="equipItem('${sel.id}','mount',this.value)">${equipOptions(sel,"mount")}</select>
   果實：${meta.heroes[sel.id].fruit&&ART_SRC["fruit_"+meta.heroes[sel.id].fruit.replace("f_","")]?`<img src="${ART_SRC["fruit_"+meta.heroes[sel.id].fruit.replace("f_","")]}" style="width:34px;height:34px;vertical-align:-12px"> `:""}<select onchange="equipItem('${sel.id}','fruit',this.value)">${fruitOptions(sel)}</select>
-  <small>（找到各關隱藏寶物解鎖新裝備）</small>
+  霸氣：<select onchange="setHaki('${sel.id}',this.value)">
+    <option value="">（無）</option>
+    <option value="armament" ${meta.heroes[sel.id].haki==="armament"?"selected":""}>武裝色（攻+5防+2）</option>
+    <option value="observation" ${meta.heroes[sel.id].haki==="observation"?"selected":""}>見聞色（迴避+12暴擊+6）</option>
+    ${sel.lord?`<option value="conqueror" ${meta.heroes[sel.id].haki==="conqueror"?"selected":""}>霸王色（攻防抗+4）</option>`:""}
+  </select> <small>（修煉霸氣需功勳2，換霸氣重新修煉）</small><br>
+  ${meta.heroes[sel.id].fruit?((meta.awakened||[]).includes(meta.heroes[sel.id].fruit)?
+    `<b style="color:#ffd75e">🍎 果實已覺醒（技能強化）</b>`:
+    `<button class="btn" ${meta.merit<3?"disabled":""} onclick="awakenFruit('${sel.id}')">果實覺醒（功勳3）</button>`):""}
+  <button class="btn" onclick="showBio('${sel.id}')">人物列傳</button><br>
+  <small>（找到各關隱藏寶物解鎖新裝備與果實）</small>
   ${promoBtns}
   <div class="row" style="display:flex;gap:8px;margin-top:10px">
     <button class="btn" ${sel.lord?"disabled":""} onclick="toggleDeploy('${sel.id}')">
@@ -2173,6 +2205,27 @@ function fruitOptions(sel){
     opts.push(`<option value="${fruit.id}" ${cur===fruit.id?"selected":""} ${unlocked?"":"disabled"}>${label}</option>`);
   });
   return opts.join("");
+}
+function setHaki(heroId,haki){
+  if(haki&&meta.heroes[heroId].haki!==haki){
+    if(meta.merit<2){hint("功勳不足，修煉霸氣需功勳2");showPrep();return;}
+    meta.merit-=2;}
+  meta.heroes[heroId].haki=haki||null;saveMeta();beep(880,.15,"triangle");showPrep();
+}
+function awakenFruit(heroId){
+  const fid=meta.heroes[heroId].fruit;
+  if(!fid||meta.merit<3||(meta.awakened||[]).includes(fid))return;
+  meta.merit-=3;meta.awakened.push(fid);saveMeta();beep(1318,.4,"triangle");showPrep();
+}
+const BIO={liubei:"中山靖王之後，桃園結義起兵，仁德愛民，終成蜀漢昭烈帝。",guanyu:"義薄雲天，青龍偃月刀下無敵手，過五關斬六將，封漢壽亭侯。",zhangfei:"燕人張翼德，丈八蛇矛，長坂坡一聲吼退曹軍。",zhaoyun:"常山趙子龍，長坂坡七進七出，渾身是膽。",zhuge:"臥龍先生，隆中對定三分天下，鞠躬盡瘁死而後已。",sun:"孫夫人，梟姬之姿，連弩與劍術俱佳。",huatuo:"神醫華佗，青囊書濟世，麻沸散開外科先河。",chendao:"白毦兵統領，忠勇謹慎，蜀漢精銳之將。",liaohua:"黃巾出身，蜀中無大將，廖化作先鋒，長壽老將。",caocao:"亂世奸雄，挾天子令諸侯，魏武揮鞭。",xiahoudun:"拔矢啖睛，曹操族弟，剛烈忠勇。",zhangliao_w:"逍遙津八百破十萬，威震江東，張遼止啼。",guojia:"鬼才郭奉孝，遺計定遼東，曹操最惜之謀士。",dianwei:"古之惡來，宛城死戰護主，雙戟無雙。",xuhuang:"長驅直入解樊城，周亞夫之風。",xunyu:"王佐之才，荀彧驅虎吞狼，曹操之子房。",xuchu:"虎癡許褚，裸衣鬥馬超，宿衛親軍。",lidian:"儒將李典，不與人爭功，合肥之戰有功。",sunquan:"江東碧眼兒，制衡群臣，守成之主。",zhouyu:"美周郎，赤壁火攻破曹，談笑間檣櫓灰飛煙滅。",ganning:"錦帆賊甘興霸，百騎劫曹營，鈴鐺聲到處敵膽寒。",taishici:"神亭嶺鬥孫策，神射無雙，丈夫生世當帶七尺之劍。",lumeng:"白衣渡江襲荊州，士別三日刮目相看。",luxun:"書生拜大將，夷陵火燒連營破劉備。",daqiao:"國色天香，江東二喬之一，孫策之妻。",lingtong:"江東虎將，凌統死戰逍遙津護主突圍。",xusheng:"疑城退曹丕，江東鐵壁徐文向。"};
+function showBio(id){
+  const u=makeUnits().find(a=>a.id===id),m=meta.heroes[id];
+  const spr=ART_SRC["hero_"+id];
+  $("overlay").innerHTML=`<div class="card"><h1 style="font-size:clamp(20px,3vw,34px)">${u.name}列傳</h1>
+  ${spr?`<img src="${spr}" style="height:180px;filter:drop-shadow(0 0 18px rgba(46,197,232,.5))">`:""}
+  <p style="text-align:center">${BIO[id]||""}<br>Lv${m.lv}・${CLSNAME[u.cls]}${m.haki?"・"+HAKI[m.haki].name:""}${m.fruit?"・"+(fruitById(m.fruit)||{}).name:""}</p>
+  <div class="row"><button class="btn primary" onclick="showPrep()">回整備</button></div></div>`;
+  $("overlay").style.display="flex";
 }
 function holderName(id){
   const u=makeUnits().find(a=>a.id===id);return u?u.name:id;
@@ -2337,6 +2390,7 @@ function showCity(){
     <button class="btn" ${meta.gold<100?"disabled":""} onclick="cityRecruit()">募兵 100金（下一場全軍HP+20）</button>
     <button class="btn" ${meta.gold<50?"disabled":""} onclick="cityVisit()">訪賢 50金（隨機事件）</button>
     <button class="btn" ${meta.gold<40?"disabled":""} onclick="cityAppease()">安民 40金（功勳+1）</button>
+    <button class="btn" ${meta.gold<80?"disabled":""} onclick="cityShard()">果實碎片 80金（${meta.shards||0}/5，集滿解鎖隨機果實）</button>
   </div>
   <div class="row">
     <select class="btn" id="trainSel">${heroOpts}</select>
@@ -2360,6 +2414,18 @@ function upgradeBuilding(id){
   const b=CITY_BUILDINGS.find(x=>x.id===id);
   cityMsg=`${b.name} 升級至 Lv${lv+1}！`;beep(1046,.35,"triangle");
   showCity();
+}
+function cityShard(){
+  if(meta.gold<80)return;
+  meta.gold-=80;meta.shards=(meta.shards||0)+1;
+  if(meta.shards>=5){
+    meta.shards-=5;
+    const locked=FRUITS.filter(f=>!fruitUnlocked(meta,f));
+    if(locked.length){const f=locked[Math.floor(Math.random()*locked.length)];
+      meta.fruits.push(f.id);cityMsg=`碎片合成成功！獲得「${f.name}」（${f.sys}），回整備裝備`;}
+    else{meta.merit+=2;cityMsg="果實已全收集，碎片換成功勳+2";}
+  }else cityMsg=`獲得果實碎片（${meta.shards}/5）`;
+  saveMeta();beep(1046,.3,"triangle");showCity();
 }
 function cityRecruit(){
   if(meta.gold<100)return;
@@ -2575,7 +2641,13 @@ function showDialogue(){
   const last=dialogueIdx>=lines.length-1;
   $("overlay").innerHTML=`<div class="card"><h1 style="font-size:clamp(20px,3vw,34px)">${CAMPAIGN_NAME[stageCampaign(currentStage)]}・${currentStage.name}</h1>
   <h2>${currentStage.sub}｜${objectiveText(currentStage)}</h2>
-  <p style="min-height:4.5em"><b style="color:#9e2b25">${lineSpeaker}：</b>${lineText}</p>
+  <p style="min-height:4.5em;display:flex;gap:14px;align-items:center;text-align:left">
+  ${(()=>{const sp=makeUnits().find(a=>a.name===lineSpeaker);
+    const key=sp?("hero_"+sp.id):null;
+    const bossKey=typeof BOSS_SPRITE!=="undefined"?BOSS_SPRITE[lineSpeaker]:null;
+    const src=(key&&ART_SRC[key])||(bossKey&&ART_SRC[bossKey])||"";
+    return src?`<img src="${src}" style="height:110px;flex:none;filter:drop-shadow(0 0 12px rgba(46,197,232,.5))">`:"";})()}
+  <span><b style="color:#ffd75e">${lineSpeaker}：</b>${lineText}</span></p>
   <div class="row">
     <button class="btn primary" onclick="${last?"showPrep()":"nextDialogue()"}">${last?"進入戰前整備":"下一句"}</button>
     ${last?"":`<button class="btn" onclick="showPrep()">跳過對話</button>`}
