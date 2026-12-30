@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0a0e14">
-<title>鐵人三國 v5.8.9 鐵人三國・自動戰鬥隱藏快捷鈕</title>
+<title>鐵人三國 v5.9 鐵人三國・糧草探索契約商人天下大勢</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:#2b2620;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2e2a24}
@@ -2588,7 +2588,7 @@ function endGame(win,msg){
     meta.campaign.branch[currentStage.id]="fail";
   }
   const income=Math.round(stageIncome(meta.city,win)*(DIFFICULTY[meta.difficulty]||DIFFICULTY.normal).incomeMult);
-  meta.gold+=income;
+  meta.gold+=income;meta.grain=(meta.grain===undefined?300:meta.grain)+40+(meta.city.farm||0)*30;
   meta.stats.battles++;if(win)meta.stats.wins++;
   BONDS.forEach(b=>{const ids=b.members||b.ids||[];
     if(ids.length>=2&&ids.every(id=>units.some(u=>u.id===id&&u.side==="P"))){
@@ -2649,6 +2649,11 @@ function startBattle(){
     if(stageAffix==="敵軍移動+1"&&u.side==="E")u.mov+=1;
     u.energy=u.side==="P"?30:0;u.stun=false;u.buffTurns=0;u.stratLeft=u.cls==="謀"?2:0;u.ambushUsed=false;
     u.duelUsed=false;u.bondUsed=false;u.slow=false;});
+  if(meta.grain===undefined)meta.grain=300;
+  const upkeep=roster.reduce((a,u)=>a+5+meta.heroes[u.id].lv+(meta.heroes[u.id].fruit?5:0),0);
+  if(meta.grain>=upkeep){meta.grain-=upkeep;}
+  else{meta.grain=0;roster.forEach(u=>{u.hp=Math.round(u.hp*.85);u.energy=0;});}
+  roster.forEach(u=>{if(meta.heroes[u.id].wounded){u.hp=Math.round(u.hp*.7);}});
   turn=1;deaths=0;busy=false;phase="deploy";
   clearSave();clearSelection();$("overlay").style.display="none";
   updateObj();updateActionBar();
@@ -2755,6 +2760,7 @@ function showPrepLegacy(){
     <button class="btn primary">① 出戰編制／裝備果實</button>
     <button class="btn" onclick="showPrepEnemy()">② 敵方情報</button>
     <button class="btn" onclick="showPrepSupport()">③ 支援＆展開</button>
+    <button class="btn" onclick="showMission()">🗺 天下大勢</button>
     <button class="btn" onclick="showShop()">🛒 裝備商店</button>
     <button class="btn" onclick="recommendLineup()">💡 推薦陣容</button>
     ${[1,2,3].map(n=>`<button class="btn" onclick="lineupSlot(${n})">陣容${n}${meta["lineup"+n]?"讀":"存"}</button>`).join("")}
@@ -3340,6 +3346,69 @@ try{const s=localStorage.getItem("luanshi-strategy");
 
 /* ---- 內政（E批） ---- */
 let cityMsg="";
+
+function cityTuntian(){meta.grain=(meta.grain===undefined?300:meta.grain)+80;saveMeta();cityMsg="屯田完成，糧草 +80（現有 "+meta.grain+"）";showCity();}
+function cityExplore(){
+  if(meta.gold<70)return;meta.gold-=70;
+  const r=Math.random();
+  if(r<.35){meta.shards=(meta.shards||0)+1;cityMsg="探索發現果實碎片 +1";}
+  else if(r<.65){meta.gold+=160;cityMsg="探索發現寶藏，金 +160";}
+  else if(r<.85){meta.merit+=1;cityMsg="探索招攬人才，功勳 +1";}
+  else{meta.grain=(meta.grain||300)+60;cityMsg="探索發現糧倉，糧 +60";}
+  saveMeta();showCity();
+}
+function cityContract(){
+  if(meta.merit<2)return;meta.merit-=2;
+  const ids=ROSTER_IDS.filter(id=>meta.heroes[id].lv<20);
+  const id=ids[Math.floor(Math.random()*ids.length)];
+  meta.heroes[id].lv+=2;saveMeta();
+  cityMsg="契約招募成功，"+holderName(id)+" 等級 +2";showCity();
+}
+function cityMerchant(){
+  const items=ITEMS.filter(i=>i.price>0&&!itemUnlocked(meta,i));
+  if(!items.length){cityMsg="旅行商人：稀有裝備已全數購入";showCity();return;}
+  const item=items[Math.floor(Math.random()*items.length)];
+  const price=Math.round(item.price*.8);
+  if(meta.gold<price){cityMsg="旅行商人帶來「"+item.name+"」特價 "+price+" 金，金錢不足";showCity();return;}
+  meta.gold-=price;meta.gear.push(item.id);saveMeta();
+  cityMsg="向旅行商人購入「"+item.name+"」特價 "+price+" 金";showCity();
+}
+const PROVINCES=["幽州","冀州","青州","兗州","徐州","豫州","司隸","涼州","并州","雍州","益州","荊州","揚州","交州","長安","洛陽","許昌","成都"];
+function showMission(){
+  if(!meta.mission)meta.mission={owned:["成都","益州"],season:1};
+  const m=meta.mission;
+  const cards=PROVINCES.map(name=>{
+    const mine=m.owned.includes(name);
+    return `<button class="hero" style="text-align:center;min-height:84px;${mine?"outline:3px solid #5ee8a0":""}"
+      onclick="missionAttack('${name}')"><b>${name}</b><br>${mine?"🟢 我方":"🔴 敵方"}<br><small>${mine?"產糧+20/季":"點選進攻"}</small></button>`;
+  }).join("");
+  $("overlay").innerHTML=`<div class="card prep"><h1 style="font-size:clamp(20px,3vw,34px)">🗺 天下大勢・任務模式</h1>
+  <h2>第 ${m.season} 季｜領地 ${m.owned.length}/${PROVINCES.length}｜糧 ${meta.grain===undefined?300:meta.grain} 金 ${meta.gold}</h2>
+  <p style="text-align:left">目標：統一 18 州郡。點敵方州郡進攻（勝率依出戰戰力），每季敵軍反撲一處，領地產糧。</p>
+  <div class="roster" style="grid-template-columns:repeat(6,1fr)">${cards}</div>
+  <div class="row"><button class="btn primary" onclick="missionSeason()">結束本季</button>
+  <button class="btn" onclick="goHome()">🏠 回首頁</button></div></div>`;
+  $("overlay").style.display="flex";
+}
+function missionAttack(name){
+  const m=meta.mission;if(m.owned.includes(name))return;
+  const power=currentStage.available.filter(id=>meta.heroes[id].deployed)
+    .reduce((a,id)=>a+meta.heroes[id].lv*10,0);
+  const win=Math.random()<Math.min(.9,.45+power/2000);
+  if(win){m.owned.push(name);meta.merit+=1;alert("攻下"+name+"！功勳+1");}
+  else alert("進攻"+name+"失敗，整備後再戰");
+  saveMeta();showMission();
+}
+function missionSeason(){
+  const m=meta.mission;m.season++;
+  meta.grain=(meta.grain===undefined?300:meta.grain)+m.owned.length*20;
+  if(m.owned.length>=PROVINCES.length){alert("🎉 統一天下！");meta.merit+=10;}
+  else if(m.owned.length>2&&Math.random()<.5){
+    const lost=m.owned.splice(Math.floor(Math.random()*m.owned.length),1)[0];
+    alert("敵軍反撲，失去"+lost);
+  }
+  saveMeta();showMission();
+}
 function showCity(){
   phase="city";clearSelection();
   if(autoMode)stopAuto(null);
@@ -3370,6 +3439,10 @@ function showCity(){
     <button class="btn" ${meta.gold<100?"disabled":""} onclick="cityRecruit()">🪖 募兵 100金（下一場全軍HP+20）</button>
     <button class="btn" ${meta.gold<50?"disabled":""} onclick="cityVisit()">🧭 訪賢 50金（隨機事件）</button>
     <button class="btn" ${meta.gold<40?"disabled":""} onclick="cityAppease()">🕊 安民 40金（功勳+1）</button>
+    <button class="btn" onclick="cityTuntian()">🌾 屯田（糧+80）</button>
+    <button class="btn" ${meta.gold<70?"disabled":""} onclick="cityExplore()">🧭 探索 70金</button>
+    <button class="btn" ${meta.merit<2?"disabled":""} onclick="cityContract()">📜 契約招募 功勳2</button>
+    <button class="btn" onclick="cityMerchant()">🐪 旅行商人</button>
     <button class="btn" ${meta.gold<80?"disabled":""} onclick="cityShard()">🍎 果實碎片 80金（${meta.shards||0}/5，集滿解鎖隨機果實）</button>
   </div>
   <p style="text-align:center;font-size:.9em">🏋 角色訓練已整合至戰備整合頁（選武將後按訓練）</p>
