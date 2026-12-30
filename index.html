@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0a0e14">
-<title>鐵人三國 v5.7.2 鐵人三國・手機介面穩定建築升級</title>
+<title>鐵人三國 v5.8.5 鐵人三國・裝備點擊不跳頂</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:#2b2620;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2e2a24}
@@ -107,7 +107,8 @@ body{display:flex;align-items:center;justify-content:center}
 /* 手機介面穩定化：固定高度捲動、不跳版 */
 .overlay{align-items:stretch;justify-content:center;padding:1.5%}
 .card{width:min(980px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
-.card.prep{width:min(1040px,100%)}
+.card.prep{width:min(1120px,100%)}
+.card{overflow-x:hidden}
 .btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .hero{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 img{max-width:100%}
@@ -122,6 +123,11 @@ img{max-width:100%}
   .roster{grid-template-columns:1fr 1fr}
   .card .row{gap:6px}
 }
+
+*{scrollbar-width:thin;scrollbar-color:#2ec5e8 #101b2c}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:#2ec5e8;border-radius:3px}
+::-webkit-scrollbar-track{background:#101b2c}
 </style>
 </head>
 <body>
@@ -153,11 +159,11 @@ img{max-width:100%}
 <button class="btn" id="btnFull">⛶ 全螢幕</button>
 <button class="btn" id="btnRestart">重開本關</button>
 <button class="btn" id="btnStages">回選關</button>
+<button class="btn" id="btnExitStage">退出關卡</button>
 </span>
 <button class="btn" id="btnMore">⚙ 更多</button>
   <button class="btn primary" id="btnEnd">結束回合</button>
 </div>
-<button id="btnHome" class="btn" style="position:absolute;left:1%;top:8.5%;z-index:25" onclick="goHome()">🏠 首頁</button>
 <div id="rotate">📱 請將手機橫放<br>《鐵人三國》為橫向全螢幕遊戲</div>
 <div id="info"></div>
 <div id="forecast"></div>
@@ -1284,7 +1290,7 @@ const BASE_LV={liubei:7,guanyu:9,zhangfei:9,zhaoyun:9,zhuge:8,sun:8,huatuo:7,che
  caocao:8,xiahoudun:9,zhangliao_w:9,guojia:8,dianwei:9,xuhuang:8,xunyu:8,xuchu:7,lidian:6,
  sunquan:7,zhouyu:9,ganning:9,taishici:8,lumeng:7,luxun:8,daqiao:7,lingtong:6,xusheng:6};
 const ROSTER_IDS=Object.keys(BASE_LV);
-const DEPLOY_MAX=7,DEPLOY_MIN=5;
+const DEPLOY_MAX=7,DEPLOY_MIN=3;
 let meta=null,prepSel="guanyu";
 let currentStage=STAGES[1],treasureFound=false;
 let stratMode=null,duelState=null,skillMode=false,modeState=null;
@@ -2206,6 +2212,7 @@ async function toggleFullscreen(){
 function updateFullBtn(){$("btnFull").textContent=(document.fullscreenElement||document.webkitFullscreenElement)?"⛶ 退出全螢幕":"⛶ 全螢幕";}
 $("btnFull").onclick=toggleFullscreen;
 $("btnRestart").onclick=()=>{if(confirm("重開本關？本關進度不保留"))startBattle();};
+$("btnExitStage").onclick=()=>{if(confirm("退出關卡回首頁？目前戰鬥進度已自動存檔")){save();goHome();}};
 $("btnStages").onclick=()=>{if(confirm("回選關？本關進度不保留"))showStages();};
 $("btnSlots").onclick=()=>showSaveSlots();
 $("btnAllWait").onclick=()=>{if(phase!=="player"||busy)return;
@@ -2871,6 +2878,13 @@ function lineupSlot(n){
   saveMeta();showPrep();
 }
 function showPrep(){
+  let dep=currentStage.available.filter(x=>meta.heroes[x].deployed);
+  if(dep.length>DEPLOY_MAX){
+    dep.slice(DEPLOY_MAX).forEach(x=>{
+      const u=rosterUnits().find(a=>a.id===x);
+      if(u&&!u.lord)meta.heroes[x].deployed=false;});
+    saveMeta();
+  }
   const id=(prepSel&&currentStage.available.includes(prepSel))?prepSel:currentStage.available[0];
   showCharEquip(id);
 }
@@ -2932,7 +2946,7 @@ function showCharEquip(id,tab){
     const img=fruit&&ART_SRC["fruit_"+fruit.id.replace("f_","")]?
       `<img src="${ART_SRC["fruit_"+fruit.id.replace("f_","")]}" style="width:44px;height:44px">`:
       `<span style="font-size:34px">${item?itemIcon(item):icon}</span>`;
-    return `<button class="hero" style="width:118px;min-height:104px;text-align:center" title="點一下卸下"
+    return `<button class="hero" style="width:100%;min-height:64px;text-align:center" title="點一下卸下"
       onclick="unequipSlot('${id}','${slot}')">${img}<br><b>${label}</b><br>${name}<br><small>${desc}</small></button>`;
   };
   const owned=ITEMS.filter(i=>itemUnlocked(meta,i));
@@ -2943,36 +2957,37 @@ function showCharEquip(id,tab){
   const grid=bagItems.map(i=>{
     const holder=ROSTER_IDS.find(h=>meta.heroes[h][i.kind]===i.id);
     const equipped=holder===id;
-    return `<button class="hero" style="width:104px;min-height:96px;text-align:center;${equipped?"outline:3px solid #ffd75e":""}"
+    return `<button class="hero" style="width:88px;height:104px;overflow:hidden;text-align:center;${equipped?"outline:3px solid #ffd75e":""}"
       onclick="equipFromBag('${id}','${i.kind}','${i.id}')">
       <span style="font-size:32px">${itemIcon(i)}</span><br><b>${i.name}</b><br>
       <small>${i.desc}${holder&&!equipped?"<br>"+holderName(holder)+"使用中":equipped?"<br>裝備中":""}</small></button>`;
   }).join("");
   const fruitGrid=FRUITS.filter(f=>fruitUnlocked(meta,f)).map(f=>{
     const holder=ROSTER_IDS.find(h=>meta.heroes[h].fruit===f.id);
-    return `<button class="hero" style="width:104px;min-height:96px;text-align:center;${holder===id?"outline:3px solid #ffd75e":""}"
+    return `<button class="hero" style="width:88px;height:104px;overflow:hidden;text-align:center;${holder===id?"outline:3px solid #ffd75e":""}"
       onclick="equipFromBag('${id}','fruit','${f.id}')">
       ${ART_SRC["fruit_"+f.id.replace("f_","")]?`<img src="${ART_SRC["fruit_"+f.id.replace("f_","")]}" style="width:40px;height:40px">`:"🍎"}<br>
       <b>${f.name}</b><br><small>${f.desc}${holder&&holder!==id?"<br>"+holderName(holder)+"使用中":""}</small></button>`;
   }).join("");
-  $("overlay").innerHTML=`<div class="card prep" style="max-width:980px">
-  <h1 style="font-size:clamp(20px,3vw,34px)">${u.name}・人物裝備</h1>
-  <div style="text-align:center;font-weight:800">流程：<span style="color:#7ee787">①編列</span> → ②敵方情報 → ③支援＆展開 → ④出發部署｜${CAMPAIGN_NAME[stageCampaign(currentStage)]}・${currentStage.name}｜出戰 ${deployedCount()}/${DEPLOY_MAX}｜COST ${currentStage.available.filter(x=>meta.heroes[x].deployed).reduce((a,x)=>a+heroCost(x),0)}/${DEPLOY_MAX*12}｜功勳 ${meta.merit} 金 ${meta.gold}</div>
-  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;text-align:left">
-    <div style="width:170px;max-height:430px;overflow:auto">
+  $("overlay").innerHTML=`<div class="card prep" style="max-width:98vw;width:98vw;display:flex;flex-direction:column;height:100%;overflow:hidden">
+  <h1 style="font-size:clamp(18px,2.6vw,28px);flex:none">${u.name}・人物裝備</h1>
+  <div style="text-align:center;font-weight:800">流程：<span style="color:#7ee787">①編列</span> → ②敵方情報 → ③支援＆展開 → ④出發部署｜${CAMPAIGN_NAME[stageCampaign(currentStage)]}・${currentStage.name}｜出戰 ${deployedCount()}/${DEPLOY_MAX}｜COST ${currentStage.available.filter(x=>meta.heroes[x].deployed).reduce((a,x)=>a+heroCost(x),0)}｜功勳 ${meta.merit} 金 ${meta.gold}</div>
+  <div style="display:flex;gap:12px;flex-wrap:nowrap;justify-content:center;text-align:left;flex:1;min-height:0;overflow:hidden">
+    <div style="width:196px;flex:none;max-height:calc(100dvh - 190px);overflow-y:auto;overflow-x:hidden">
       <b>武將名單</b>
       ${currentStage.available.map(hid=>{
         const hu=rosterUnits().find(a=>a.id===hid);const hm=meta.heroes[hid];
         return `<div style="display:flex;gap:4px;margin:4px 0">
-          <button class="hero" style="flex:1;text-align:left;${hid===id?"outline:3px solid #2ec5e8":""}" onclick="showCharEquip('${hid}')">
-            ${hu.name} Lv${hm.lv} ${CLSNAME[hu.cls]}<br><small>COST ${heroCost(hid)}${hm.deployed?"・出戰中":""}</small></button>
-          <button class="btn" ${hu.lord?"disabled":""} onclick="toggleDeploy('${hid}');showCharEquip('${id}')">${hm.deployed?"待命":"出戰"}</button>
+          <button class="hero" style="flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;${hid===id?"outline:3px solid #2ec5e8":""}" onclick="showCharEquip('${hid}')">
+            ${hu.name} Lv${hm.lv}<br><small>${CLSNAME[hu.cls]}${hm.deployed?"・出戰中":""}</small></button>
+          <button class="btn" ${hu.lord?"disabled":""} style="flex:none;width:58px;padding:.32em .2em;${hu.lord?"opacity:.35;filter:grayscale(1);cursor:not-allowed":""}"
+            title="${hu.lord?"主君必出戰，不可待命":""}" onclick="toggleDeploy('${hid}');showCharEquip('${id}')">${hu.lord?"必出戰":hm.deployed?"待命":"出戰"}</button>
         </div>`;}).join("")}
     </div>
-    <div style="text-align:center">
-      <div style="display:grid;grid-template-columns:118px 150px 118px;gap:8px;align-items:center">
+    <div style="text-align:center;overflow-y:auto;overflow-x:hidden;max-height:calc(100dvh - 190px);flex:1;min-width:0">
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;width:100%;gap:8px;align-items:center">
         ${slotBox("武器","weapon","⚔️")}
-        <div>${spr?`<img src="${spr}" style="height:210px;filter:drop-shadow(0 0 18px rgba(46,197,232,.55))">`:""}
+        <div>${spr?`<img src="${spr}" style="height:104px;filter:drop-shadow(0 0 18px rgba(46,197,232,.55))">`:""}
           <div><b>${u.name}</b> Lv${m.lv} ${CLSNAME[u.cls]}</div>
           <div style="font-size:.85em">HP ${u.maxhp} 攻 ${u.atk} 防 ${u.def} 抗 ${u.res}</div></div>
         ${slotBox("防具","armor","🛡️")}
@@ -2981,46 +2996,71 @@ function showCharEquip(id,tab){
         ${slotBox("坐騎","mount","🐴")}
       </div>
       <small>點裝備格卸下回倉庫</small>
+      <div style="text-align:left;font-size:.88em;max-width:330px;line-height:1.7">
+        <b>技能</b> ${skillListFor({...u,fruitId:m.fruit}).map(sk=>`<button class="btn" style="padding:.25em .6em" title="${sk.desc}" onclick="alert('「${sk.name}」${sk.desc}（能量${sk.cost}）')">${sk.name}</button>`).join(" ")}<br>
+        <b>羈絆</b> ${bondPartners(id).map(x=>x.bond).filter((v,i,a)=>a.indexOf(v)===i).join("、")||"—"}<br>
+        <b>霸氣</b>
+        <button class="btn" onclick="setHaki('${id}','armament');showCharEquip('${id}')">武裝色</button>
+        <button class="btn" onclick="setHaki('${id}','observation');showCharEquip('${id}')">見聞色</button>
+        ${u.lord?`<button class="btn" onclick="setHaki('${id}','conqueror');showCharEquip('${id}')">霸王色</button>`:""}
+        <small>${m.haki?"目前："+m.haki:"未修煉"}（功勳2）</small><br>
+        ${(()=>{const chk=canPromote(u,meta.merit);const opts=promoOptions(u);
+          if(!opts.length)return "<b>轉職</b> 已達最高階";
+          return "<b>轉職</b> "+(chk.ok?opts.map(o=>`<button class="btn" onclick="doPromote('${id}','${o.id}');showCharEquip('${id}')">${o.name}</button>`).join(" "):
+            `<small style="color:#ff9c8a">${chk.reason}</small>`);})()}<br>
+        <button class="btn" onclick="showBio('${id}')">📜 人物列傳</button>
+        ${m.fruit?((meta.awakened||[]).includes(m.fruit)?"<b style='color:#ffd75e'>果實已覺醒</b>":
+          `<button class="btn" ${meta.merit<3?"disabled":""} onclick="awakenFruit('${id}');showCharEquip('${id}')">果實覺醒（功勳3）</button>`):""}
+      </div>
     </div>
-    <div style="flex:1;min-width:330px">
+    <div style="flex:1;min-width:240px;display:flex;flex-direction:column;min-height:0">
       <div class="row">
         <button class="btn ${tab==="bag"?"primary":""}" onclick="showCharEquip('${id}','bag')">🎒 背包</button>
         <button class="btn ${tab==="warehouse"?"primary":""}" onclick="showCharEquip('${id}','warehouse')">🏬 倉庫（全部）</button>
         <button class="btn" onclick="showShop()">🛒 商店</button>
       </div>
       <p style="font-size:.9em">${tab==="bag"?"背包：未被他人裝備的物品，點一下裝備":"倉庫：全部已擁有物品，點一下裝備（自動從原持有者卸下）"}</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;max-height:300px;overflow:auto">${grid}${fruitGrid}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;overflow-y:auto;flex:1;min-height:0">${grid}${fruitGrid}</div>
     </div>
   </div>
-  <div class="row">
+  <div class="row" style="flex:none;padding:8px 0">
     <button class="btn primary" ${deployedCount()<DEPLOY_MIN?"disabled":""} onclick="startBattle()">出發・部署陣型（${deployedCount()} 人）</button>
     <button class="btn" onclick="showPrepEnemy()">② 敵方情報</button>
     <button class="btn" onclick="showPrepSupport()">③ 支援＆展開</button>
     <button class="btn" onclick="recommendLineup()">💡 推薦陣容</button>
     ${[1,2,3].map(n=>`<button class="btn" onclick="lineupSlot(${n})">陣容${n}${meta["lineup"+n]?"讀":"存"}</button>`).join("")}
-    <button class="btn" onclick="showHeroDetail('${id}')">專屬設定</button>
-    <button class="btn" onclick="showStages()">回選關</button>
+    <button class="btn" ${meta.gold<60?"disabled":""} onclick="trainHeroUI('${id}')">🏋 訓練 60金（經驗+60）</button>
+        <button class="btn" onclick="showStages()">回選關</button>
     <button class="btn" onclick="goHome()">🏠 回首頁</button>
   </div></div>`;
-  $("overlay").style.display="flex";
+  $("overlay").style.display="flex";resetScrolls();
+}
+let savedScroll={};
+function saveScrolls(){savedScroll={};document.querySelectorAll("#overlay .card div").forEach((el,i)=>{savedScroll[i]=el.scrollTop;});}
+function resetScrolls(){requestAnimationFrame(()=>{document.querySelectorAll("#overlay .card div").forEach((el,i)=>{if(savedScroll[i])el.scrollTop=savedScroll[i];});});}
+function trainHeroUI(id){
+  if(meta.gold<60)return;
+  meta.gold-=60;meta.heroes[id].exp=(meta.heroes[id].exp||0)+60;
+  while(meta.heroes[id].exp>=100){meta.heroes[id].exp-=100;meta.heroes[id].lv++;}
+  saveMeta();beep(1046,.2,"triangle");showCharEquip(id);
 }
 function heroNav(id,dir){
   const ids=ROSTER_IDS;const i=ids.indexOf(id);
   const next=ids[(i+dir+ids.length)%ids.length];
   showCharEquip(next);
 }
-function equipFromBag(heroId,slot,itemId){
+function equipFromBag(heroId,slot,itemId){saveScrolls();
   if(meta.heroes[heroId][slot]===itemId){unequipSlot(heroId,slot);return;}
   ROSTER_IDS.forEach(h=>{if(meta.heroes[h][slot]===itemId)meta.heroes[h][slot]=null;});
   meta.heroes[heroId][slot]=itemId;saveMeta();beep(880,.12,"triangle");
   showCharEquip(heroId);
 }
-function unequipSlot(heroId,slot){
+function unequipSlot(heroId,slot){saveScrolls();
   if(!meta.heroes[heroId][slot])return;
   meta.heroes[heroId][slot]=null;saveMeta();beep(520,.1);
   showCharEquip(heroId);
 }
-function showHeroDetail(id){
+function showHeroDetail(id){showCharEquip(id);return;
   prepSel=id;
   const u=rosterUnits().find(a=>a.id===id),m=meta.heroes[id];
   const spr=ART_SRC["hero_"+id];
@@ -3156,9 +3196,9 @@ function equipItem(heroId,slot,itemId){
 function toggleDeploy(id){
   const m=meta.heroes[id];
   if(!m.deployed&&deployedCount()>=DEPLOY_MAX){
-    hint("出戰上限 "+DEPLOY_MAX+" 人，先讓一位待命");return;}
+    alert("出戰上限 "+DEPLOY_MAX+" 人，先讓一位待命");return;}
   if(m.deployed&&deployedCount()<=Math.min(DEPLOY_MIN,currentStage.available.length)){
-    hint("至少出戰 "+DEPLOY_MIN+" 人");return;}
+    alert("至少出戰 "+DEPLOY_MIN+" 人");return;}
   m.deployed=!m.deployed;saveMeta();showPrep();
 }
 function doPromote(id,optId){
@@ -3315,10 +3355,7 @@ function showCity(){
     <button class="btn" ${meta.gold<40?"disabled":""} onclick="cityAppease()">🕊 安民 40金（功勳+1）</button>
     <button class="btn" ${meta.gold<80?"disabled":""} onclick="cityShard()">🍎 果實碎片 80金（${meta.shards||0}/5，集滿解鎖隨機果實）</button>
   </div>
-  <div class="row">
-    <select class="btn" id="trainSel">${heroOpts}</select>
-    <button class="btn" ${meta.gold<60?"disabled":""} onclick="cityTrain()">🏋 訓練 60金（經驗+60）</button>
-  </div>
+  <p style="text-align:center;font-size:.9em">🏋 角色訓練已整合至戰備整合頁（選武將後按訓練）</p>
   <div class="row">
     <button class="btn" onclick="exportSave()">💾 匯出存檔</button>
     <button class="btn" onclick="importSave()">📂 匯入存檔</button>
@@ -3551,7 +3588,7 @@ function showStages(camp){
     `<button class="btn ${campaignFilter===c?"primary":""}" onclick="showStages('${c}')">${CAMPAIGN_NAME[c]}</button>`).join("");
   $("overlay").innerHTML=`<div class="card prep"><h1 style="font-size:clamp(20px,3vw,34px)">${CAMPAIGN_NAME[campaignFilter]}・選關</h1>
   <h2>已通關 ${cleared} / ${STAGES.length} 關・功勳 ${meta.merit}${branchPenalty()?"・分支劣勢：敵軍強化":""}</h2>
-  <div class="row">${tabs}</div>
+  <div class="row">${tabs}<button class="btn" onclick="goHome()">🏠 回首頁</button></div>
   <div class="row"><span style="font-weight:800">難度：</span>${["easy","normal","hard","shura"].map(d=>
     `<button class="btn ${meta.difficulty===d?"primary":""}" onclick="setDifficulty('${d}')">${DIFFICULTY[d].name}</button>`).join("")}
     <small>困難敵軍+15%功勳+1收入+20%；修羅（二周目）敵軍+35%功勳+2收入+40%</small></div>
