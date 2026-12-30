@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0a0e14">
-<title>鐵人三國 v5.8.5 鐵人三國・裝備點擊不跳頂</title>
+<title>鐵人三國 v5.8.9 鐵人三國・自動戰鬥隱藏快捷鈕</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:#2b2620;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#2e2a24}
@@ -128,6 +128,22 @@ img{max-width:100%}
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-thumb{background:#2ec5e8;border-radius:3px}
 ::-webkit-scrollbar-track{background:#101b2c}
+
+/* 全畫面自適應：跟隨瀏覽器大小填滿最大可視區 */
+html,body{width:100%;height:100%;overflow:hidden}
+#wrap{width:100vw!important;height:100dvh!important;max-width:none!important}
+.overlay{padding:.6vmin}
+.card{width:min(99vw,1600px)!important;max-height:99dvh!important}
+.card.prep{width:min(99vw,1600px)!important}
+.btn{font-size:clamp(11px,1.35vmin,19px)}
+.hero{font-size:clamp(11px,1.3vmin,17px)}
+.card h1{font-size:clamp(18px,3.2vmin,40px)}
+.card h2{font-size:clamp(12px,1.9vmin,24px)}
+.card p{font-size:clamp(12px,1.6vmin,19px)}
+
+.bar{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}
+.bar .btn{flex:none}
+.bar .obj{min-width:0}
 </style>
 </head>
 <body>
@@ -1917,6 +1933,7 @@ function showInfo(u){
   <button class="btn" onclick="clearSelection()">關閉</button></div>`;
   el.style.display="block";
   const qm=$("quickMenu");
+  if(typeof autoMode!=="undefined"&&autoMode){qm.style.display="none";return;}
   if(u.side==="P"&&!u.done&&phase==="player"){
     const r=$("wrap").getBoundingClientRect();
     const[cx,cy]=tileCenter(u.x,u.y);
@@ -2211,9 +2228,9 @@ async function toggleFullscreen(){
 }
 function updateFullBtn(){$("btnFull").textContent=(document.fullscreenElement||document.webkitFullscreenElement)?"⛶ 退出全螢幕":"⛶ 全螢幕";}
 $("btnFull").onclick=toggleFullscreen;
-$("btnRestart").onclick=()=>{if(confirm("重開本關？本關進度不保留"))startBattle();};
-$("btnExitStage").onclick=()=>{if(confirm("退出關卡回首頁？目前戰鬥進度已自動存檔")){save();goHome();}};
-$("btnStages").onclick=()=>{if(confirm("回選關？本關進度不保留"))showStages();};
+$("btnRestart").onclick=()=>{startBattle();};
+$("btnExitStage").onclick=()=>{save();goHome();};
+$("btnStages").onclick=()=>{showStages();};
 $("btnSlots").onclick=()=>showSaveSlots();
 $("btnAllWait").onclick=()=>{if(phase!=="player"||busy)return;
   alive("P").filter(u=>!u.done).forEach(u=>{u.done=true;gainEnergy(u,15);});
