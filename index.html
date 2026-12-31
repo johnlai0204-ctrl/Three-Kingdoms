@@ -9,7 +9,7 @@
 <link rel="manifest" href='data:application/manifest+json,{"name":"蒼穹疆策","short_name":"蒼穹疆策","display":"fullscreen","orientation":"landscape","background_color":"%2310141d","theme_color":"%2310141d","start_url":".","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%2310141d%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2756%27 text-anchor=%27middle%27 fill=%27%23ffd97a%27%3E蒼%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2310141d'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23ffd97a'%3E蒼%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>蒼穹疆策 2.5</title>
+<title>蒼穹疆策 2.5.1</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;background:#10141d;color:#e8ecf4;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;height:100%}
@@ -274,7 +274,7 @@
   .menuBg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0b101c;pointer-events:none}
   .menuBg .hero{position:absolute;inset:0;background-size:contain;background-repeat:no-repeat;background-position:center}
   .menuBg .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,rgba(8,12,22,.30) 0%,rgba(8,12,22,.38) 45%,rgba(8,12,22,.62) 100%),linear-gradient(180deg,rgba(8,12,22,.34) 0%,rgba(8,12,22,.14) 28%,rgba(8,12,22,.34) 66%,rgba(8,12,22,.62) 100%)}
-  .homeMenu{position:relative;z-index:1;width:min(540px,54vw);max-width:540px;margin:0 auto}
+  .homeMenu{position:relative;z-index:1;width:min(540px,44vw);max-width:540px;margin:0 auto}
   .homeMenu .menuHead h1{font-size:clamp(24px,3.2vw,30px);color:#ffe7aa;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 26px rgba(201,162,39,.4)}
   .homeMenu .menuSub{font-size:11.5px;color:#e6edfb;text-shadow:0 1px 8px #000}
   .homeMenu .menuTools button{background:rgba(27,38,64,.55);backdrop-filter:blur(2px);padding:5px 8px;min-height:34px;font-size:12px;text-shadow:0 1px 6px #000}
@@ -291,14 +291,20 @@
   .homeMenu .menuFoot{margin-top:6px;font-size:10.5px;text-align:center;color:#dbe4f5;text-shadow:0 1px 6px #000}
   .homeMenu .menuFoot .chip{background:rgba(27,38,64,.55);backdrop-filter:blur(2px);min-height:32px;padding:4px 10px}
   @media (orientation:portrait){.homeMenu{width:min(540px,94vw)}}
+  @media (max-width:900px) and (orientation:landscape){
+    .homeMenu{width:min(340px,38vw)}
+    .homeMenu .menuGrid button{padding:6px 8px;font-size:13.5px}
+    .homeMenu .menuGrid button.minor{font-size:12.5px}
+    .homeMenu .continueBtn{font-size:14.5px}
+  }
   @media (max-width:700px) and (orientation:landscape){
-    .homeMenu{width:min(440px,54vw)}
+    .homeMenu{width:min(300px,40vw)}
     .homeMenu .menuHead h1{font-size:22px}
     .homeMenu .menuGrid button{font-size:14px;padding:6px 9px;min-height:40px}
     .homeMenu .menuGrid button.minor{font-size:13px;min-height:32px}
   }
   @media (max-height:430px){
-    .homeMenu{width:min(460px,52vw)}
+    .homeMenu{width:min(340px,38vw)}
     .homeMenu .menuHead h1{font-size:20px;letter-spacing:2px}
     .homeMenu .menuSub{display:none}
     .homeMenu .menuTools button{min-height:32px;padding:4px 7px}
@@ -318,7 +324,7 @@
 <div id="app">
   <div id="rotateHint">建議將手機橫放遊玩，戰場會大很多</div>
   <div id="topbar">
-    <span class="title">蒼穹疆策 2.5</span>
+    <span class="title">蒼穹疆策 2.5.1</span>
     <span class="score p">我方 <span id="scoreP">0</span> 分</span>
     <span id="roundInfo">第 1 輪</span>
     <span class="score e">敵方 <span id="scoreE">0</span> 分</span>
@@ -672,7 +678,7 @@ function toggleStratDrawer(){stratDrawerOpen=!stratDrawerOpen;
  const h=document.getElementById("drawerHandle");if(h)h.textContent=stratDrawerOpen?"收合面板 ▾":"展開面板 ▴";}
 /* 1.0 更新日誌＋攻略摘要 */
 function showChangelog(){showScreen(backTopBtn()+"<h1>更新日誌</h1>"+
- "<div class='infoCard'><h3>2.5</h3><p>P1體驗深化（不產圖）：戰鬥音效SE分層升級（攻擊/技能/治療/進化/勝敗），SE與BGM音量分開控制；存檔槽顯示旬數/勢力/時間、自動備份與損壞存檔救援、匯出提醒；劇情章節開場立繪對話、結局後日談文案；攻略同步2.5；效能載入（閒置預解碼）與低階機降特效開關。首頁主視覺正式版等小兔產圖，本版未替換。存檔相容B1–2.5，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.4.1</h3><p>配好聽音樂：WebAudio 程序化 BGM 全面升級，首頁抒情主題、五勢力各有調式／速度／配器、戰鬥專屬快節奏主題；旋律＋和聲墊音＋低音＋琶音＋鼓組多層編曲，延遲空間感，場景切換淡入淡出，設定可關、音量滑桿連動。無外部音檔、不產圖。存檔相容B1–2.4.1，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.4</h3><p>P1體驗深化（不產圖）：戰鬥結算加立繪與存活/剩餘血量戰報、戰役結局加主力指揮官立繪；旬末消長圖加關鍵事件金色標記；新手引導加「第一場攻城」手把手三步驟（占下第一座據點後消失）；內政事件擴充勢力專屬10個與連鎖事件3段（神秘商人→藏寶圖→誓約寶藏）；攻略同步2.4；檔案瘦身（立繪/景圖/主視覺重壓縮）。存檔相容B1–2.4，平衡未改（事件獎勵沿用既有量級）。</p></div>"+"<div class='infoCard'><h3>2.3.1</h3><p>首頁人物被按鈕擋到修正：按鈕區由980px縮窄置中（桌機540px／橫屏54vw，矮屏52vw、直向94vw），降低按鈕高度與間距，提高半透明（主按鈕.56、次按鈕.50、繼續戰役金色.84），遮罩兩側與底部變淡，左右指揮官與契約獸完整露出；標題可讀、一屏不變。存檔相容B1–2.3.1，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.3</h3><p>首頁背景改專屬主視覺圖（五勢力主城＋左右指揮官與契約獸，960×540 WebP內嵌，完整顯示不裁切，中央遮罩保標題按鈕可讀），移除景圖拼貼面板與左右立繪。存檔相容B1–2.3，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.2.2</h3><p>首頁背景改完整顯示不裁切：五勢力景圖改16:9全圖面板（contain、完整畫框、勢力名在面板內），左右指揮官艾琳／薩拉與契約獸霜牙狼／熔岩龜改260:426完整比例全身框（contain、取消漸層裁切與負偏移），窄屏只縮小降透明度不隱藏；深色遮罩與半透明按鈕保可讀，背景fixed一屏不變。存檔相容B1–2.2.2，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.2.1</h3><p>首頁背景改五勢力景圖斜切拼貼（霜鐵／碧潮／焰砂／森語／雷霆，沿用現有景圖不新增圖檔）＋深色漸層遮罩，左右兩側加代表指揮官艾琳／薩拉與契約獸霜牙狼／熔岩龜立繪（沿用72立繪、漸層融入不遮按鈕），標題與按鈕半透明毛玻璃保可讀，背景 fixed 不占版面、一屏不變。存檔相容B1–2.2.1，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.2</h3><p>取消左上「返回主選單」，只留底部返回；AI意圖預告改與AI實際進攻決策共用同一套門檻與排序（無軍團達門檻就不預告），強意圖標示45–60%、逼近觀察標示35–45%（依實測調低）（舊版實測26.3%）；依AG平衡模擬保守微調：焰砂起始金-25糧-15守軍護盾-4、碧潮起始金-10糧-5、雷霆起始金+20糧+10。存檔相容B1–2.2。</p></div>"+"<div class='infoCard'><h3>2.1.2</h3><p>指揮官列傳改緊湊多欄卡片：立繪縮小、專精徽章正常流排版不再遮字、卡高依內容消除大片空白（桌機多欄、手機兩欄）；契約獸圖鑑同類卡同步緊湊多欄。存檔相容B1–2.1.2，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.1.1</h3><p>底部返回改名「返回主選單」保留（勢力選擇回上一層不改）；載入全屏覆蓋＋進度動畫至100%；新局advClaimed初始化；補給中斷文案澄清；640px據點卡防截斷。存檔相容B1–2.1.1，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.1</h3><p>P0+P1可做項：戰鬥動畫節奏（滑行緩動、暴擊浮字放大、敵方速度含跳過動畫）、國戰地圖圖層開關（補給／意圖／疲勞／勢力範圍）、專精A/B對照卡與重置確認、列傳專精徽章與終極技、內政事件擴至40＋進階目標、載入進度提示、攻略同步、每日挑戰特殊規則輪替與成績碼專精記錄。平衡定版與報告修復待AG報告，未猜測調整。存檔相容B1–2.1。</p></div>"+"<div class='infoCard'><h3>2.0.1</h3><p>戰鬥背景提亮：景圖改全不透明並提升亮度／飽和，深藍遮罩大幅降低；地形格透明度再降（平原等 0.35、水域／山地／城牆／目標 0.50）讓景圖透出，格線改全不透明獨立繪製，雪原靠格線與地形圖示辨識。存檔相容 B1–2.0.1，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.0</h3><p>P0+P1 全執行：啟動順序條與威脅預告、補給線與疲勞、Lv8專精分支與Lv16終極技、CP計費與編成協同、AI意圖預告、裝備48件套裝強化、據點專精與內政事件、旬末消長圖、前三旬引導、檔案瘦身、成就圖鑑里程碑。存檔相容B1–2.0。</p></div>"+"<div class='infoCard'><h3>1.1.5</h3><p>戰鬥六角裁切改逐角色焦點（72 角色依核對表逐一修正，zoom 1.15 水平平移，敵方鏡像焦點取 1-fx），頭頂與主體不再被統一焦點裁掉。</p></div>"+"<div class='infoCard'><h3>1.1.4</h3><p>棋盤格改半透明讓戰鬥景圖透出（地形色分級保留辨識、格線加強、深色遮罩防雪原洗白）；設定頁景圖文案更新。併含 1.1.3 六角裁切立繪。</p></div>"+"<div class='infoCard'><h3>1.1.3</h3><p>戰鬥單位立繪改六角裁切貼合棋盤格，敵我色框沿六角邊，血條／護盾數字描邊保可讀；側欄與技能 cut-in 維持原圖。</p></div>"+"<div class='infoCard'><h3>1.1.2</h3><p>修正非霜鐵開局景圖錯位、攻城中重載恢復戰鬥不重複消耗，景圖存在感提高。</p></div>"+"<div class='infoCard'><h3>1.1.1</h3><p>六職業通用隊長借用職業相符指揮官立繪（盾衛艾琳／術師娜雅／斥候洛恩／弩手凱恩／祭司波頓／戰旗薩拉），戰鬥棋盤、側欄與技能 cut-in 生效；名稱與數值不變。</p></div>"+
+ "<div class='infoCard'><h3>2.5.1</h3><p>修小兔併測失敗3項：勢力消長圖SVG加flex:none不再被壓扁；首頁橫屏按鈕區再縮窄（844/640改38–40vw）露出左右人物軀幹；AI意圖強意圖門檻降低（原8局零樣本）、標示依實測校準為強意圖55–65%、逼近45–55%（逼近實測47%）。攻略同步2.5.1，平衡各40場定版不改。存檔相容B1–2.5.1。</p></div>"+"<div class='infoCard'><h3>2.5</h3><p>P1體驗深化（不產圖）：戰鬥音效SE分層升級（攻擊/技能/治療/進化/勝敗），SE與BGM音量分開控制；存檔槽顯示旬數/勢力/時間、自動備份與損壞存檔救援、匯出提醒；劇情章節開場立繪對話、結局後日談文案；攻略同步2.5；效能載入（閒置預解碼）與低階機降特效開關。首頁主視覺正式版等小兔產圖，本版未替換。存檔相容B1–2.5，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.4.1</h3><p>配好聽音樂：WebAudio 程序化 BGM 全面升級，首頁抒情主題、五勢力各有調式／速度／配器、戰鬥專屬快節奏主題；旋律＋和聲墊音＋低音＋琶音＋鼓組多層編曲，延遲空間感，場景切換淡入淡出，設定可關、音量滑桿連動。無外部音檔、不產圖。存檔相容B1–2.4.1，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.4</h3><p>P1體驗深化（不產圖）：戰鬥結算加立繪與存活/剩餘血量戰報、戰役結局加主力指揮官立繪；旬末消長圖加關鍵事件金色標記；新手引導加「第一場攻城」手把手三步驟（占下第一座據點後消失）；內政事件擴充勢力專屬10個與連鎖事件3段（神秘商人→藏寶圖→誓約寶藏）；攻略同步2.4；檔案瘦身（立繪/景圖/主視覺重壓縮）。存檔相容B1–2.4，平衡未改（事件獎勵沿用既有量級）。</p></div>"+"<div class='infoCard'><h3>2.3.1</h3><p>首頁人物被按鈕擋到修正：按鈕區由980px縮窄置中（桌機540px／橫屏54vw，矮屏52vw、直向94vw），降低按鈕高度與間距，提高半透明（主按鈕.56、次按鈕.50、繼續戰役金色.84），遮罩兩側與底部變淡，左右指揮官與契約獸完整露出；標題可讀、一屏不變。存檔相容B1–2.3.1，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.3</h3><p>首頁背景改專屬主視覺圖（五勢力主城＋左右指揮官與契約獸，960×540 WebP內嵌，完整顯示不裁切，中央遮罩保標題按鈕可讀），移除景圖拼貼面板與左右立繪。存檔相容B1–2.3，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.2.2</h3><p>首頁背景改完整顯示不裁切：五勢力景圖改16:9全圖面板（contain、完整畫框、勢力名在面板內），左右指揮官艾琳／薩拉與契約獸霜牙狼／熔岩龜改260:426完整比例全身框（contain、取消漸層裁切與負偏移），窄屏只縮小降透明度不隱藏；深色遮罩與半透明按鈕保可讀，背景fixed一屏不變。存檔相容B1–2.2.2，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.2.1</h3><p>首頁背景改五勢力景圖斜切拼貼（霜鐵／碧潮／焰砂／森語／雷霆，沿用現有景圖不新增圖檔）＋深色漸層遮罩，左右兩側加代表指揮官艾琳／薩拉與契約獸霜牙狼／熔岩龜立繪（沿用72立繪、漸層融入不遮按鈕），標題與按鈕半透明毛玻璃保可讀，背景 fixed 不占版面、一屏不變。存檔相容B1–2.2.1，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.2</h3><p>取消左上「返回主選單」，只留底部返回；AI意圖預告改與AI實際進攻決策共用同一套門檻與排序（無軍團達門檻就不預告），強意圖標示45–60%、逼近觀察標示35–45%（依實測調低）（舊版實測26.3%）；依AG平衡模擬保守微調：焰砂起始金-25糧-15守軍護盾-4、碧潮起始金-10糧-5、雷霆起始金+20糧+10。存檔相容B1–2.2。</p></div>"+"<div class='infoCard'><h3>2.1.2</h3><p>指揮官列傳改緊湊多欄卡片：立繪縮小、專精徽章正常流排版不再遮字、卡高依內容消除大片空白（桌機多欄、手機兩欄）；契約獸圖鑑同類卡同步緊湊多欄。存檔相容B1–2.1.2，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.1.1</h3><p>底部返回改名「返回主選單」保留（勢力選擇回上一層不改）；載入全屏覆蓋＋進度動畫至100%；新局advClaimed初始化；補給中斷文案澄清；640px據點卡防截斷。存檔相容B1–2.1.1，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.1</h3><p>P0+P1可做項：戰鬥動畫節奏（滑行緩動、暴擊浮字放大、敵方速度含跳過動畫）、國戰地圖圖層開關（補給／意圖／疲勞／勢力範圍）、專精A/B對照卡與重置確認、列傳專精徽章與終極技、內政事件擴至40＋進階目標、載入進度提示、攻略同步、每日挑戰特殊規則輪替與成績碼專精記錄。平衡定版與報告修復待AG報告，未猜測調整。存檔相容B1–2.1。</p></div>"+"<div class='infoCard'><h3>2.0.1</h3><p>戰鬥背景提亮：景圖改全不透明並提升亮度／飽和，深藍遮罩大幅降低；地形格透明度再降（平原等 0.35、水域／山地／城牆／目標 0.50）讓景圖透出，格線改全不透明獨立繪製，雪原靠格線與地形圖示辨識。存檔相容 B1–2.0.1，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.0</h3><p>P0+P1 全執行：啟動順序條與威脅預告、補給線與疲勞、Lv8專精分支與Lv16終極技、CP計費與編成協同、AI意圖預告、裝備48件套裝強化、據點專精與內政事件、旬末消長圖、前三旬引導、檔案瘦身、成就圖鑑里程碑。存檔相容B1–2.0。</p></div>"+"<div class='infoCard'><h3>1.1.5</h3><p>戰鬥六角裁切改逐角色焦點（72 角色依核對表逐一修正，zoom 1.15 水平平移，敵方鏡像焦點取 1-fx），頭頂與主體不再被統一焦點裁掉。</p></div>"+"<div class='infoCard'><h3>1.1.4</h3><p>棋盤格改半透明讓戰鬥景圖透出（地形色分級保留辨識、格線加強、深色遮罩防雪原洗白）；設定頁景圖文案更新。併含 1.1.3 六角裁切立繪。</p></div>"+"<div class='infoCard'><h3>1.1.3</h3><p>戰鬥單位立繪改六角裁切貼合棋盤格，敵我色框沿六角邊，血條／護盾數字描邊保可讀；側欄與技能 cut-in 維持原圖。</p></div>"+"<div class='infoCard'><h3>1.1.2</h3><p>修正非霜鐵開局景圖錯位、攻城中重載恢復戰鬥不重複消耗，景圖存在感提高。</p></div>"+"<div class='infoCard'><h3>1.1.1</h3><p>六職業通用隊長借用職業相符指揮官立繪（盾衛艾琳／術師娜雅／斥候洛恩／弩手凱恩／祭司波頓／戰旗薩拉），戰鬥棋盤、側欄與技能 cut-in 生效；名稱與數值不變。</p></div>"+
    "<div class='infoCard'><h3>1.1</h3><p>戰鬥單位立繪全身小圖取代剪影（敵我色框）、受擊閃白／技能光效／進化光柱、進化形態光環與大小色調差異、指揮官技能 cut-in 特寫；戰鬥景圖 13 張全整合（五勢力戰場／主城／要塞攻城／劇情六章，依戰鬥類型自動選圖）。</p></div>"+
  "<div class='infoCard'><h3>1.0 正式版</h3><p>P1 體驗：戰鬥單位小立繪（側欄＋棋盤徽章）、主要圖示改 SVG、國戰直向底部抽屜、五勢力 BGM 差異（設定可關）。定版：更新日誌、攻略摘要、發布包（manifest／APK 指南）。</p></div>"+
  "<div class='infoCard'><h3>B10.1</h3><p>三獸重切（熔岩龜／雷霆鳥／潮歌鯨）、首頁有存檔一屏。</p></div>"+
@@ -684,7 +690,7 @@ function showGuide(){showScreen(backTopBtn()+"<h1>攻略摘要</h1>"+
  "<div class='infoCard'><h3>戰鬥</h3><p>占領 ★ 目標點計分，先達 9 分且領先 2 分勝；8 輪後比分高者勝。移動後可攻擊／技能／防禦／待機，紅圈為可攻擊目標，先看命中傷害預覽再確認。</p></div>"+
  "<div class='infoCard'><h3>國戰</h3><p>占領 12 座據點或全部主城獲勝，主城失守敗北。每旬結算金幣／糧秣，糧秣見底忠誠下降；據點可招募、休整、建設，軍團上限 6 支。</p></div>"+
  "<div class='infoCard'><h3>養成</h3><p>獸 Lv6／Lv9 可進化（50／80 金）；研究三線各 Lv3；內政方針重農／重商／重軍依局勢切換；外交停戰結盟可避免多線作戰。</p></div>"+
- "<div class='infoCard'><h3>補給與疲勞</h3><p>據點須經己方據點連通主城／要塞才有補給（地圖綠色虛線，圖層可開關）；補給中斷（未經己方據點連通主城／要塞）的軍團戰鬥EN-1、士氣-10。行軍與參戰累積疲勞，駐守休整回復；疲勞高時戰力下降，別連續遠征。看AI意圖🎯提前守被盯上的據點。</p></div>"+
+ "<div class='infoCard'><h3>補給與疲勞</h3><p>據點須經己方據點連通主城／要塞才有補給（地圖綠色虛線，圖層可開關）；補給中斷（未經己方據點連通主城／要塞）的軍團戰鬥EN-1、士氣-10。行軍與參戰累積疲勞，駐守休整回復；疲勞高時戰力下降，別連續遠征。看AI意圖🎯提前守被盯上的據點（強意圖標示55–65%、逼近45–55%，有斥候較高）。</p></div>"+
  "<div class='infoCard'><h3>專精、終極技與CP</h3><p>指揮官Lv8選專精A/B（對照卡看差異，重置需重置券並確認），Lv16解鎖終極技。獸有CP費用（2–5），軍團CP上限=10+指揮官等級；編成看協同提示，補齊護衛／輔助／遠程與指揮官協同職責。</p></div>"+
  "<div class='infoCard'><h3>每日挑戰新規則</h3><p>每日挑戰輪替特殊規則（斷補給開局／疲勞加倍／CP上限降低），我方指揮官Lv8帶專精出戰，成績碼會記錄專精配置。</p></div>"+
  "<div class='infoCard'><h3>音樂與音效</h3><p>首頁、五勢力與戰鬥各有BGM主題；設定可分別調整BGM與戰鬥音效SE音量，低階手機可在設定開啟降特效。</p></div>"+
@@ -1926,7 +1932,7 @@ function showSettings(){
    "<h3>字體大小</h3><div class='chips'>"+
    chip("fontSize","small","小")+chip("fontSize","medium","中")+chip("fontSize","large","大")+"</div>"+
    "<p style='color:#9fb0d0'>設定保存在此瀏覽器，重開遊戲自動生效。</p>"+
-   "<h3>資料</h3><p style='color:#9fb0d0'>版本 2.5（P1體驗深化不產圖：戰鬥音效SE分層升級＋SE/BGM音量分開；存檔槽資訊/自動備份/損壞救援/匯出提醒；劇情章節開場立繪對話＋結局後日談；攻略同步2.5；效能載入與低階機降特效開關。主視覺正式版等小兔產圖未替換；BGM三場景編曲/淡入淡出；結算演出/消長事件標記/第一場攻城引導/勢力與連鎖事件/攻略同步/檔案瘦身；首頁按鈕縮窄置中＋半透明露出左右人物；首頁專屬主視覺圖完整顯示不裁切；首頁五勢力景圖拼貼背景；取消左上返回只留底部；AI意圖共用決策；平衡微調；列傳/圖鑑緊湊多欄卡片；底部返回改名/載入進度/補給文案/640據點卡；P0+P1可做項：戰鬥動畫節奏/地圖圖層/專精對照卡/事件40+進階目標/載入提示/攻略同步/每日挑戰新規則；戰鬥景圖提亮：景圖全不透明＋亮度飽和提升、遮罩大幅降低、地形格更透明透景、格線全不透明保留；P0+P1：威脅預告/補給疲勞/專精終極技/CP協同/AI意圖/裝備套裝/據點專精內政事件/消長圖/前三旬引導/成就圖鑑串連/檔案瘦身；六角裁切逐角色焦點；六角裁切立繪；棋盤半透明透出五勢力／攻城／劇情景圖；通用隊長借用立繪；戰鬥特效／技能 cut-in／進化外觀）。匯出會把 JSON 複製到剪貼簿，請確認後再執行。</p>"+
+   "<h3>資料</h3><p style='color:#9fb0d0'>版本 2.5.1（修消長圖壓扁/首頁人物遮擋/AI意圖校準，攻略同步，平衡定版不改；2.5 P1體驗深化不產圖：戰鬥音效SE分層升級＋SE/BGM音量分開；存檔槽資訊/自動備份/損壞救援/匯出提醒；劇情章節開場立繪對話＋結局後日談；攻略同步2.5；效能載入與低階機降特效開關。主視覺正式版等小兔產圖未替換；BGM三場景編曲/淡入淡出；結算演出/消長事件標記/第一場攻城引導/勢力與連鎖事件/攻略同步/檔案瘦身；首頁按鈕縮窄置中＋半透明露出左右人物；首頁專屬主視覺圖完整顯示不裁切；首頁五勢力景圖拼貼背景；取消左上返回只留底部；AI意圖共用決策；平衡微調；列傳/圖鑑緊湊多欄卡片；底部返回改名/載入進度/補給文案/640據點卡；P0+P1可做項：戰鬥動畫節奏/地圖圖層/專精對照卡/事件40+進階目標/載入提示/攻略同步/每日挑戰新規則；戰鬥景圖提亮：景圖全不透明＋亮度飽和提升、遮罩大幅降低、地形格更透明透景、格線全不透明保留；P0+P1：威脅預告/補給疲勞/專精終極技/CP協同/AI意圖/裝備套裝/據點專精內政事件/消長圖/前三旬引導/成就圖鑑串連/檔案瘦身；六角裁切逐角色焦點；六角裁切立繪；棋盤半透明透出五勢力／攻城／劇情景圖；通用隊長借用立繪；戰鬥特效／技能 cut-in／進化外觀）。匯出會把 JSON 複製到剪貼簿，請確認後再執行。</p>"+
    "<button class='bigbtn' onclick='confirmExport()'>匯出遊戲資料 JSON<small>獸與指揮官資料（模組化），自動複製到剪貼簿</small></button>"+
    "<button class='bigbtn' onclick='showMenu()'>返回主選單</button>");
 }
@@ -2776,7 +2782,7 @@ function newCampaign(difficulty,mapId,playerFid){
       armies.push(mkArmy(fid.toLowerCase()+(i+1),fid,CMD_ARCH[fid][i],
         CMD_NAMES[fid][i],spots[i].id,fid==="P"?P_START_BEASTS[i]:START_BEASTS[i]));
   }
-  G={turn:1,version:"2.5",difficulty:difficulty||"normal",mapId:mapId||0,playerFid:playerFid||"P",inventory:[],reputationUntil:0,lastReport:[],
+  G={turn:1,version:"2.5.1",difficulty:difficulty||"normal",mapId:mapId||0,playerFid:playerFid||"P",inventory:[],reputationUntil:0,lastReport:[],
     policy:{P:"farm",E:"trade",F:"military",W:"farm",T:"military"},cmdUsed:{},
     thunderFid:pf==="T"?"P":"T",tideFid:pf==="E"?"P":"E",flameFid:pf==="F"?"P":"F",frostFid:pf==="P"?"P":pf,
     diplomacy:{},research:{},explored:{},
@@ -2992,7 +2998,7 @@ function importSave(){
   codeInputDialog("貼上存檔碼",code=>{
   if(!code)return;
   try{const data=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
-    if(["B1","B2","B3","B4","B5","B5.1","B5.2","B6","B7","B8","B8.1","B9","B10","B10.1","1.0","1.1","1.1.1","1.1.2","1.1.3","1.1.4","1.1.5","2.0","2.0.1","2.1","2.1.1","2.1.2","2.2","2.2.1","2.2.2","2.3","2.3.1","2.4","2.4.1","2.5"].indexOf(data.version)<0){toast("此存檔碼為舊版（A 系列），與大陸版不相容");return;}
+    if(["B1","B2","B3","B4","B5","B5.1","B5.2","B6","B7","B8","B8.1","B9","B10","B10.1","1.0","1.1","1.1.1","1.1.2","1.1.3","1.1.4","1.1.5","2.0","2.0.1","2.1","2.1.1","2.1.2","2.2","2.2.1","2.2.2","2.3","2.3.1","2.4","2.4.1","2.5","2.5.1"].indexOf(data.version)<0){toast("此存檔碼為舊版（A 系列），與大陸版不相容");return;}
     G=data;applyFactionSwap(G.playerFid||"P");normalizeG();const _pb=G.pendingBattle||null;resetTransientState();G.pendingBattle=_pb;pendingBattle=_pb;selBase=capitalOf("P").id;selArmy=null;saveCampaign();if(_pb){resumePendingBattle();}else renderStrategic();toast("存檔匯入成功");}
   catch(e){toast("存檔碼無效");}
   });}
@@ -3828,14 +3834,14 @@ function aiPlanMargin(army,b){
 function computeAiIntent(){if(!G)return;G.aiIntent=G.aiIntent||{};
  /* 2.2 意圖=該勢力依aiAttackPlan（與實際行動共用門檻/排序）第一支會進攻我方據點的軍團目標；
     無軍團達進攻門檻就不預告（不再硬猜相鄰據點）。玩家本旬行動與AI整備仍可能改變結果，
-    且只預告戰力餘裕≥20%的強意圖（弱意圖易因玩家增援取消，不預告）；強意圖標示45–60%、逼近觀察標示35–45%（依實測調低）（舊版標70/90實測僅26.3%）。 */
+    強意圖門檻2.5.1由餘裕20%降至5%（小兔8局零樣本，原門檻過嚴）；標示依實測校準：強意圖55–65%、逼近觀察45–55%（逼近實測命中47%，原標35%偏低；有斥候較高）。 */
  const scout=G.armies.some(a=>a.side==="P"&&a.cmdTid==="scout");
  for(const f of FIDS){if(f==="P")continue;
   let target=null;
   for(const a of G.armies){if(a.side!==f)continue;
    const t=aiAttackPlan(a);
-   if(t&&t.owner==="P"&&aiPlanMargin(a,t)>=(scout?1.1:1.2)){target=t;break;}}
-  if(target){G.aiIntent[f]={baseId:target.id,acc:scout?60:45,tier:"strong"};continue;}
+   if(t&&t.owner==="P"&&aiPlanMargin(a,t)>=(scout?1.0:1.05)){target=t;break;}}
+  if(target){G.aiIntent[f]={baseId:target.id,acc:scout?65:55,tier:"strong"};continue;}
   /* 弱訊號：相鄰逼近我方據點的最強軍團，標示低命中率，不冒充確定進攻 */
   let watch=null,watchPow=-1;
   for(const a of G.armies){if(a.side!==f)continue;
@@ -3844,11 +3850,11 @@ function computeAiIntent(){if(!G)return;G.aiIntent=G.aiIntent||{};
    adjP.sort((x,y)=>(x.type==="resource"?0:1)-(y.type==="resource"?0:1));
    const pw=armyPower(a);if(pw>watchPow){watchPow=pw;watch=adjP[0];}}
   if(!watch){delete G.aiIntent[f];continue;}
-  G.aiIntent[f]={baseId:watch.id,acc:scout?45:35,tier:"watch"};}}
+  G.aiIntent[f]={baseId:watch.id,acc:scout?55:45,tier:"watch"};}}
 function intentTargetIds(){return G&&G.aiIntent?Object.values(G.aiIntent).map(x=>x.baseId):[];}
 function intentHtml(){if(!G||!G.aiIntent||!Object.keys(G.aiIntent).length)return "";
  return "<div style='color:#ffd97a'>🎯 AI意圖預告："+Object.keys(G.aiIntent).map(f=>{
-  const b=baseById(G.aiIntent[f].baseId);return b?FACTIONS[f].short+"→"+b.name+"（"+G.aiIntent[f].acc+"%）":"";}).join("　")+"</div>";}
+  const b=baseById(G.aiIntent[f].baseId);return b?FACTIONS[f].short+"→"+b.name+"（"+(G.aiIntent[f].tier==="strong"?"強意圖":"逼近")+" "+G.aiIntent[f].acc+"%）":"";}).join("　")+"</div>";}
 function maybeInternalEvent(){if(G.over||G.pendingEvent)return;
  if(G.chainEvent&&G.chainEvent.turn<=G.turn){G.pendingEvent={i:G.chainEvent.i,turn:G.turn};G.chainEvent=null;return;}
  if(Math.random()>0.6)return;
@@ -3887,7 +3893,7 @@ function chronicleHtml(){if(!G||!G.history||G.history.length<2)return "<p>勢力
   const marks=(G.keyEvents||[]).map(e=>{const m=String(e).match(/第(\d+)旬/);if(!m)return "";
    const x=((+m[1]-1)/(maxT-1)*W).toFixed(1);
    return "<line x1='"+x+"' y1='4' x2='"+x+"' y2='"+(H-4)+"' stroke='rgba(255,217,122,.45)' stroke-dasharray='3 3'/><circle cx='"+x+"' cy='8' r='3' fill='#ffd97a'><title>"+e+"</title></circle>";}).join("");
-  return "<h3>勢力消長（據點數）</h3><svg width='"+W+"' height='"+H+"' style='background:#10141d;border:1px solid #2a3350;border-radius:8px'>"+marks+lines+"</svg>"+
+  return "<h3>勢力消長（據點數）</h3><svg width='"+W+"' height='"+H+"' viewBox='0 0 "+W+" "+H+"' style='display:block;flex:none;width:min(100%,"+W+"px);height:auto;min-height:"+H+"px;background:#10141d;border:1px solid #2a3350;border-radius:8px'>"+marks+lines+"</svg>"+
    "<div style='color:#9fb0d0;font-size:12px'>金色虛線＝關鍵事件（占領等），點金點看說明</div>"+
   "<div>"+FIDS.map(f=>"<span style='color:"+FACTION_COLORS[f]+"'>■</span>"+FACTIONS[f].short+basesOf(f)).join("　")+"</div>"+
   "<h3>關鍵事件</h3>"+((G.keyEvents||[]).slice(-6).map(e=>"<div>"+e+"</div>").join("")||"<div>尚無</div>");}
