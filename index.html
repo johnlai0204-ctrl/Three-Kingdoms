@@ -9,7 +9,7 @@
 <link rel="manifest" href='data:application/manifest+json,{"name":"蒼穹疆策","short_name":"蒼穹疆策","display":"fullscreen","orientation":"landscape","background_color":"%2310141d","theme_color":"%2310141d","start_url":".","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%2310141d%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2756%27 text-anchor=%27middle%27 fill=%27%23ffd97a%27%3E蒼%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2310141d'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23ffd97a'%3E蒼%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>蒼穹疆策 2.1</title>
+<title>蒼穹疆策 2.2</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;background:#10141d;color:#e8ecf4;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;height:100%}
@@ -233,15 +233,46 @@
 .obChip{padding:2px 7px;border-radius:999px;border:1px solid #3b4a73;background:#1d3a6e}
 .obChip.e{background:#6e1d2a}.obChip.next{outline:2px solid #ffd97a;font-weight:700}.obChip.done{opacity:.35}
 .warnBadge{color:#ffb3b3;font-weight:700}.intentBadge{color:#ffd97a;font-weight:700}
+@keyframes loadGrow{from{width:8%}to{width:92%}}
+/* 2.1.1 640px據點卡防截斷 */
+@media (orientation:landscape) and (max-width:700px){#stratPanel{width:264px}.base{width:15.8%;font-size:8.5px;line-height:1.05;padding:1px 0}.base b{display:block;white-space:normal;overflow:visible;text-overflow:clip;word-break:break-all}.base .bicon{display:none}.base .basemeta{display:none}.base .army{font-size:8px;line-height:1.05;white-space:normal;overflow:visible;text-overflow:clip;word-break:break-all}.base .warnBadge,.base .intentBadge{font-size:7.5px;line-height:1.05;word-break:break-all}}
+/* ===== 2.1.2 列傳/圖鑑緊湊卡片：立繪縮小、徽章正常流、多欄網格 ===== */
+.widePage{width:min(1180px,94vw);position:relative;left:50%;transform:translateX(-50%)}
+.cmdGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px;align-items:start}
+.cardGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:8px;align-items:start}
+.cmdCard,.beastCard{padding:8px 10px;line-height:1.45;gap:9px;margin:0}
+.cmdCard .portrait,.beastCard .portrait{width:70px;border-radius:8px}
+.cmdBody,.beastBody{min-width:0;flex:1}
+.cmdName{line-height:1.4}
+.cmdPassive{line-height:1.45;margin-top:1px}
+.badgeRow{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0}
+.specBadge{display:inline-flex;align-items:center;padding:3px 8px;min-height:0;border-radius:999px;border:1px solid #3b4a73;background:#1b2438;color:#e8ecf4;font-size:12px;line-height:1.35;white-space:normal}
+.specBadge.on{background:#7a5b12;border-color:#c9a227;font-weight:700}
+.cmdBio{margin:0;color:#9fb0d0;font-size:.93em;line-height:1.45}
+.beastBody h3{margin:0 0 3px;font-size:15px;line-height:1.4}
+.beastForm{margin:2px 0;font-size:.93em;line-height:1.45}
+@media (max-width:700px){
+ .widePage{width:auto;left:auto;transform:none}
+ .cmdGrid,.cardGrid{grid-template-columns:1fr 1fr;gap:6px}
+ .cmdCard,.beastCard{padding:6px 7px;gap:6px;font-size:12px}
+ .cmdCard .portrait,.beastCard .portrait{width:50px;border-radius:6px}
+ .specBadge{font-size:11px;padding:2px 6px}
+ .beastBody h3{font-size:12.5px}
+}
+@media (max-width:420px){
+ .cmdCard .portrait,.beastCard .portrait{width:42px}
+ .cmdCard,.beastCard{font-size:11.5px}
+}
+
 </style>
 </head>
 <body>
-<div id="bootFallback" style="padding:24px;line-height:1.8">
-<h1>蒼穹疆策</h1><p>遊戲載入中（立繪／景圖解碼）…</p><div style="height:10px;background:#24304d;border-radius:99px;overflow:hidden;max-width:420px"><div id="loadFill" style="height:100%;width:35%;background:#ffd97a;border-radius:99px;transition:width .3s"></div></div><p id="loadPct">載入中…若一直停在此畫面，代表目前檢視器不執行遊戲程式，請下載檔案後用 Chrome 開啟，並橫放手機遊玩。</p></div>
+<div id="bootFallback" style="position:fixed;inset:0;z-index:100;background:#10141d;padding:24px;line-height:1.8;overflow:auto">
+<h1>蒼穹疆策</h1><p>遊戲載入中（立繪／景圖解碼）…</p><div style="height:10px;background:#24304d;border-radius:99px;overflow:hidden;max-width:420px"><div id="loadFill" style="height:100%;width:8%;background:#ffd97a;border-radius:99px;transition:width .25s;animation:loadGrow 2.4s ease-out forwards"></div></div><p id="loadPct">載入中…若一直停在此畫面，代表目前檢視器不執行遊戲程式，請下載檔案後用 Chrome 開啟，並橫放手機遊玩。</p></div>
 <div id="app">
   <div id="rotateHint">建議將手機橫放遊玩，戰場會大很多</div>
   <div id="topbar">
-    <span class="title">蒼穹疆策 2.1</span>
+    <span class="title">蒼穹疆策 2.2</span>
     <span class="score p">我方 <span id="scoreP">0</span> 分</span>
     <span id="roundInfo">第 1 輪</span>
     <span class="score e">敵方 <span id="scoreE">0</span> 分</span>
@@ -595,23 +626,23 @@ function toggleStratDrawer(){stratDrawerOpen=!stratDrawerOpen;
  const h=document.getElementById("drawerHandle");if(h)h.textContent=stratDrawerOpen?"收合面板 ▾":"展開面板 ▴";}
 /* 1.0 更新日誌＋攻略摘要 */
 function showChangelog(){showScreen(backTopBtn()+"<h1>更新日誌</h1>"+
- "<div class='infoCard'><h3>2.1</h3><p>P0+P1可做項：戰鬥動畫節奏（滑行緩動、暴擊浮字放大、敵方速度含跳過動畫）、國戰地圖圖層開關（補給／意圖／疲勞／勢力範圍）、專精A/B對照卡與重置確認、列傳專精徽章與終極技、內政事件擴至40＋進階目標、載入進度提示、攻略同步、每日挑戰特殊規則輪替與成績碼專精記錄。平衡定版與報告修復待AG報告，未猜測調整。存檔相容B1–2.1。</p></div>"+"<div class='infoCard'><h3>2.0.1</h3><p>戰鬥背景提亮：景圖改全不透明並提升亮度／飽和，深藍遮罩大幅降低；地形格透明度再降（平原等 0.35、水域／山地／城牆／目標 0.50）讓景圖透出，格線改全不透明獨立繪製，雪原靠格線與地形圖示辨識。存檔相容 B1–2.0.1，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.0</h3><p>P0+P1 全執行：啟動順序條與威脅預告、補給線與疲勞、Lv8專精分支與Lv16終極技、CP計費與編成協同、AI意圖預告、裝備36件套裝強化、據點專精與內政事件、旬末消長圖、前三旬引導、檔案瘦身、成就圖鑑里程碑。存檔相容B1–2.0。</p></div>"+"<div class='infoCard'><h3>1.1.5</h3><p>戰鬥六角裁切改逐角色焦點（72 角色依核對表逐一修正，zoom 1.15 水平平移，敵方鏡像焦點取 1-fx），頭頂與主體不再被統一焦點裁掉。</p></div>"+"<div class='infoCard'><h3>1.1.4</h3><p>棋盤格改半透明讓戰鬥景圖透出（地形色分級保留辨識、格線加強、深色遮罩防雪原洗白）；設定頁景圖文案更新。併含 1.1.3 六角裁切立繪。</p></div>"+"<div class='infoCard'><h3>1.1.3</h3><p>戰鬥單位立繪改六角裁切貼合棋盤格，敵我色框沿六角邊，血條／護盾數字描邊保可讀；側欄與技能 cut-in 維持原圖。</p></div>"+"<div class='infoCard'><h3>1.1.2</h3><p>修正非霜鐵開局景圖錯位、攻城中重載恢復戰鬥不重複消耗，景圖存在感提高。</p></div>"+"<div class='infoCard'><h3>1.1.1</h3><p>六職業通用隊長借用職業相符指揮官立繪（盾衛艾琳／術師娜雅／斥候洛恩／弩手凱恩／祭司波頓／戰旗薩拉），戰鬥棋盤、側欄與技能 cut-in 生效；名稱與數值不變。</p></div>"+
+ "<div class='infoCard'><h3>2.2</h3><p>取消左上「返回主選單」，只留底部返回；AI意圖預告改與AI實際進攻決策共用同一套門檻與排序（無軍團達門檻就不預告），強意圖標示45–60%、逼近觀察標示35–45%（依實測調低）（舊版實測26.3%）；依AG平衡模擬保守微調：焰砂起始金-25糧-15守軍護盾-4、碧潮起始金-10糧-5、雷霆起始金+20糧+10。存檔相容B1–2.2。</p></div>"+"<div class='infoCard'><h3>2.1.2</h3><p>指揮官列傳改緊湊多欄卡片：立繪縮小、專精徽章正常流排版不再遮字、卡高依內容消除大片空白（桌機多欄、手機兩欄）；契約獸圖鑑同類卡同步緊湊多欄。存檔相容B1–2.1.2，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.1.1</h3><p>底部返回改名「返回主選單」保留（勢力選擇回上一層不改）；載入全屏覆蓋＋進度動畫至100%；新局advClaimed初始化；補給中斷文案澄清；640px據點卡防截斷。存檔相容B1–2.1.1，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.1</h3><p>P0+P1可做項：戰鬥動畫節奏（滑行緩動、暴擊浮字放大、敵方速度含跳過動畫）、國戰地圖圖層開關（補給／意圖／疲勞／勢力範圍）、專精A/B對照卡與重置確認、列傳專精徽章與終極技、內政事件擴至40＋進階目標、載入進度提示、攻略同步、每日挑戰特殊規則輪替與成績碼專精記錄。平衡定版與報告修復待AG報告，未猜測調整。存檔相容B1–2.1。</p></div>"+"<div class='infoCard'><h3>2.0.1</h3><p>戰鬥背景提亮：景圖改全不透明並提升亮度／飽和，深藍遮罩大幅降低；地形格透明度再降（平原等 0.35、水域／山地／城牆／目標 0.50）讓景圖透出，格線改全不透明獨立繪製，雪原靠格線與地形圖示辨識。存檔相容 B1–2.0.1，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.0</h3><p>P0+P1 全執行：啟動順序條與威脅預告、補給線與疲勞、Lv8專精分支與Lv16終極技、CP計費與編成協同、AI意圖預告、裝備48件套裝強化、據點專精與內政事件、旬末消長圖、前三旬引導、檔案瘦身、成就圖鑑里程碑。存檔相容B1–2.0。</p></div>"+"<div class='infoCard'><h3>1.1.5</h3><p>戰鬥六角裁切改逐角色焦點（72 角色依核對表逐一修正，zoom 1.15 水平平移，敵方鏡像焦點取 1-fx），頭頂與主體不再被統一焦點裁掉。</p></div>"+"<div class='infoCard'><h3>1.1.4</h3><p>棋盤格改半透明讓戰鬥景圖透出（地形色分級保留辨識、格線加強、深色遮罩防雪原洗白）；設定頁景圖文案更新。併含 1.1.3 六角裁切立繪。</p></div>"+"<div class='infoCard'><h3>1.1.3</h3><p>戰鬥單位立繪改六角裁切貼合棋盤格，敵我色框沿六角邊，血條／護盾數字描邊保可讀；側欄與技能 cut-in 維持原圖。</p></div>"+"<div class='infoCard'><h3>1.1.2</h3><p>修正非霜鐵開局景圖錯位、攻城中重載恢復戰鬥不重複消耗，景圖存在感提高。</p></div>"+"<div class='infoCard'><h3>1.1.1</h3><p>六職業通用隊長借用職業相符指揮官立繪（盾衛艾琳／術師娜雅／斥候洛恩／弩手凱恩／祭司波頓／戰旗薩拉），戰鬥棋盤、側欄與技能 cut-in 生效；名稱與數值不變。</p></div>"+
    "<div class='infoCard'><h3>1.1</h3><p>戰鬥單位立繪全身小圖取代剪影（敵我色框）、受擊閃白／技能光效／進化光柱、進化形態光環與大小色調差異、指揮官技能 cut-in 特寫；戰鬥景圖 13 張全整合（五勢力戰場／主城／要塞攻城／劇情六章，依戰鬥類型自動選圖）。</p></div>"+
  "<div class='infoCard'><h3>1.0 正式版</h3><p>P1 體驗：戰鬥單位小立繪（側欄＋棋盤徽章）、主要圖示改 SVG、國戰直向底部抽屜、五勢力 BGM 差異（設定可關）。定版：更新日誌、攻略摘要、發布包（manifest／APK 指南）。</p></div>"+
  "<div class='infoCard'><h3>B10.1</h3><p>三獸重切（熔岩龜／雷霆鳥／潮歌鯨）、首頁有存檔一屏。</p></div>"+
  "<div class='infoCard'><h3>B10</h3><p>正式美術 72 角色全整合（列傳 48＋圖鑑 24）。</p></div>"+
  "<div class='infoCard'><h3>B9</h3><p>整體介面優化：首頁一屏、戰鬥選單收合、國戰四頁籤、toast／遊戲內彈窗。</p></div>"+
  "<div class='infoCard'><h3>B6–B8</h3><p>48 指揮官、新獸專屬技能、勢力劇情、回放重演、每日／非同步挑戰、640 版面修復。</p></div>"+
- "<button class='bigbtn' onclick='showMenu()'>返回</button>");}
+ "<button class='bigbtn' onclick='showMenu()'>返回主選單</button>");}
 function showGuide(){showScreen(backTopBtn()+"<h1>攻略摘要</h1>"+
  "<div class='infoCard'><h3>戰鬥</h3><p>占領 ★ 目標點計分，先達 9 分且領先 2 分勝；8 輪後比分高者勝。移動後可攻擊／技能／防禦／待機，紅圈為可攻擊目標，先看命中傷害預覽再確認。</p></div>"+
  "<div class='infoCard'><h3>國戰</h3><p>占領 12 座據點或全部主城獲勝，主城失守敗北。每旬結算金幣／糧秣，糧秣見底忠誠下降；據點可招募、休整、建設，軍團上限 6 支。</p></div>"+
  "<div class='infoCard'><h3>養成</h3><p>獸 Lv6／Lv9 可進化（50／80 金）；研究三線各 Lv3；內政方針重農／重商／重軍依局勢切換；外交停戰結盟可避免多線作戰。</p></div>"+
- "<div class='infoCard'><h3>補給與疲勞</h3><p>據點須經己方據點連通主城／要塞才有補給（地圖綠色虛線，圖層可開關）；斷補給軍團戰鬥EN-1、士氣-10。行軍與參戰累積疲勞，駐守休整回復；疲勞高時戰力下降，別連續遠征。看AI意圖🎯提前守被盯上的據點。</p></div>"+
+ "<div class='infoCard'><h3>補給與疲勞</h3><p>據點須經己方據點連通主城／要塞才有補給（地圖綠色虛線，圖層可開關）；補給中斷（未經己方據點連通主城／要塞）的軍團戰鬥EN-1、士氣-10。行軍與參戰累積疲勞，駐守休整回復；疲勞高時戰力下降，別連續遠征。看AI意圖🎯提前守被盯上的據點。</p></div>"+
  "<div class='infoCard'><h3>專精、終極技與CP</h3><p>指揮官Lv8選專精A/B（對照卡看差異，重置需重置券並確認），Lv16解鎖終極技。獸有CP費用（2–5），軍團CP上限=10+指揮官等級；編成看協同提示，補齊護衛／輔助／遠程與指揮官協同職責。</p></div>"+
  "<div class='infoCard'><h3>每日挑戰新規則</h3><p>每日挑戰輪替特殊規則（斷補給開局／疲勞加倍／CP上限降低），我方指揮官Lv8帶專精出戰，成績碼會記錄專精配置。</p></div>"+
  "<div class='infoCard'><h3>勢力</h3><p>霜鐵均衡、碧潮水戰、焰砂進攻、森語回復、雷霆爆發；依地圖與難度選開局，完整攻略見隨附文件。</p></div>"+
- "<button class='bigbtn' onclick='showMenu()'>返回</button>");}
+ "<button class='bigbtn' onclick='showMenu()'>返回主選單</button>");}
 let S=null;
 function buildUnit(spec,side,idx,pos,diffMult){
   const t=spec.kind==="commander"?COMMANDERS[spec.tid]:BEASTS[spec.tid];
@@ -1686,9 +1717,9 @@ function showSettings(){
    "<h3>字體大小</h3><div class='chips'>"+
    chip("fontSize","small","小")+chip("fontSize","medium","中")+chip("fontSize","large","大")+"</div>"+
    "<p style='color:#9fb0d0'>設定保存在此瀏覽器，重開遊戲自動生效。</p>"+
-   "<h3>資料</h3><p style='color:#9fb0d0'>版本 2.1（P0+P1可做項：戰鬥動畫節奏/地圖圖層/專精對照卡/事件40+進階目標/載入提示/攻略同步/每日挑戰新規則；戰鬥景圖提亮：景圖全不透明＋亮度飽和提升、遮罩大幅降低、地形格更透明透景、格線全不透明保留；P0+P1：威脅預告/補給疲勞/專精終極技/CP協同/AI意圖/裝備套裝/據點專精內政事件/消長圖/前三旬引導/成就圖鑑串連/檔案瘦身；六角裁切逐角色焦點；六角裁切立繪；棋盤半透明透出五勢力／攻城／劇情景圖；通用隊長借用立繪；戰鬥特效／技能 cut-in／進化外觀）。匯出會把 JSON 複製到剪貼簿，請確認後再執行。</p>"+
+   "<h3>資料</h3><p style='color:#9fb0d0'>版本 2.2（取消左上返回只留底部；AI意圖共用決策；平衡微調；列傳/圖鑑緊湊多欄卡片；底部返回改名/載入進度/補給文案/640據點卡；P0+P1可做項：戰鬥動畫節奏/地圖圖層/專精對照卡/事件40+進階目標/載入提示/攻略同步/每日挑戰新規則；戰鬥景圖提亮：景圖全不透明＋亮度飽和提升、遮罩大幅降低、地形格更透明透景、格線全不透明保留；P0+P1：威脅預告/補給疲勞/專精終極技/CP協同/AI意圖/裝備套裝/據點專精內政事件/消長圖/前三旬引導/成就圖鑑串連/檔案瘦身；六角裁切逐角色焦點；六角裁切立繪；棋盤半透明透出五勢力／攻城／劇情景圖；通用隊長借用立繪；戰鬥特效／技能 cut-in／進化外觀）。匯出會把 JSON 複製到剪貼簿，請確認後再執行。</p>"+
    "<button class='bigbtn' onclick='confirmExport()'>匯出遊戲資料 JSON<small>獸與指揮官資料（模組化），自動複製到剪貼簿</small></button>"+
-   "<button class='bigbtn' onclick='showMenu()'>返回</button>");
+   "<button class='bigbtn' onclick='showMenu()'>返回主選單</button>");
 }
 applySettings();
 
@@ -1805,7 +1836,7 @@ function showReplay(idx,mode){
   stopReplayAuto();
   if(!lastReplay||!lastReplay.steps||!lastReplay.steps.length){
     showScreen("<h1>戰鬥回放</h1><p>尚無回放紀錄，先打一場戰鬥吧。</p>"+
-     "<button class='bigbtn' onclick='showMenu()'>返回</button>");
+     "<button class='bigbtn' onclick='showMenu()'>返回主選單</button>");
     return;
   }
   const total=lastReplay.steps.length;
@@ -1946,7 +1977,7 @@ function showChallenge(){
    "<button class='bigbtn' onclick=\"copyChallengeCode('"+ch.code+"')\">複製挑戰碼<small>朋友在「輸入挑戰碼」貼上即可打同一局</small></button>"+
    "<button class='bigbtn' onclick='inputAsyncChallengeCode()'>輸入挑戰碼<small>挑戰朋友傳來的那一局（CQ8-…）</small></button>"+
    "<button class='bigbtn' onclick='inputScoreCodes()'>成績碼互比<small>貼上雙方成績碼（CQS-…）比分數</small></button>"+
-   "<button class='bigbtn' onclick='showMenu()'>返回</button>");}
+   "<button class='bigbtn' onclick='showMenu()'>返回主選單</button>");}
 const DAILY_RULES=[{id:"supply",name:"斷補給開局",desc:"我方士氣-15、指揮官EN-1"},
  {id:"fatigue",name:"疲勞加倍",desc:"我方全員EN-2"},
  {id:"cp",name:"CP上限降低",desc:"我方只帶CP≤3的獸"}];
@@ -2001,7 +2032,7 @@ function showDaily(){
    "<button class='bigbtn' onclick='startDaily()'>開始今日挑戰<small>同一天所有人同一局（日期種子固定）</small></button>"+
    "<button class='bigbtn' onclick=\"copyDailyCode('"+code+"')\">複製挑戰碼<small>朋友輸入同一碼即可挑戰同一局</small></button>"+
    "<button class='bigbtn' onclick='inputChallengeCode()'>輸入挑戰碼<small>挑戰朋友分享的那一局</small></button>"+
-   "<button class='bigbtn' onclick='showMenu()'>返回</button>");
+   "<button class='bigbtn' onclick='showMenu()'>返回主選單</button>");
 }
 
 let toastTimer=null;
@@ -2016,7 +2047,7 @@ function codeInputDialog(title,cb,preset){
     catch(e){toast("無法讀取剪貼簿，請長按輸入框貼上");}};
 }
 function confirmExport(){codeInputDialog('匯出遊戲資料 JSON？按確定複製到剪貼簿',v=>{exportGameData();},'');}
-function backTopBtn(){return "<button class='backTop' onclick='showMenu()'>‹ 返回主選單</button><br>";}
+function backTopBtn(){return "";} /* 2.2 取消左上返回主選單，只留底部 */
 let stratTab="army",recruitFilter="全部",beastFilter="全部",cmdFilter="全部",teamFilter="全部";
 let stratLayers={supply:true,intent:true,fatigue:false,territory:false};
 try{const _l=JSON.parse(store.get("cangqiong-layers")||"null");if(_l)stratLayers={...stratLayers,..._l};}catch(e){}
@@ -2075,7 +2106,7 @@ $("btnHelp").onclick=()=>{
    "<button onclick='hideOverlay()'>知道了</button>");
 };
 window.addEventListener("resize",render);
-var bf=document.getElementById("bootFallback");if(bf)bf.style.display="none";
+var bf=document.getElementById("bootFallback");if(bf){var lf=document.getElementById("loadFill"),lp=document.getElementById("loadPct");if(lf){lf.style.animation="none";lf.style.width="100%";}if(lp)lp.textContent="載入完成";setTimeout(function(){bf.style.display="none";},140);}
 try{showMenu();}catch(e){document.body.insertAdjacentHTML("beforeend",
   "<div style='padding:20px'>載入錯誤："+e.message+"<br>請下載檔案後用 Chrome 開啟。</div>");}
 try{startGame(Math.floor(Math.random()*1e9));}catch(e){}
@@ -2191,7 +2222,7 @@ function showStory(){
     (unlocked?"<button class='bigbtn' onclick=\"startFactionStory('"+fid+"')\">"+fc.title+(fDone?" ✓已完成":"")+
       "<small>"+fc.text+"<br>"+fc.reward+"</small></button>"
      :"<button class='bigbtn' disabled>"+fc.title+"（完成任三章主線劇情後解鎖）<small>"+fc.text+"</small></button>")+
-    "<button class='bigbtn' onclick='showMenu()'>返回</button>");
+    "<button class='bigbtn' onclick='showMenu()'>返回主選單</button>");
 }
 function startStory(i){
   const c=STORY[i];hideScreen();
@@ -2206,19 +2237,21 @@ function showCommanders(){
   applyFactionSwap(currentPlayerFid);
   const frow="<div class='filterRow'>"+["全部"].concat(FIDS.map(f=>FACTIONS[f].short)).map(r=>
     "<button class='chip"+(cmdFilter===r?" on":"")+"' onclick=\"cmdFilter='"+r+"';showCommanders()\">"+r+"</button>").join("")+"</div>";
-  showScreen(backTopBtn()+"<h1>指揮官列傳（48 名）</h1><p style='color:#9fb0d0'>每勢力 9–10 名：前 4 名開局領軍，其餘在增援池，可於國戰面板以 80 金徵召（軍團上限 6 支）。</p>"+frow+
+  showScreen("<div class='widePage'>"+backTopBtn()+"<h1>指揮官列傳（48 名）</h1><p style='color:#9fb0d0'>每勢力 9–10 名：前 4 名開局領軍，其餘在增援池，可於國戰面板以 80 金徵召（軍團上限 6 支）。</p>"+frow+
    FIDS.filter(f=>cmdFilter==="全部"||FACTIONS[f].short===cmdFilter).map(f=>
-    "<h3>"+FACTIONS[f].name+"</h3>"+CMD_NAMES[f].map((n,i)=>
-      "<div class='infoCard artFlex' style='margin:6px 0'>"+(artImg(n)||commanderIconSVG(CMD_ARCH[f][i],f,36))+
-      "<div><b>"+n+"</b>（"+COMMANDERS[CMD_ARCH[f][i]].cls+(i>=4?"・增援池":"")+"）被動："+
-      CMD_PASSIVE[CMD_ARCH[f][i]]+"<br><span class='chip on'>專精A "+SPEC[CMD_ARCH[f][i]].A.name+"</span> <span class='chip'>專精B "+SPEC[CMD_ARCH[f][i]].B.name+"</span> <span class='chip'>★Lv16 "+ULT[CMD_ARCH[f][i]].name+"："+ULT[CMD_ARCH[f][i]].desc+"</span><br><span style='color:#9fb0d0'>"+(CMD_BIO[n]||"")+"</span></div></div>").join("")
-    ).join("")+"<button class='bigbtn' onclick='showMenu()'>返回</button>");
+    "<h3>"+FACTIONS[f].name+"</h3><div class='cmdGrid'>"+CMD_NAMES[f].map((n,i)=>
+      "<div class='infoCard artFlex cmdCard'>"+(artImg(n)||commanderIconSVG(CMD_ARCH[f][i],f,36))+
+      "<div class='cmdBody'><div class='cmdName'><b>"+n+"</b>（"+COMMANDERS[CMD_ARCH[f][i]].cls+(i>=4?"・增援池":"")+"）</div>"+
+      "<div class='cmdPassive'>被動："+CMD_PASSIVE[CMD_ARCH[f][i]]+"</div>"+
+      "<div class='badgeRow'><span class='specBadge on'>專精A "+SPEC[CMD_ARCH[f][i]].A.name+"</span><span class='specBadge'>專精B "+SPEC[CMD_ARCH[f][i]].B.name+"</span><span class='specBadge'>★Lv16 "+ULT[CMD_ARCH[f][i]].name+"："+ULT[CMD_ARCH[f][i]].desc+"</span></div>"+
+      "<p class='cmdBio'>"+(CMD_BIO[n]||"")+"</p></div></div>").join("")+"</div>"
+    ).join("")+"<button class='bigbtn' onclick='showMenu()'>返回主選單</button></div>");
 }
 function showAchievements(){
   const all=JSON.parse(store.get("cangqiong-achievements")||"[]");
   showScreen(backTopBtn()+"<h1>成就總覽</h1>"+
     (all.length?all.map(a=>"<p>🏆 "+a+"</p>").join(""):"<p>尚未獲得成就，完成一場國戰戰役吧。</p>")+milestoneHtml(all)+
-    "<button class='bigbtn' onclick='showMenu()'>返回</button>");
+    "<button class='bigbtn' onclick='showMenu()'>返回主選單</button>");
 }
 function exportGameData(){
   copyCode(JSON.stringify({beasts:BEASTS,commanders:COMMANDERS,skills:SKILLS}),
@@ -2244,17 +2277,17 @@ function showBestiary(){
   const elems=["全部","森","焰","岩","雷"];
   const frow="<div class='filterRow'>"+roles.concat(elems.slice(1)).map(r=>
     "<button class='chip"+(beastFilter===r?" on":"")+"' onclick=\"beastFilter='"+r+"';showBestiary()\">"+r+"</button>").join("")+"</div>";
-  showScreen(backTopBtn()+"<h1>契約獸圖鑑（72 形態總覽）</h1><p style='color:#9fb0d0'>24 家族 × 基礎／進化A守護／進化C攻勢 ＝ 72 形態；每家族另有二次進化（Lv9）附列於後。</p>"+frow+
+  showScreen("<div class='widePage'>"+backTopBtn()+"<h1>契約獸圖鑑（72 形態總覽）</h1><p style='color:#9fb0d0'>24 家族 × 基礎／進化A守護／進化C攻勢 ＝ 72 形態；每家族另有二次進化（Lv9）附列於後。</p>"+frow+
     "<div class='cardGrid'>"+
     Object.keys(BEASTS).filter(tid=>beastFilter==="全部"||BEASTS[tid].cls===beastFilter||BEASTS[tid].element===beastFilter).map(tid=>{const b=BEASTS[tid];
-      return "<div class='infoCard artFlex'>"+artImg(b.name)+"<div><h3 style='margin:2px 0'><span class='elemDot' style='background:"+(ELEM_COLOR[b.element]||"#888")+"'></span>"+b.name+"（"+b.cls+"・"+b.element+"）移"+b.st[6]+
+      return "<div class='infoCard artFlex beastCard'>"+artImg(b.name)+"<div class='beastBody'><h3><span class='elemDot' style='background:"+(ELEM_COLOR[b.element]||"#888")+"'></span>"+b.name+"（"+b.cls+"・"+b.element+"）移"+b.st[6]+
       (b.moveType==="fly"?"・飛行":b.moveType==="aqua"?"・水棲":"")+
       "・技能「"+SKILLS[b.skill].name+"」"+SKILLS[b.skill].desc+"・招募"+b.cost+"金</h3>"+
-      beastForms(tid).map(f=>"<p style='margin:2px 0 2px 14px'><b>"+f.name+"</b> HP"+f.hp+
+      beastForms(tid).map(f=>"<p class='beastForm'><b>"+f.name+"</b> HP"+f.hp+
         " 攻"+f.atk+" 防"+f.def+" 術"+f.mag+" 速"+f.spd+
         " <span style='color:#9fb0d0'>外觀："+f.look+"</span></p>").join("")+"</div></div>";
     }).join("")+"</div>"+
-    "<button class='bigbtn' onclick='showMenu()'>返回</button>");
+    "<button class='bigbtn' onclick='showMenu()'>返回主選單</button></div>");
 }
 let teamSel={commander:"shield",beasts:["rock","flame","feather"],map:0,difficulty:"normal"};
 function showTeamSelect(){
@@ -2283,7 +2316,7 @@ function showTeamSelect(){
    "<h3>難度</h3><div class='chips'>"+diffChips+"</div>"+
    "<button class='bigbtn' "+(teamSel.beasts.length===3?"":"disabled style='opacity:.4'")+
    " onclick='startQuickBattle()'>開戰<small>敵方隨機編成</small></button>"+
-   "<button class='bigbtn' onclick='showMenu()'>返回</button>");
+   "<button class='bigbtn' onclick='showMenu()'>返回主選單</button>");
 }
 function toggleBeast(k){
   const i=teamSel.beasts.indexOf(k);
@@ -2501,7 +2534,7 @@ function newCampaign(difficulty,mapId,playerFid){
       armies.push(mkArmy(fid.toLowerCase()+(i+1),fid,CMD_ARCH[fid][i],
         CMD_NAMES[fid][i],spots[i].id,fid==="P"?P_START_BEASTS[i]:START_BEASTS[i]));
   }
-  G={turn:1,version:"2.1",difficulty:difficulty||"normal",mapId:mapId||0,playerFid:playerFid||"P",inventory:[],reputationUntil:0,lastReport:[],
+  G={turn:1,version:"2.2",difficulty:difficulty||"normal",mapId:mapId||0,playerFid:playerFid||"P",inventory:[],reputationUntil:0,lastReport:[],
     policy:{P:"farm",E:"trade",F:"military",W:"farm",T:"military"},cmdUsed:{},
     thunderFid:pf==="T"?"P":"T",tideFid:pf==="E"?"P":"E",flameFid:pf==="F"?"P":"F",frostFid:pf==="P"?"P":pf,
     diplomacy:{},research:{},explored:{},
@@ -2509,16 +2542,16 @@ function newCampaign(difficulty,mapId,playerFid){
     grain:{P:90,E:90,F:90,W:90,T:90},
     bases,armies,
     log:["【"+md.name+"】"+FACTIONS.P.name+"立誓：占領 12 座據點或全部主城，統一誓約諸國；主城失守則敗北。"],
-    over:false,winner:null,history:[],keyEvents:[],aiIntent:{},pendingEvent:null,guideClaimed:{},specReset:1,evoMarks:0};
+    over:false,winner:null,history:[],keyEvents:[],aiIntent:{},pendingEvent:null,guideClaimed:{},advClaimed:{},specReset:1,evoMarks:0};
   for(const fid of FIDS)G.cmdUsed[fid]=G.armies.filter(a=>a.side===fid).map(a=>a.cmdName);
   /* 平衡微調（B4模擬觀察）：雷霆相對弱勢→起始金+40、糧+20、守軍護盾+4；
      碧潮結束太快→起始金-30、糧-10。幅度保守。 */
-  G.gold[G.thunderFid]+=60;G.grain[G.thunderFid]+=30; /* B8 雷霆小加：起始金再+20（累計+60） */
-  G.gold[G.tideFid]=Math.max(60,G.gold[G.tideFid]-15); /* B5.2 碧潮20/100場偏低，減弱原削弱 */
-  G.grain[G.tideFid]=Math.max(30,G.grain[G.tideFid]-5);
+  G.gold[G.thunderFid]+=80;G.grain[G.thunderFid]+=40; /* 2.2 AG11雷霆25%下緣：起始金+20糧+10（累計+80/+40） */
+  G.gold[G.tideFid]=Math.max(60,G.gold[G.tideFid]-25); /* 2.2 AG11碧潮55%上緣：起始金再-10 */
+  G.grain[G.tideFid]=Math.max(30,G.grain[G.tideFid]-10);
   /* B5.2 大樣本平衡（各20場）：焰砂0/20、終局據點2.7，中央受圍崩盤→
      起始金+95、糧+55、守軍護盾+14（迭代：+110版焰砂35%但霜鐵25%/碧潮20%，故收斂且不削霜鐵）。 */
-  G.gold[G.flameFid]+=95;G.grain[G.flameFid]+=55;
+  G.gold[G.flameFid]+=70;G.grain[G.flameFid]+=40; /* 2.2 AG11焰砂65%速攻9.3旬：起始金-25糧-15（仍保留中央受圍補償大部） */
   /* B6 大樣本平衡（B5.2各40場）：霜鐵60%偏高、其餘35–40%，霜鐵起始金-70、糧-30、守軍護盾-8（首輪-35後仍63%，再加一輪）。 */
   G.gold[G.frostFid]=Math.max(60,G.gold[G.frostFid]-70); /* B8.1 各40場定版：霜鐵55%碧潮25%全在25–55%內，不再調整（試削-20一輪霜鐵27/40屬隨機變異，已還原） */
   G.grain[G.frostFid]=Math.max(30,G.grain[G.frostFid]-30);
@@ -2711,7 +2744,7 @@ function importSave(){
   codeInputDialog("貼上存檔碼",code=>{
   if(!code)return;
   try{const data=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
-    if(["B1","B2","B3","B4","B5","B5.1","B5.2","B6","B7","B8","B8.1","B9","B10","B10.1","1.0","1.1","1.1.1","1.1.2","1.1.3","1.1.4","1.1.5","2.0","2.0.1","2.1"].indexOf(data.version)<0){toast("此存檔碼為舊版（A 系列），與大陸版不相容");return;}
+    if(["B1","B2","B3","B4","B5","B5.1","B5.2","B6","B7","B8","B8.1","B9","B10","B10.1","1.0","1.1","1.1.1","1.1.2","1.1.3","1.1.4","1.1.5","2.0","2.0.1","2.1","2.1.1","2.1.2","2.2"].indexOf(data.version)<0){toast("此存檔碼為舊版（A 系列），與大陸版不相容");return;}
     G=data;applyFactionSwap(G.playerFid||"P");normalizeG();const _pb=G.pendingBattle||null;resetTransientState();G.pendingBattle=_pb;pendingBattle=_pb;selBase=capitalOf("P").id;selArmy=null;saveCampaign();if(_pb){resumePendingBattle();}else renderStrategic();toast("存檔匯入成功");}
   catch(e){toast("存檔碼無效");}
   });}
@@ -2832,7 +2865,7 @@ function defShieldOf(base){
   if(base.focus==="mil")s+=6;
   if(basesOf(base.owner)<=4)s+=10; /* 抗雪球守軍強化 */
   if(G.thunderFid&&base.owner===G.thunderFid)s+=6; /* 雷霆微調：守軍護盾+6（B5.1 再+2） */
-  if(G.flameFid&&base.owner===G.flameFid)s+=14; /* B5.2 焰砂微調：守軍護盾+14 */
+  if(G.flameFid&&base.owner===G.flameFid)s+=10; /* 2.2 AG11焰砂偏高：守軍護盾+14→+10 */
   if(G.frostFid&&base.owner===G.frostFid)s-=8; /* B6 霜鐵微調：守軍護盾-8 */
   return Math.max(0,s);
 }
@@ -3158,17 +3191,13 @@ function seasonAttackFactor(){
   const season=(G.turn-1)%4;
   return season===1?0.85:(season===3?1.18:1); /* 夏戰積極、冬休防守 */
 }
-function aiArmyAct(army,auto){
-  if(army.moved||G.over)return;
-  if((army.fatigue||0)>=80&&supplyConnected(army)){army.moved=true;
-    glog(army.cmdName+" 部隊疲勞過高，駐守補給據點休整");return;}
+/* 2.2 AI進攻決策抽共用：aiArmyAct實際行動與computeAiIntent意圖預告同一套門檻/排序 */
+function aiAttackPlan(army){
+  if(!army||army.moved||G.over)return null;
+  if((army.fatigue||0)>=80&&supplyConnected(army))return null;
   const ownCapital=capitalOf(army.side).id;
-  if(army.base===ownCapital&&armiesAt(ownCapital,army.side).length<=1&&G.turn<=8){
-    army.moved=true;
-    if(army.auto&&army.side==="P")glog(army.cmdName+" 自動軍團待命：防守主城");
-    return;}
+  if(army.base===ownCapital&&armiesAt(ownCapital,army.side).length<=1&&G.turn<=8)return null;
   const adj=adjacentBases(army.base);
-  /* 進攻相鄰敵據點：優先弱小勢力與資源鎮 */
   const targets=adj.map(baseById).filter(b=>b.owner!==army.side&&!dipState(army.side,b.owner))
     .sort((x,y)=>{
       const leader=FIDS.slice().sort((a,b)=>basesOf(b)-basesOf(a))[0];
@@ -3183,10 +3212,22 @@ function aiArmyAct(army,auto){
     const support=G.armies.filter(a=>a.side===army.side&&a.id!==army.id&&
       adjacentBases(a.base).includes(b.id)).length;
     const thresh=((G.difficulty==="easy"&&army.side!=="P")?1.15:(army.auto&&army.side==="P"?1.2:0.92))*seasonAttackFactor();
-    if(armyPower(army)*(1+0.12*support)>=(defPower+garrison)*thresh){
-      attackBase(army,b,auto);return;
-    }
+    if(armyPower(army)*(1+0.12*support)>=(defPower+garrison)*thresh)return b;
   }
+  return null;
+}
+function aiArmyAct(army,auto){
+  if(army.moved||G.over)return;
+  if((army.fatigue||0)>=80&&supplyConnected(army)){army.moved=true;
+    glog(army.cmdName+" 部隊疲勞過高，駐守補給據點休整");return;}
+  const ownCapital=capitalOf(army.side).id;
+  if(army.base===ownCapital&&armiesAt(ownCapital,army.side).length<=1&&G.turn<=8){
+    army.moved=true;
+    if(army.auto&&army.side==="P")glog(army.cmdName+" 自動軍團待命：防守主城");
+    return;}
+  const adj=adjacentBases(army.base);
+  const planTarget=aiAttackPlan(army);
+  if(planTarget){attackBase(army,planTarget,auto);return;}
   /* 向最近敵據點方向移動 */
   const cur=baseById(army.base);
   const enemyBases=G.bases.filter(b=>b.owner!==army.side&&!dipState(army.side,b.owner));
@@ -3262,7 +3303,7 @@ function renderStrategic(){
       "<b><span class='bicon'>"+iconSVG(b.type==="capital"?"castle":b.type==="fortress"?"flag":"house",b.type==="capital"?"主城":b.type==="fortress"?"要塞":"據點")+"</span>"+b.name+"</b><span class='basemeta'><br>"+TYPE_NAME[b.type]+"・"+FACTIONS[b.owner].short+
       (b.building?"・"+BUILDINGS[b.building].name:"")+(b.focus?"・"+FOCUS[b.focus].name:"")+"</span>"+
       (stratLayers.intent&&intentTargetIds().includes(b.id)?"<div class='intentBadge'>🎯AI意圖</div>":"")+
-      (stratLayers.supply&&b.owner==="P"&&!baseSupplied(b)?"<div class='warnBadge'>⚠斷補給</div>":"")+
+      (stratLayers.supply&&b.owner==="P"&&!baseSupplied(b)?"<div class='warnBadge'>⚠補給中斷</div>":"")+
       (stratLayers.fatigue&&atBase.some(a=>(a.fatigue||0)>=40)?"<div class='warnBadge'>疲勞"+Math.max(...atBase.map(a=>a.fatigue||0))+"</div>":"")+
       (stratLayers.territory?"<div style='color:"+FACTION_COLORS[b.owner]+";font-weight:700'>■"+FACTIONS[b.owner].short+"</div>":"")+armies+"</button>";
   }).join("");
@@ -3272,11 +3313,11 @@ function renderStrategic(){
     panel+="<b>"+b.name+"</b>（"+TYPE_NAME[b.type]+"，"+FACTIONS[b.owner].name+"）收入 金"+INCOME[b.type][0]+"／糧"+INCOME[b.type][1]+
       (b.building?"・"+BUILDINGS[b.building].name:"")+(b.settle>0?"・整頓中（收入減半）":"")+
       "・民心 "+(typeof b.morale==="number"?b.morale:70)+((b.morale||70)<50?"（收入打折，駐軍可提升）":"")+
-      "<br>補給："+(baseSupplied(b)?"連通":"⚠斷補給")+"・駐軍最高疲勞："+(armiesAt(b.id).length?Math.max(...armiesAt(b.id).map(a=>a.fatigue||0)):"—")+"<br>";
+      "<br>補給線："+(baseSupplied(b)?"已連通主城／要塞":"⚠中斷（未連通主城／要塞，駐軍EN-1、士氣-10）")+"・駐軍最高疲勞："+(armiesAt(b.id).length?Math.max(...armiesAt(b.id).map(a=>a.fatigue||0)):"—")+"<br>";
     for(const a of armiesAt(b.id)){
       const sel=selArmy===a.id;
       panel+="<button class='"+(sel?"primary":"")+"' onclick=\"selArmy='"+a.id+"';renderStrategic()\">"+
-        FACTIONS[a.side].short+" "+a.cmdName+" Lv"+lvOf(a.cmdXp)+(a.spec?"・"+SPEC[a.cmdTid][a.spec].name:"")+" HP"+a.cmdHp+" 忠誠"+(a.loyalty==null?88:a.loyalty)+" 疲勞"+(a.fatigue||0)+(supplyConnected(a)?"":" ⚠斷補給")+" CP"+armyCP(a)+"/"+cpCap(a)+
+        FACTIONS[a.side].short+" "+a.cmdName+" Lv"+lvOf(a.cmdXp)+(a.spec?"・"+SPEC[a.cmdTid][a.spec].name:"")+" HP"+a.cmdHp+" 忠誠"+(a.loyalty==null?88:a.loyalty)+" 疲勞"+(a.fatigue||0)+(supplyConnected(a)?"":" ⚠補給中斷(EN-1/士氣-10)")+" CP"+armyCP(a)+"/"+cpCap(a)+
         a.beasts.map(x=>"・"+BEASTS[x.tid].name+" Lv"+lvOf(x.xp)+(x.evo?"("+x.evo+")":"")+" "+x.hp).join("")+
         (a.moved?"（已行動）":"")+"</button><br>";
     }
@@ -3508,14 +3549,35 @@ function setBaseFocus(baseId,k){const b=baseById(baseId);if(!b||b.owner!=="P"||b
 function focusHtml(b){return "<br>據點專精（50金，可變更）："+Object.keys(FOCUS).map(k=>
  "<button class='"+(b.focus===k?"primary":"")+"' "+(G.gold.P<50&&b.focus!==k?"disabled":"")+
  " onclick=\"setBaseFocus('"+b.id+"','"+k+"')\">"+FOCUS[k].name+"（"+FOCUS[k].desc+"）</button>").join("");}
+function aiPlanMargin(army,b){
+ const defenders=armiesAt(b.id).filter(a=>a.side!==army.side);
+ const defPower=defenders.length?Math.max(...defenders.map(armyPower)):0;
+ const garrison=b.type==="capital"?240:(b.type==="fortress"?120:70);
+ const support=G.armies.filter(a=>a.side===army.side&&a.id!==army.id&&adjacentBases(a.base).includes(b.id)).length;
+ const thresh=((G.difficulty==="easy"&&army.side!=="P")?1.15:0.92)*seasonAttackFactor();
+ const req=(defPower+garrison)*thresh;
+ return req>0?armyPower(army)*(1+0.12*support)/req:9;
+}
 function computeAiIntent(){if(!G)return;G.aiIntent=G.aiIntent||{};
+ /* 2.2 意圖=該勢力依aiAttackPlan（與實際行動共用門檻/排序）第一支會進攻我方據點的軍團目標；
+    無軍團達進攻門檻就不預告（不再硬猜相鄰據點）。玩家本旬行動與AI整備仍可能改變結果，
+    且只預告戰力餘裕≥20%的強意圖（弱意圖易因玩家增援取消，不預告）；強意圖標示45–60%、逼近觀察標示35–45%（依實測調低）（舊版標70/90實測僅26.3%）。 */
  const scout=G.armies.some(a=>a.side==="P"&&a.cmdTid==="scout");
  for(const f of FIDS){if(f==="P")continue;
-  const cands=G.bases.filter(b=>b.owner==="P"&&G.armies.some(a=>a.side===f&&adjacentBases(a.base).includes(b.id)));
-  if(!cands.length){delete G.aiIntent[f];continue;}
-  cands.sort((x,y)=>(x.type==="resource"?0:1)-(y.type==="resource"?0:1));
-  const acc=scout?0.9:0.7;
-  G.aiIntent[f]={baseId:(Math.random()<acc?cands[0]:cands[Math.floor(Math.random()*cands.length)]).id,acc:scout?90:70};}}
+  let target=null;
+  for(const a of G.armies){if(a.side!==f)continue;
+   const t=aiAttackPlan(a);
+   if(t&&t.owner==="P"&&aiPlanMargin(a,t)>=(scout?1.1:1.2)){target=t;break;}}
+  if(target){G.aiIntent[f]={baseId:target.id,acc:scout?60:45,tier:"strong"};continue;}
+  /* 弱訊號：相鄰逼近我方據點的最強軍團，標示低命中率，不冒充確定進攻 */
+  let watch=null,watchPow=-1;
+  for(const a of G.armies){if(a.side!==f)continue;
+   const adjP=adjacentBases(a.base).map(baseById).filter(b=>b.owner==="P"&&!dipState(f,"P"));
+   if(!adjP.length)continue;
+   adjP.sort((x,y)=>(x.type==="resource"?0:1)-(y.type==="resource"?0:1));
+   const pw=armyPower(a);if(pw>watchPow){watchPow=pw;watch=adjP[0];}}
+  if(!watch){delete G.aiIntent[f];continue;}
+  G.aiIntent[f]={baseId:watch.id,acc:scout?45:35,tier:"watch"};}}
 function intentTargetIds(){return G&&G.aiIntent?Object.values(G.aiIntent).map(x=>x.baseId):[];}
 function intentHtml(){if(!G||!G.aiIntent||!Object.keys(G.aiIntent).length)return "";
  return "<div style='color:#ffd97a'>🎯 AI意圖預告："+Object.keys(G.aiIntent).map(f=>{
@@ -3617,7 +3679,7 @@ function threatHtml(u){if(!S||u.side!=="P")return "";
   return e.name+"（命中"+c.hit+"%，傷"+c.base+"–"+c.critDmg+"）";}).join("、")+"</span>";}
 
 /* 測試介面 */
-window.__A1={get S(){return S},get G(){return G},startGame,aiActivate,reachable,hexDist,hasLOS,calcDamage,alive,newCampaign,aiFactionPrep,aiArmyAct,checkCampaignEnd,armyPower,basesOf,doResearch,proposeDiplomacy,exploreBase,dipState,rollEvent,normalizeG,demandTribute,breakDiplomacy,jointWar,campaignScore,BEASTS,FACTIONS,applyFactionSwap,beastCap,
+window.__A1={get S(){return S},get G(){return G},startGame,aiActivate,reachable,hexDist,hasLOS,calcDamage,alive,newCampaign,aiFactionPrep,aiArmyAct,computeAiIntent,aiAttackPlan,checkCampaignEnd,armyPower,basesOf,doResearch,proposeDiplomacy,exploreBase,dipState,rollEvent,normalizeG,demandTribute,breakDiplomacy,jointWar,campaignScore,BEASTS,FACTIONS,applyFactionSwap,beastCap,
   CMD_NAMES,CMD_ARCH,CMD_BIO,CMD_PASSIVE,ENDINGS,POLICIES,ARMY_CAP,RESERVE_COST,
   endingText,showEndingScreen,resetTransientState,beastForms,setPolicy,choosePolicy,reservePool,recruitReserve,comfortArmy,
   checkDefection,loyaltyTurn,seasonAttackFactor,factionIncome,recruitCost,healCost,
