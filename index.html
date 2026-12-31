@@ -9,7 +9,7 @@
 <link rel="manifest" href='data:application/manifest+json,{"name":"蒼穹疆策","short_name":"蒼穹疆策","display":"fullscreen","orientation":"landscape","background_color":"%2310141d","theme_color":"%2310141d","start_url":".","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%2310141d%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2756%27 text-anchor=%27middle%27 fill=%27%23ffd97a%27%3E蒼%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2310141d'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23ffd97a'%3E蒼%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>蒼穹疆策 B5 整合版</title>
+<title>蒼穹疆策 B8.1 整合版</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;background:#10141d;color:#e8ecf4;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;height:100%}
@@ -40,7 +40,7 @@
   #forecast .row{display:flex;gap:8px;margin-top:9px}
   #forecast button{flex:1;padding:10px;border-radius:8px;border:1px solid #3b4a73;background:#24304d;color:#e8ecf4;font-size:15px;cursor:pointer;min-height:44px}
   #forecast button.go{background:#7a5b12;border-color:#c9a227;font-weight:700}
-  #overlay{position:fixed;inset:0;background:rgba(8,10,16,.82);display:none;align-items:center;justify-content:center;z-index:10;padding:18px}
+  #overlay{position:fixed;inset:0;background:rgba(8,10,16,.82);display:none;align-items:center;justify-content:center;z-index:35;padding:18px}
   #overlay .card{background:#171d2b;border:1px solid #3b4a73;border-radius:14px;max-width:560px;max-height:88dvh;overflow-y:auto;padding:20px 22px;font-size:14.5px;line-height:1.75}
   #overlay h2{margin:0 0 8px;font-size:20px}
   #overlay button{width:100%;padding:12px;margin-top:12px;border-radius:9px;border:1px solid #c9a227;background:#7a5b12;color:#fff;font-size:16px;font-weight:700;cursor:pointer;min-height:48px}
@@ -54,17 +54,36 @@
   .chip{padding:10px 14px;border-radius:999px;border:1px solid #3b4a73;background:#1b2438;color:#e8ecf4;cursor:pointer;font-size:14px;min-height:44px}
   .chip.on{background:#7a5b12;border-color:#c9a227;font-weight:700}
   #stratMap{position:relative;height:42dvh;min-height:240px;background:radial-gradient(ellipse at 50% 50%,#1c2a44,#121826);border:1px solid #2a3350;border-radius:14px;margin:10px 0}
-  .base{position:absolute;transform:translate(-50%,-50%);width:15.2%;min-width:0;padding:2px 1px;overflow:hidden;white-space:normal;word-break:break-all;border-radius:10px;border:2px solid #3b4a73;background:#1b2438;color:#e8ecf4;cursor:pointer;text-align:center;font-size:clamp(7.5px,1.35vw,11px);line-height:1.22}
+  .base{position:absolute;transform:translate(-50%,-50%);width:14.6%;min-width:0;padding:1px;overflow:hidden;white-space:normal;word-break:break-all;border-radius:8px;border:2px solid #3b4a73;background:#1b2438;color:#e8ecf4;cursor:pointer;text-align:center;font-size:clamp(7.5px,1.2vw,10px);line-height:1.15}
   .base.P{border-color:#4d86d6;background:#173058}.base.E{border-color:#d64d63;background:#4a1622}
   .base.F{border-color:#d68a4d;background:#4a2a16}.base.W{border-color:#4dd68a;background:#164a2a}.base.T{border-color:#b44dd6;background:#34164a}
   .base.sel{outline:3px solid #ffd97a}
-  .base .army{font-size:clamp(7px,1.2vw,10.5px);color:#cfe0ff;white-space:normal;word-break:break-all;line-height:1.2}
+  .base .army{font-size:clamp(7px,1.1vw,9.5px);color:#cfe0ff;white-space:normal;word-break:break-all;line-height:1.15}
   #stratPanel{background:#141a29;border:1px solid #2a3350;border-radius:12px;padding:12px;font-size:14px;line-height:1.7;display:flex;flex-direction:column}
   @media (max-width:900px){#seedInfo{display:none}#topbar{gap:4px}#topbar button{padding:5px 7px;font-size:12px}}
-  @media (max-width:700px){#stratPanel{width:258px}.base{width:16.4%;font-size:8px;line-height:1.2;padding:2px 1px}.base .basemeta{display:block;font-size:7.5px}.base .army{font-size:7.5px}}
+  @media (max-width:700px){#stratPanel{width:220px}.base{width:13.8%;font-size:6.5px;line-height:1.1;padding:1px 0;border-width:1px;border-radius:6px}.base b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.base .basemeta{display:none}.base .army{font-size:6.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.base .bicon{font-size:8px;margin-right:0}}
   #menuBanner{display:block;width:100%;height:110px;border-radius:14px;margin-bottom:6px}
+  /* B8.1 首頁重排 */
+  .menuWrap{max-width:980px;margin:0 auto}
+  .menuHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .menuHead h1{font-size:clamp(24px,4.5vw,34px);margin:0;letter-spacing:4px}
+  .menuSub{color:#9fb0d0;font-size:12.5px;margin-top:2px}
+  .menuTools{display:flex;gap:6px;flex:none}
+  .menuTools button{background:#24304d;color:#e8ecf4;border:1px solid #3b4a73;border-radius:8px;padding:7px 11px;font-size:13px;cursor:pointer;min-height:38px}
+  .continueBtn{display:block;width:100%;text-align:left;background:linear-gradient(90deg,#b8860b,#ffd97a);color:#231a00;font-weight:800;border:none;border-radius:12px;padding:13px 16px;margin:10px 0;font-size:18px;cursor:pointer;min-height:52px}
+  .continueBtn small{font-weight:400;font-size:13px}
+  .menuGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .menuGrid button{text-align:left;background:#24365e;color:#e8ecf4;border:1px solid #3b4a73;border-radius:11px;padding:11px 14px;font-size:16px;font-weight:700;cursor:pointer;min-height:52px}
+  .menuGrid button small{display:block;font-weight:400;font-size:12px;color:#c7d2ea;margin-top:2px}
+  .menuGrid button.minor{background:#1b2745;font-size:15px;min-height:46px;padding:9px 14px}
+  .menuFoot{color:#8fa0c4;font-size:11.5px;margin-top:9px}
+  @media (max-width:700px){.menuHead h1{font-size:22px;letter-spacing:2px}.menuTools button{padding:6px 8px;font-size:12px}.continueBtn{font-size:16px;padding:11px 13px;margin:8px 0}.menuGrid{gap:6px}.menuGrid button{font-size:14.5px;padding:9px 11px;min-height:46px}.menuGrid button small{font-size:11px}.menuGrid button.minor{font-size:13.5px;min-height:42px}}
   .base .bicon{font-size:13px;margin-right:2px}
   #stratRoads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #stratTopBar{position:sticky;top:-12px;z-index:5;display:flex;gap:6px;background:#141a29;padding:8px 0;border-bottom:1px solid #c9a227;margin:-4px 0 8px}
+  #stratTopBar button{flex:1;font-weight:700}
+  .cmdIcon{vertical-align:middle;margin-right:6px}
+  #replayBoard{width:100%;height:auto;background:#10141d;border:1px solid #2a3350;border-radius:12px}
   #stratFoot{position:sticky;bottom:-12px;background:#141a29;padding:8px 0 2px;margin-top:auto;border-top:1px solid #2a3350}
   #stratPanel button{padding:9px 13px;margin:4px 4px 4px 0;border-radius:8px;border:1px solid #3b4a73;background:#24304d;color:#e8ecf4;cursor:pointer;min-height:42px;font-size:14px}
   #stratPanel button:disabled{opacity:.35}
@@ -103,7 +122,7 @@
 <div id="app">
   <div id="rotateHint">建議將手機橫放遊玩，戰場會大很多</div>
   <div id="topbar">
-    <span class="title">蒼穹疆策 B5</span>
+    <span class="title">蒼穹疆策 B8.1</span>
     <span class="score p">我方 <span id="scoreP">0</span> 分</span>
     <span id="roundInfo">第 1 輪</span>
     <span class="score e">敵方 <span id="scoreE">0</span> 分</span>
@@ -241,7 +260,13 @@ const SKILLS={
  stoneShot:{name:"擲石",en:2,cd:2,range:[2,4],kind:"damage",mult:1.2,hit:5,desc:"物傷×1.2，命中+5"},
  vineBind:{name:"藤縛",en:2,cd:2,range:[1,2],kind:"damage",mult:0.9,magic:true,slow:1,desc:"法傷×0.9，緩速"},
  frostBite:{name:"霜咬",en:2,cd:2,range:[1,1],kind:"damage",mult:1.2,slow:1,desc:"物傷×1.2，緩速"},
- tideSong:{name:"潮汐歌",en:2,cd:2,range:[0,2],kind:"morale",desc:"周圍友方士氣+12"}};
+ tideSong:{name:"潮汐歌",en:2,cd:2,range:[0,2],kind:"morale",desc:"周圍友方士氣+12"},
+ lavaShell:{name:"熔殼守護",en:2,cd:2,range:[0,1],kind:"shield",amount:26,desc:"相鄰友方熔岩護盾 26"},
+ voltCharge:{name:"雷角衝鋒",en:3,cd:2,range:[1,1],kind:"damage",mult:1.3,push:1,breakDef:2,desc:"物傷×1.3，推1格＋破甲"},
+ scorpionVenom:{name:"蠍尾毒刺",en:2,cd:2,range:[1,2],kind:"damage",mult:1.05,slow:1,breakDef:2,desc:"物傷×1.05，緩速＋破甲"},
+ moonSight:{name:"月瞳狙擊",en:2,cd:2,range:[2,4],kind:"damage",mult:1.25,magic:true,hit:15,desc:"法傷×1.25，命中+15"},
+ coralRegen:{name:"珊瑚再生",en:3,cd:3,range:[0,2],kind:"shield",amount:20,desc:"友方珊瑚護盾 20（再生之力）"},
+ emberCharge:{name:"燼鬃奔襲",en:3,cd:2,range:[1,1],kind:"damage",mult:1.35,push:1,desc:"物傷×1.35，推1格，後可再移動"}};
 function mkUnit(id,name,side,kind,cls,x,y,st,rngMin,rngMax,magic,element,skillId,glyph){
   return{id,name,side,kind,cls,x,y,hp:st[0],maxhp:st[0],atk:st[1],def:st[2],mag:st[3],res:st[4],spd:st[5],move:st[6],
     rng:[rngMin,rngMax],magic:!!magic,element:element||null,skill:SKILLS[skillId],
@@ -265,12 +290,12 @@ const BEASTS={
  vineSnake:{name:"藤蔓蛇",cls:"陷阱",st:[76,20,10,20,12,12,4],rng:[1,2],magic:true,element:"森",skill:"vineBind",glyph:"藤",cost:40},
  frostWolf:{name:"霜牙狼",cls:"突擊",st:[84,25,11,8,10,15,5],rng:[1,1],magic:false,element:"岩",skill:"frostBite",glyph:"霜",cost:40},
  tideWhale:{name:"潮歌鯨",cls:"輔助",st:[95,12,12,22,15,8,3],rng:[1,2],magic:true,element:"岩",skill:"tideSong",glyph:"鯨",moveType:"aqua",cost:45},
- magmaTurtle:{name:"熔岩龜",cls:"護衛",st:[115,20,20,10,13,6,3],rng:[1,1],magic:false,element:"焰",skill:"guardAlly",glyph:"龜",guard:true,cost:45},
- voltRhino:{name:"雷角犀",cls:"破陣",st:[102,26,14,9,10,9,4],rng:[1,1],magic:false,element:"雷",skill:"hammer",glyph:"犀",cost:45},
- sandScorpion:{name:"沙蠍",cls:"陷阱",st:[78,24,11,14,10,13,4],rng:[1,2],magic:false,element:"焰",skill:"web",glyph:"蠍",cost:40},
- moonOwl:{name:"月梟",cls:"遠擊",st:[66,23,7,18,12,14,5],rng:[2,4],magic:true,element:"森",skill:"leaf",glyph:"梟",moveType:"fly",cost:40},
- coralGolem:{name:"珊瑚魔像",cls:"護衛",st:[108,21,18,8,14,7,3],rng:[1,1],magic:false,element:"岩",skill:"sproutGuard",glyph:"珊",guard:true,cost:45},
- emberHorse:{name:"燼鬃馬",cls:"突擊",st:[86,27,10,10,9,16,6],rng:[1,1],magic:false,element:"焰",skill:"rush",glyph:"馬",cost:45}};
+ magmaTurtle:{name:"熔岩龜",cls:"護衛",st:[115,20,20,10,13,6,3],rng:[1,1],magic:false,element:"焰",skill:"lavaShell",glyph:"龜",guard:true,cost:45},
+ voltRhino:{name:"雷角犀",cls:"破陣",st:[102,26,14,9,10,9,4],rng:[1,1],magic:false,element:"雷",skill:"voltCharge",glyph:"犀",cost:45},
+ sandScorpion:{name:"沙蠍",cls:"陷阱",st:[78,24,11,14,10,13,4],rng:[1,2],magic:false,element:"焰",skill:"scorpionVenom",glyph:"蠍",cost:40},
+ moonOwl:{name:"月梟",cls:"遠擊",st:[66,23,7,18,12,14,5],rng:[2,4],magic:true,element:"森",skill:"moonSight",glyph:"梟",moveType:"fly",cost:40},
+ coralGolem:{name:"珊瑚魔像",cls:"護衛",st:[108,21,18,8,14,7,3],rng:[1,1],magic:false,element:"岩",skill:"coralRegen",glyph:"珊",guard:true,cost:45},
+ emberHorse:{name:"燼鬃馬",cls:"突擊",st:[86,27,10,10,9,16,6],rng:[1,1],magic:false,element:"焰",skill:"emberCharge",glyph:"馬",cost:45}};
 const COMMANDERS={
  shield:{name:"盾衛指揮官",cls:"盾衛",st:[110,23,18,8,14,8,3],rng:[1,1],magic:false,skill:"shieldAlly",glyph:"盾"},
  mage:{name:"術師指揮官",cls:"術師",st:[80,27,7,28,13,11,4],rng:[1,3],magic:true,skill:"aoe",glyph:"術"},
@@ -278,11 +303,27 @@ const COMMANDERS={
  crossbow:{name:"弩手指揮官",cls:"弩手",st:[72,26,8,8,9,12,4],rng:[2,5],magic:false,skill:"pierce",glyph:"弩"},
  priest:{name:"祭司指揮官",cls:"祭司",st:[74,12,10,26,16,10,4],rng:[1,3],magic:true,skill:"holyHeal",glyph:"祭"},
  banner:{name:"戰旗指揮官",cls:"戰旗官",st:[88,21,13,14,12,11,4],rng:[1,1],magic:false,skill:"banner",glyph:"旗"}};
+const FACTION_COLORS={P:"#4d86d6",E:"#d64d63",F:"#d68a4d",W:"#4dd68a",T:"#b44dd6"};
+const CMD_BODY={shield:0.42,mage:0.3,scout:0.26,crossbow:0.3,priest:0.32,banner:0.34};
+function commanderIconSVG(tid,fid,size){
+  const col=FACTION_COLORS[fid]||"#7fb2e8",sz=size||34;
+  const gear={
+   shield:"<path d='M14 12 L20 3 L26 12 L23 10 L20 14 L17 10 Z' fill='#ffd97a'/><rect x='27' y='16' width='9' height='15' rx='3' fill='#ffd97a'/>",
+   mage:"<path d='M11 13 L21 0 L27 13 Z' fill='#a06ee0'/><circle cx='33' cy='8' r='4' fill='#a06ee0'/><rect x='31' y='8' width='3' height='24' fill='#ffd97a'/>",
+   scout:"<path d='M10 16 Q20 2 30 16 L26 13 Q20 8 14 13 Z' fill='#2e7d4f'/><path d='M28 20 L38 10 L36 24 Z' fill='#e8ecf4'/>",
+   crossbow:"<rect x='11' y='9' width='18' height='5' rx='2' fill='#8a5a2b'/><rect x='24' y='18' width='14' height='4' fill='#ffd97a'/><rect x='29' y='12' width='3' height='14' fill='#ffd97a'/>",
+   priest:"<path d='M14 13 L20 1 L26 13 Z' fill='#fff3c4'/><rect x='31' y='6' width='3' height='26' fill='#ffd97a'/><rect x='27' y='11' width='11' height='3' fill='#ffd97a'/>",
+   banner:"<path d='M17 10 Q24 0 30 8 Q23 8 20 13 Z' fill='#ff8a5a'/><rect x='31' y='2' width='3' height='32' fill='#ffd97a'/><path d='M34 3 L40 7 L34 12 Z' fill='"+col+"'/>"};
+  return "<svg class='cmdIcon' width='"+sz+"' height='"+sz+"' viewBox='0 0 40 40' aria-label='"+(COMMANDERS[tid]?COMMANDERS[tid].cls:tid)+"剪影'>"+
+   "<circle cx='20' cy='14' r='7' fill='"+col+"' stroke='#1c2436'/>"+
+   "<path d='M"+(20-(CMD_BODY[tid]||0.32)*40)+" 22 L"+(20+(CMD_BODY[tid]||0.32)*40)+" 22 L27 38 L13 38 Z' fill='"+col+"' stroke='#1c2436'/>"+
+   (gear[tid]||"")+"</svg>";
+}
 let S=null;
 function buildUnit(spec,side,idx,pos,diffMult){
   const t=spec.kind==="commander"?COMMANDERS[spec.tid]:BEASTS[spec.tid];
   const u=mkUnit(side+idx,spec.name||t.name,side,spec.kind,t.cls,pos[0],pos[1],t.st,t.rng[0],t.rng[1],t.magic,t.element||null,t.skill,t.glyph);
-  u.tid=spec.tid;u.evo2=!!spec.evo2;u.guardPassive=!!t.guard;u.moveType=t.moveType||"walk";u.srcRef=spec.ref||null;u.lv=spec.lv||1;u.evo=spec.evo||null;
+  u.tid=spec.tid;u.fid=spec.fid||null;u.evo2=!!spec.evo2;u.guardPassive=!!t.guard;u.moveType=t.moveType||"walk";u.srcRef=spec.ref||null;u.lv=spec.lv||1;u.evo=spec.evo||null;
   if(side==="E"&&diffMult&&diffMult!==1){
     u.maxhp=Math.round(u.maxhp*diffMult);u.hp=u.maxhp;
     u.atk=Math.round(u.atk*diffMult);u.mag=Math.round(u.mag*diffMult);}
@@ -330,8 +371,11 @@ function startGame(seed,config){
   render();
 }
 function alive(side){return S.units.filter(u=>u.hp>0&&(!side||u.side===side));}
+function snapshotUnits(){return S.units.map(u=>({id:u.id,kind:u.kind,tid:u.tid,name:u.name,side:u.side,fid:u.fid||null,x:u.x,y:u.y,hp:u.hp,maxhp:u.maxhp,evo:u.evo||null,evo2:!!u.evo2,glyph:u.glyph}));}
+function recordReplay(msg){if(S&&S.replay&&S.replay.length<400)
+  S.replay.push({round:S.round,msg,score:{...S.score},units:snapshotUnits()});}
 function addLog(msg,cls){S.log.push({msg,cls:cls||""});if(S.log.length>200)S.log.shift();
-  if(S.replay&&S.replay.length<400)S.replay.push({round:S.round,msg});
+  recordReplay(msg);
   renderLog();}
 
 /* ===== 戰鬥公式（規格第 15 章＋調整） ===== */
@@ -393,7 +437,7 @@ function applyDamage(att,def,mult,magic,skillHit,label,noGuard){
 }
 function onUnitDown(u,killer){
   u.shield=0;
-  ghosts.push({kind:u.kind,tid:u.tid,x:u.x,y:u.y,side:u.side,evo:u.evo,evo2:u.evo2,t0:performance.now()});
+  ghosts.push({kind:u.kind,tid:u.tid,fid:u.fid||null,x:u.x,y:u.y,side:u.side,evo:u.evo,evo2:u.evo2,t0:performance.now()});
   playSfx(u.kind==="commander"?"cmdDown":"death");
   addLog(u.name+" 倒下！","r");
   for(const a of alive(u.side))a.morale=clamp(a.morale-(u.kind==="commander"?20:5),alive(u.side).some(x=>x.passive==="banner")?50:0,100);
@@ -449,7 +493,7 @@ function doSkill(att,target){tutorialCheck("skill");
     if(!sk.magic&&target.hp>0&&hexDist(att.x,att.y,target.x,target.y)===1&&canTarget(target,att,target.rng))
       applyDamage(target,att,0.65,target.magic,0,"反擊");
   }
-  if((sk.name==="燼突"||sk.name==="風襲")&&att.hp>0)return true;
+  if((sk.name==="燼突"||sk.name==="風襲"||sk.name==="燼鬃奔襲")&&att.hp>0)return true;
   return false;
 }
 function pushUnit(att,def){
@@ -613,7 +657,7 @@ function aiActivate(side){
   if(!u)return;
   beginActivation(u);
   const plan=aiPlan(u);
-  if(plan&&(plan.x!==u.x||plan.y!==u.y)){u.x=plan.x;u.y=plan.y;}
+  if(plan&&(plan.x!==u.x||plan.y!==u.y)){u.x=plan.x;u.y=plan.y;recordReplay(u.name+" 移動到 ("+(u.x+1)+","+(u.y+1)+")");}
   const target=plan&&plan.targetId?S.units.find(x=>x.id===plan.targetId):null;
   if(plan&&plan.action==="attack"&&target&&target.hp>0)doAttack(u,target);
   else if(plan&&plan.action==="skill"&&target&&target.hp>0){
@@ -925,15 +969,32 @@ function drawBeast(c,tid,x,y,size,side,evo,flash,evo2){
     tri(s*0.42,-s*0.5,s*0.6,-s*0.95,s*0.7,-s*0.45);}
   c.restore();
 }
-function drawCommander(c,tid,x,y,size,side,flash){
-  const col=flash>0.3?"#ffffff":(side==="P"?"#7fb2e8":"#e88a96");
+function drawCommander(c,tid,x,y,size,side,flash,fid){
+  const fcol=FACTION_COLORS[fid]||(side==="P"?"#4d86d6":"#d64d63");
+  const col=flash>0.3?"#ffffff":fcol;
   const dark="#1c2436";const dir=side==="P"?1:-1;const s=size;
+  const bw=CMD_BODY[tid]||0.32;
   c.save();c.translate(x,y);c.scale(dir,1);
   c.fillStyle=col;c.strokeStyle=dark;c.lineWidth=Math.max(1.5,s*0.05);c.lineJoin="round";
+  /* 披風（勢力色深色） */
+  c.fillStyle=flash>0.3?"#eee":fcol;c.globalAlpha=0.55;
+  c.beginPath();c.moveTo(-bw*s,-s*0.3);c.lineTo(-s*0.62,s*0.72);c.lineTo(-s*0.1,s*0.5);c.closePath();c.fill();c.globalAlpha=1;
+  c.fillStyle=col;
   c.beginPath();c.arc(0,-s*0.62,s*0.26,0,7);c.fill();c.stroke();
-  c.beginPath();c.moveTo(-s*0.34,-s*0.34);c.lineTo(s*0.34,-s*0.34);c.lineTo(s*0.26,s*0.42);c.lineTo(-s*0.26,s*0.42);c.closePath();c.fill();c.stroke();
+  c.beginPath();c.moveTo(-bw*s,-s*0.34);c.lineTo(bw*s,-s*0.34);c.lineTo(s*0.26,s*0.42);c.lineTo(-s*0.26,s*0.42);c.closePath();c.fill();c.stroke();
   c.fillRect(-s*0.3,s*0.42,s*0.2,s*0.42);c.fillRect(s*0.12,s*0.42,s*0.2,s*0.42);
   c.strokeRect(-s*0.3,s*0.42,s*0.2,s*0.42);c.strokeRect(s*0.12,s*0.42,s*0.2,s*0.42);
+  const tri=(x1,y1,x2,y2,x3,y3)=>{c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.lineTo(x3,y3);c.closePath();c.fill();c.stroke();};
+  /* 職業頭飾 */
+  if(tid==="shield"){c.fillStyle="#ffd97a";tri(-s*0.2,-s*0.82,0,-s*1.14,s*0.2,-s*0.82);tri(-s*0.28,-s*0.72,-s*0.05,-s*0.98,s*0.02,-s*0.7);}
+  else if(tid==="mage"){c.fillStyle="#a06ee0";tri(-s*0.34,-s*0.74,s*0.06,-s*1.3,s*0.3,-s*0.74);c.fillRect(-s*0.4,-s*0.78,s*0.78,s*0.1);}
+  else if(tid==="scout"){c.fillStyle="#2e7d4f";c.beginPath();c.arc(0,-s*0.66,s*0.34,3.0,6.4);c.lineTo(s*0.3,-s*0.4);c.lineTo(-s*0.3,-s*0.4);c.closePath();c.fill();c.stroke();
+    c.fillStyle="#e8ecf4";tri(-s*0.1,-s*0.36,s*0.42,-s*0.2,-s*0.05,-s*0.12);}
+  else if(tid==="crossbow"){c.fillStyle="#8a5a2b";c.fillRect(-s*0.3,-s*0.92,s*0.6,s*0.16);c.fillRect(s*0.18,-s*0.84,s*0.34,s*0.08);
+    c.save();c.translate(-s*0.42,-s*0.1);c.rotate(0.35);c.fillRect(-s*0.09,-s*0.42,s*0.18,s*0.7);c.strokeRect(-s*0.09,-s*0.42,s*0.18,s*0.7);c.restore();}
+  else if(tid==="priest"){c.fillStyle="#fff3c4";tri(-s*0.24,-s*0.76,0,-s*1.28,s*0.24,-s*0.76);
+    c.fillStyle="#ffd97a";c.fillRect(-s*0.04,-s*1.05,s*0.08,s*0.3);c.fillRect(-s*0.14,-s*0.96,s*0.28,s*0.08);}
+  else if(tid==="banner"){c.fillStyle="#ff8a5a";tri(-s*0.06,-s*0.86,s*0.5,-s*1.14,s*0.3,-s*0.72);tri(-s*0.14,-s*0.8,s*0.3,-s*1.2,s*0.16,-s*0.68);}
   c.fillStyle="#ffd97a";
   if(tid==="shield"){c.beginPath();c.moveTo(s*0.42,-s*0.4);c.lineTo(s*0.85,-s*0.28);c.lineTo(s*0.8,s*0.35);c.lineTo(s*0.6,s*0.62);c.lineTo(s*0.42,s*0.35);c.closePath();c.fill();c.stroke();}
   else if(tid==="mage"){c.fillRect(s*0.52,-s*0.85,s*0.09,s*1.35);c.beginPath();c.arc(s*0.56,-s*0.95,s*0.17,0,7);c.fillStyle="#a06ee0";c.fill();c.stroke();}
@@ -941,7 +1002,7 @@ function drawCommander(c,tid,x,y,size,side,flash){
   else if(tid==="crossbow"){c.fillRect(s*0.3,-s*0.28,s*0.62,s*0.13);c.fillRect(s*0.62,-s*0.52,s*0.11,s*0.6);}
   else if(tid==="priest"){c.fillRect(s*0.5,-s*0.8,s*0.09,s*1.3);c.fillRect(s*0.36,-s*0.72,s*0.38,s*0.1);}
   else if(tid==="banner"){c.fillRect(s*0.5,-s*0.95,s*0.08,s*1.6);
-    c.beginPath();c.moveTo(s*0.58,-s*0.95);c.lineTo(s*1.05,-s*0.78);c.lineTo(s*0.58,-s*0.55);c.closePath();c.fillStyle=side==="P"?"#2b5ea8":"#a82b3d";c.fill();c.stroke();}
+    c.beginPath();c.moveTo(s*0.58,-s*0.95);c.lineTo(s*1.05,-s*0.78);c.lineTo(s*0.58,-s*0.55);c.closePath();c.fillStyle=fcol;c.fill();c.stroke();}
   c.restore();
 }
 function drawTerrainDetail(ch,cx,cy,hs){
@@ -1020,7 +1081,7 @@ function render(){
     if(age>=1)continue;
     const[gx,gy]=hexCenter(g.x,g.y);
     ctx.save();ctx.globalAlpha=1-age;ctx.translate(0,-age*hexSize*0.4);
-    if(g.kind==="commander")drawCommander(ctx,g.tid,gx,gy,hexSize*0.62,g.side,0);
+    if(g.kind==="commander")drawCommander(ctx,g.tid,gx,gy,hexSize*0.62,g.side,0,g.fid);
     else drawBeast(ctx,g.tid,gx,gy,hexSize*0.58,g.side,g.evo,0,g.evo2);
     ctx.restore();
   }
@@ -1058,7 +1119,7 @@ function render(){
     }
     ctx.save();
     if(u.activated)ctx.globalAlpha=0.72;
-    if(u.kind==="commander")drawCommander(ctx,u.tid,cx,cy,hexSize*0.62*scale,u.side,flash);
+    if(u.kind==="commander")drawCommander(ctx,u.tid,cx,cy,hexSize*0.62*scale,u.side,flash,u.fid);
     else drawBeast(ctx,u.tid,cx,cy,hexSize*0.58*scale,u.side,u.evo,flash,u.evo2);
     ctx.restore();
     ctx.textAlign="center";ctx.textBaseline="middle";
@@ -1186,7 +1247,7 @@ canvas.addEventListener("pointerdown",ev=>{
   if(bd>(hexSize*1.1)**2)return;
   const clicked=unitAt(bx,by);
   if(bonusMove){
-    if(moveTiles&&moveTiles.has(key(bx,by))&&!clicked){bonusMove.x=bx;bonusMove.y=by;}
+    if(moveTiles&&moveTiles.has(key(bx,by))&&!clicked){bonusMove.x=bx;bonusMove.y=by;recordReplay(bonusMove.name+" 打帶跑移動到 ("+(bx+1)+","+(by+1)+")");}
     const u=bonusMove;bonusMove=null;endActivation(u);return;
   }
   if(sel&&skillMode){
@@ -1202,7 +1263,7 @@ canvas.addEventListener("pointerdown",ev=>{
     return;
   }
   if(sel&&!moved&&moveTiles&&moveTiles.has(key(bx,by))&&!clicked){
-    sel.x=bx;sel.y=by;moved=true;moveTiles=null;tutorialCheck("move");render();return;
+    sel.x=bx;sel.y=by;moved=true;recordReplay(sel.name+" 移動到 ("+(bx+1)+","+(by+1)+")");moveTiles=null;tutorialCheck("move");render();return;
   }
   if(clicked){sel=clicked;moveTiles=null;skillMode=false;render();return;}
   if(sel&&!moved){sel=null;moveTiles=null;render();}
@@ -1295,6 +1356,8 @@ function showSettings(){
    "<h3>字體大小</h3><div class='chips'>"+
    chip("fontSize","small","小")+chip("fontSize","medium","中")+chip("fontSize","large","大")+"</div>"+
    "<p style='color:#9fb0d0'>設定保存在此瀏覽器，重開遊戲自動生效。</p>"+
+   "<h3>資料</h3>"+
+   "<button class='bigbtn' onclick='exportGameData()'>匯出遊戲資料 JSON<small>獸與指揮官資料（模組化），自動複製到剪貼簿</small></button>"+
    "<button class='bigbtn' onclick='showMenu()'>返回</button>");
 }
 applySettings();
@@ -1373,7 +1436,7 @@ let lastReplay=null,replayState=null,replayTimer=null;
 try{const raw=store.get("cangqiong-last-replay");if(raw)lastReplay=JSON.parse(raw);}catch(e){}
 function saveReplay(){
   if(!S||!S.replay||!S.replay.length)return;
-  lastReplay={map:MAP_NAMES[S.map]||"",winner:S.winner,score:{...S.score},
+  lastReplay={map:MAP_NAMES[S.map]||"",mapIdx:S.map,winner:S.winner,score:{...S.score},
     rounds:S.round,steps:S.replay.slice(-300)};
   try{store.set("cangqiong-last-replay",JSON.stringify(lastReplay));}catch(e){}
 }
@@ -1381,7 +1444,34 @@ function stopReplayAuto(){
   if(replayTimer&&typeof clearInterval!=="undefined")clearInterval(replayTimer);
   replayTimer=null;
 }
-function showReplay(idx){
+function replayBoardSVG(step){
+  const mapIdx=(lastReplay&&typeof lastReplay.mapIdx==="number")?lastReplay.mapIdx:0;
+  const map=MAPS[mapIdx]||MAPS[0];
+  const hs=26,w=Math.sqrt(3)*hs,W=Math.ceil(w*(COLS+0.5))+8,H=Math.ceil(hs*(1.5*(ROWS-1)+2))+16;
+  const center=(x,y)=>[4+w*(x+0.5*(y&1))+w/2,8+hs+1.5*hs*y];
+  let out="<svg id='replayBoard' viewBox='0 0 "+W+" "+H+"' role='img' aria-label='回放棋盤'>";
+  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
+    const[cx,cy]=center(x,y);let pts="";
+    for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-30);
+      pts+=(cx+hs*0.96*Math.cos(a)).toFixed(1)+","+(cy+hs*0.96*Math.sin(a)).toFixed(1)+" ";}
+    out+="<polygon points='"+pts+"' fill='"+(TCOL[map[y][x]]||"#2c3a2e")+"' stroke='#141a29'/>";
+    if(map[y][x]==="O")out+="<text x='"+cx+"' y='"+(cy-hs*0.42)+"' text-anchor='middle' fill='#ffd97a' font-size='15' font-weight='bold'>★</text>";
+  }
+  const units=(step&&step.units)||[];
+  for(const u of units){
+    const[cx,cy]=center(u.x,u.y);
+    const dead=u.hp<=0;
+    const col=dead?"#555c6e":(u.kind==="commander"?(FACTION_COLORS[u.fid]||(u.side==="P"?"#4d86d6":"#d64d63")):(u.side==="P"?"#2b5ea8":"#a82b3d"));
+    out+="<circle cx='"+cx+"' cy='"+(cy+4)+"' r='15' fill='"+col+"' stroke='"+(u.kind==="commander"?"#ffd97a":"#dfe7f5")+"' stroke-width='2' opacity='"+(dead?0.45:1)+"'/>";
+    out+="<text x='"+cx+"' y='"+(cy+8)+"' text-anchor='middle' fill='#fff' font-size='12' font-weight='bold'>"+(dead?"✕":(u.glyph||u.name.slice(0,1)))+"</text>";
+    const bw=34,ratio=u.maxhp?Math.max(0,u.hp/u.maxhp):0;
+    out+="<rect x='"+(cx-bw/2)+"' y='"+(cy+21)+"' width='"+bw+"' height='5' fill='rgba(0,0,0,.6)'/>"+
+      "<rect x='"+(cx-bw/2)+"' y='"+(cy+21)+"' width='"+(bw*ratio).toFixed(1)+"' height='5' fill='"+(ratio>0.35?"#4caf6d":"#e05252")+"'/>"+
+      "<text x='"+cx+"' y='"+(cy+36)+"' text-anchor='middle' fill='#fff' font-size='9'>"+u.hp+"</text>";
+  }
+  return out+"</svg>";
+}
+function showReplay(idx,mode){
   stopReplayAuto();
   if(!lastReplay||!lastReplay.steps||!lastReplay.steps.length){
     showScreen("<h1>戰鬥回放</h1><p>尚無回放紀錄，先打一場戰鬥吧。</p>"+
@@ -1389,25 +1479,37 @@ function showReplay(idx){
     return;
   }
   const total=lastReplay.steps.length;
-  replayState={idx:clamp(typeof idx==="number"?idx:0,0,total-1)};
-  const i=replayState.idx;
-  const lines=lastReplay.steps.map((st,j)=>
-    "<div style='padding:3px 8px;border-radius:6px;"+(j===i?"background:#7a5b12;color:#fff;font-weight:700":
-      (j<i?"color:#9fb0d0":"color:#5a6a8a"))+"'>第"+st.round+"輪・"+st.msg+"</div>").join("");
-  showScreen("<h1>戰鬥回放</h1><p>"+lastReplay.map+"・"+(lastReplay.winner==="P"?"我方勝利":"敵方勝利")+
+  const hasSnap=lastReplay.steps.some(st=>st.units&&st.units.length);
+  const m=mode||(replayState&&replayState.mode)||(hasSnap?"visual":"text");
+  replayState={idx:clamp(typeof idx==="number"?idx:0,0,total-1),mode:hasSnap?m:"text"};
+  const i=replayState.idx,st=lastReplay.steps[i];
+  const head="<h1>戰鬥回放</h1><p>"+lastReplay.map+"・"+(lastReplay.winner==="P"?"我方勝利":"敵方勝利")+
    "・比分 "+lastReplay.score.P+"："+lastReplay.score.E+"・共 "+total+" 步，目前第 "+(i+1)+" 步</p>"+
    "<div class='chips'>"+
+   "<button class='chip"+(replayState.mode==="visual"?" on":"")+"' onclick=\"showReplay(replayState.idx,'visual')\">畫面重演</button>"+
+   "<button class='chip"+(replayState.mode==="text"?" on":"")+"' onclick=\"showReplay(replayState.idx,'text')\">文字回放</button>"+
    "<button class='chip' onclick='showReplay(0)'>⏮ 開頭</button>"+
    "<button class='chip' onclick='replayStep(-1)'>◀ 上一步</button>"+
    "<button class='chip' onclick='replayStep(1)'>下一步 ▶</button>"+
    "<button class='chip' onclick='replayAuto()'>自動播放</button>"+
-   "<button class='chip' onclick='showReplay("+(total-1)+")'>結尾 ⏭</button></div>"+
-   "<div style='max-height:52dvh;overflow-y:auto;margin-top:10px;line-height:1.7'>"+lines+"</div>"+
+   "<button class='chip' onclick='showReplay("+(total-1)+")'>結尾 ⏭</button></div>";
+  let body;
+  if(replayState.mode==="visual"){
+    body=replayBoardSVG(st)+
+     "<p style='background:#7a5b12;color:#fff;font-weight:700;border-radius:8px;padding:8px 10px'>第"+st.round+"輪・"+st.msg+
+     (st.score?"（比分 "+st.score.P+"："+st.score.E+"）":"")+"</p>";
+  }else{
+    const lines=lastReplay.steps.map((s2,j)=>
+      "<div style='padding:3px 8px;border-radius:6px;"+(j===i?"background:#7a5b12;color:#fff;font-weight:700":
+        (j<i?"color:#9fb0d0":"color:#5a6a8a"))+"'>第"+s2.round+"輪・"+s2.msg+"</div>").join("");
+    body="<div style='max-height:52dvh;overflow-y:auto;margin-top:10px;line-height:1.7'>"+lines+"</div>";
+  }
+  showScreen(head+body+
    "<button class='bigbtn' onclick='stopReplayAuto();showMenu()'>返回主選單</button>");
 }
 function replayStep(d){
   if(!replayState)return;
-  showReplay(replayState.idx+d);
+  showReplay(replayState.idx+d,replayState.mode);
 }
 function replayAuto(){
   stopReplayAuto();
@@ -1415,9 +1517,153 @@ function replayAuto(){
   replayTimer=setInterval(()=>{
     if(!replayState||!lastReplay||replayState.idx>=lastReplay.steps.length-1){
       stopReplayAuto();return;}
-    showReplay(replayState.idx+1);
+    const mode=replayState.mode;
+    showReplay(replayState.idx+1,mode);
     replayAuto();
   },900);
+}
+/* ===== B7 每日挑戰 ===== */
+function dailyDateStr(d){d=d||new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function dailySeed(dateStr){
+  let x=2166136261;const s=String(dateStr);
+  for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619);}
+  return (x>>>0)%1000000000;}
+function dailyCodeFor(dateStr){return "CQ7-"+dailySeed(dateStr).toString(36).toUpperCase();}
+function parseChallengeCode(code){
+  if(!code)return null;
+  const raw=String(code).trim().toUpperCase();
+  const m8=raw.match(/^CQ8-([0-9A-Z]+)-(\d)-([0-9]+)([PEFWT])\.([0-9]+)\.([0-9]+)\.([0-9]+)-([0-9]+)([PEFWT])\.([0-9]+)\.([0-9]+)\.([0-9]+)$/);
+  if(m8){
+    const seed=parseInt(m8[1],36),map=+m8[2];
+    const cmdKeys=Object.keys(COMMANDERS),beastKeys=Object.keys(BEASTS);
+    const team=(ci,fid,bs)=>{ci=+ci;bs=bs.map(Number);
+      if(!cmdKeys[ci]||bs.some(i=>!beastKeys[i]))return null;
+      return[{kind:"commander",tid:cmdKeys[ci],fid},...bs.map(i=>({kind:"beast",tid:beastKeys[i]}))];};
+    const pTeam=team(m8[3],m8[4],[m8[5],m8[6],m8[7]]);
+    const eTeam=team(m8[8],m8[9],[m8[10],m8[11],m8[12]]);
+    if(!isFinite(seed)||seed<0||map<0||map>=MAPS.length||!pTeam||!eTeam)return null;
+    const cfg={map,difficulty:"normal",pTeam,eTeam};
+    return{seed,cfg,code:encodeChallengeCode(seed,cfg)};}
+  const m=raw.match(/^CQ7-([0-9A-Z]+)$/);
+  if(!m)return null;
+  const seed=parseInt(m[1],36);
+  if(!isFinite(seed)||seed<0)return null;
+  return{seed,code:"CQ7-"+seed.toString(36).toUpperCase()};}
+/* ===== B8.1 複製碼自動剪貼簿 ===== */
+function copyCode(text,label){
+  label=label||"複製碼";
+  const fallback=()=>{prompt(label+"（自動複製失敗，請手動複製）：",text);return false;};
+  try{
+    if(typeof navigator!=="undefined"&&navigator.clipboard&&navigator.clipboard.writeText){
+      const r=navigator.clipboard.writeText(text);
+      if(r&&typeof r.then==="function"){
+        r.then(()=>alert("已複製到剪貼簿："+text)).catch(fallback);
+        return true;}
+      alert("已複製到剪貼簿："+text);return true;}
+  }catch(e){}
+  return fallback();}
+function copyChallengeCode(code){return copyCode(code,"複製挑戰碼傳給朋友");}
+function copyDailyCode(code){return copyCode(code,"複製挑戰碼分享給朋友");}
+function copyScoreCode(code){return copyCode(code,"複製成績碼傳給朋友互比");}
+/* ===== B8 非同步挑戰（編成+種子+地圖挑戰碼／成績碼） ===== */
+function encodeChallengeCode(seed,cfg){
+  const cmdKeys=Object.keys(COMMANDERS),beastKeys=Object.keys(BEASTS);
+  const enc=t=>{const c=t.find(x=>x.kind==="commander");
+    return cmdKeys.indexOf(c.tid)+(c.fid||"P")+"."+
+      t.filter(x=>x.kind==="beast").map(x=>beastKeys.indexOf(x.tid)).join(".");};
+  return "CQ8-"+seed.toString(36).toUpperCase()+"-"+cfg.map+"-"+enc(cfg.pTeam)+"-"+enc(cfg.eTeam);}
+function makeChallenge(seed){
+  seed=(typeof seed==="number")?seed:Math.floor(Math.random()*1e9);
+  const cfg=dailyConfig(seed);
+  return{seed,cfg,code:encodeChallengeCode(seed,cfg)};}
+function challengeScoreCode(code,score,win,rounds){
+  return "CQS-"+code.replace(/^CQ[78]-/,"")+"-"+score.toString(36).toUpperCase()+"-"+(win?"W":"L")+rounds;}
+function parseScoreCode(code){
+  if(!code)return null;
+  const m=String(code).trim().toUpperCase().match(/^CQS-(.+)-([0-9A-Z]+)-([WL])(\d+)$/);
+  if(!m)return null;
+  const score=parseInt(m[2],36);
+  if(!isFinite(score))return null;
+  return{challenge:m[1],score,win:m[3]==="W",rounds:+m[4]};}
+function compareScoreCodes(a,b){
+  const x=parseScoreCode(a),y=parseScoreCode(b);
+  if(!x||!y)return null;
+  return{x,y,sameChallenge:x.challenge===y.challenge,
+    winner:x.score===y.score?"tie":(x.score>y.score?"a":"b")};}
+function startChallenge(code){
+  const parsed=parseChallengeCode(code);
+  if(!parsed||!parsed.cfg){alert("挑戰碼格式不正確（需 CQ8- 開頭，含編成與地圖）");return false;}
+  hideScreen();
+  startGame(parsed.seed,{...parsed.cfg,challenge:parsed.code});
+  return true;}
+function inputAsyncChallengeCode(){
+  const code=prompt("輸入非同步挑戰碼（CQ8-…）：","");
+  if(code)startChallenge(code);}
+function inputScoreCodes(){
+  const a=prompt("貼上你的成績碼（CQS-…）：","");if(!a)return;
+  const b=prompt("貼上朋友的成績碼（CQS-…）：","");if(!b)return;
+  const r=compareScoreCodes(a,b);
+  if(!r){alert("成績碼格式不正確");return;}
+  alert((r.sameChallenge?"同一挑戰":"注意：兩碼不是同一挑戰")+"\n你："+r.x.score+" 分（"+(r.x.win?"勝利":"敗北")+"・"+r.x.rounds+" 輪）\n朋友："+r.y.score+" 分（"+(r.y.win?"勝利":"敗北")+"・"+r.y.rounds+" 輪）\n"+
+    (r.winner==="tie"?"平手！":r.winner==="a"?"你贏了！":"朋友贏了，再挑戰一次吧"));}
+function showChallenge(){
+  const ch=makeChallenge();
+  const teamName=t=>t.map(s=>s.kind==="commander"?COMMANDERS[s.tid].cls+"指揮官":BEASTS[s.tid].name).join("・");
+  showScreen("<h1>非同步挑戰</h1>"+
+   "<p>不用同時在線：把挑戰碼傳給朋友，雙方打<b>同一種子、同一地圖、同一編成</b>，打完交換成績碼比分數。</p>"+
+   "<p>新挑戰：地圖「"+MAP_NAMES[ch.cfg.map]+"」<br>我方："+teamName(ch.cfg.pTeam)+"<br>敵方："+teamName(ch.cfg.eTeam)+"<br>挑戰碼 <b>"+ch.code+"</b></p>"+
+   "<button class='bigbtn' onclick=\"startChallenge('"+ch.code+"')\">開始這場挑戰<small>打完會產生成績碼</small></button>"+
+   "<button class='bigbtn' onclick=\"copyChallengeCode('"+ch.code+"')\">複製挑戰碼<small>朋友在「輸入挑戰碼」貼上即可打同一局</small></button>"+
+   "<button class='bigbtn' onclick='inputAsyncChallengeCode()'>輸入挑戰碼<small>挑戰朋友傳來的那一局（CQ8-…）</small></button>"+
+   "<button class='bigbtn' onclick='inputScoreCodes()'>成績碼互比<small>貼上雙方成績碼（CQS-…）比分數</small></button>"+
+   "<button class='bigbtn' onclick='showMenu()'>返回</button>");}
+function dailyConfig(seed){
+  const r=mulberry32(seed);
+  const cmdKeys=Object.keys(COMMANDERS),beastKeys=Object.keys(BEASTS);
+  const pick=a=>a[Math.floor(r()*a.length)];
+  const pickBeasts=()=>{const pool=[...beastKeys],out=[];
+    while(out.length<3)out.push(pool.splice(Math.floor(r()*pool.length),1)[0]);return out;};
+  const map=Math.floor(r()*MAPS.length);
+  return{map,difficulty:"normal",
+    pTeam:[{kind:"commander",tid:pick(cmdKeys),fid:(typeof currentPlayerFid!=="undefined"?currentPlayerFid:"P")},
+      ...pickBeasts().map(t=>({kind:"beast",tid:t}))],
+    eTeam:[{kind:"commander",tid:pick(cmdKeys)},...pickBeasts().map(t=>({kind:"beast",tid:t}))]};}
+function dailyScore(win,rounds,remainHp,scoreP,scoreE){
+  return Math.max(0,(win?1000:0)+remainHp*2-rounds*30+(scoreP-scoreE)*50);}
+function dailyBest(code){
+  try{const all=JSON.parse(store.get("cangqiong-daily-best")||"{}");return all[code]||null;}catch(e){return null;}}
+function recordDailyResult(){
+  if(!S||!S.config||!S.config.daily)return null;
+  const remainHp=S.units.filter(u=>u.side==="P").reduce((n,u)=>n+Math.max(0,u.hp),0);
+  const score=dailyScore(S.winner==="P",S.round,remainHp,S.score.P,S.score.E);
+  const rec={score,win:S.winner==="P",rounds:S.round,remainHp,date:dailyDateStr()};
+  let all={};try{all=JSON.parse(store.get("cangqiong-daily-best")||"{}");}catch(e){}
+  const prev=all[S.config.daily];
+  if(!prev||score>prev.score){all[S.config.daily]=rec;
+    try{store.set("cangqiong-daily-best",JSON.stringify(all));}catch(e){}}
+  return{...rec,code:S.config.daily,best:Math.max(score,prev?prev.score:0),isBest:!prev||score>prev.score};}
+function startDaily(code){
+  const parsed=code?parseChallengeCode(code):parseChallengeCode(dailyCodeFor(dailyDateStr()));
+  if(!parsed){alert("挑戰碼格式不正確（例："+dailyCodeFor(dailyDateStr())+"）");return false;}
+  hideScreen();
+  startGame(parsed.seed,{...dailyConfig(parsed.seed),daily:parsed.code});
+  return true;}
+function inputChallengeCode(){
+  const code=prompt("輸入挑戰碼（例："+dailyCodeFor(dailyDateStr())+"）：","");
+  if(code)startDaily(code);}
+function showDaily(){
+  const today=dailyDateStr(),code=dailyCodeFor(today),best=dailyBest(code);
+  const cfg=dailyConfig(dailySeed(today));
+  const teamName=t=>t.map(s=>s.kind==="commander"?COMMANDERS[s.tid].name:BEASTS[s.tid].name).join("・");
+  showScreen("<h1>每日挑戰</h1><p>"+today+"・地圖「"+MAP_NAMES[cfg.map]+"」・挑戰碼 <b>"+code+"</b></p>"+
+   "<p>我方："+teamName(cfg.pTeam)+"<br>敵方："+teamName(cfg.eTeam)+"</p>"+
+   "<p>計分：勝利 1000＋剩餘血量×2－輪數×30＋比分差×50。"+
+   (best?"今日最佳：<b>"+best.score+"</b> 分（"+(best.win?"勝利":"敗北")+"・"+best.rounds+" 輪・剩餘血量 "+best.remainHp+"）":"今日尚無紀錄")+"</p>"+
+   "<button class='bigbtn' onclick='startDaily()'>開始今日挑戰<small>同一天所有人同一局（日期種子固定）</small></button>"+
+   "<button class='bigbtn' onclick=\"copyDailyCode('"+code+"')\">複製挑戰碼<small>朋友輸入同一碼即可挑戰同一局</small></button>"+
+   "<button class='bigbtn' onclick='inputChallengeCode()'>輸入挑戰碼<small>挑戰朋友分享的那一局</small></button>"+
+   "<button class='bigbtn' onclick='showMenu()'>返回</button>");
 }
 function showOverlay(html){$("overlayCard").innerHTML=html;$("overlay").style.display="flex";}
 function hideOverlay(){$("overlay").style.display="none";}
@@ -1428,17 +1674,35 @@ function showResult(){
     const done=JSON.parse(store.get("cangqiong-story")||"[]");
     if(!done.includes(S.config.story)){done.push(S.config.story);
       store.set("cangqiong-story",JSON.stringify(done));}}
+  let storyRewardMsg="";
+  if(S.config&&S.config.storyFaction&&S.winner==="P"){
+    const done=JSON.parse(store.get("cangqiong-story")||"[]");
+    const key="F_"+S.config.storyFaction;
+    if(!done.includes(key)){done.push(key);
+      store.set("cangqiong-story",JSON.stringify(done));
+      store.set("cangqiong-story-bonus","1");
+      storyRewardMsg="<p>勢力專屬劇情完成！獎勵：下一場國戰戰役金+100、糧+50。</p>";}}
   playSfx(S.winner==="P"?"victory":"defeat");
   const win=S.winner==="P";
-  const btn=(S.config&&S.config.story!==undefined)
+  const btn=(S.config&&(S.config.story!==undefined||S.config.storyFaction))
     ?"<button onclick='hideOverlay();showStory()'>返回劇情章節</button>"
     :S.onEnd
     ?"<button onclick='hideOverlay();finishCampaignBattle()'>返回國戰地圖</button>"
     :"<button onclick='hideOverlay();startGame(Math.floor(Math.random()*1e9),S.config)'>再來一場</button>"+
      "<button onclick='hideOverlay();showMenu()' style='background:#24304d;border-color:#3b4a73'>主選單</button>";
+  let challengeMsg="";
+  if(S.config&&S.config.challenge){
+    const remainHp=S.units.filter(u=>u.side==="P").reduce((n,u)=>n+Math.max(0,u.hp),0);
+    const score=dailyScore(win,S.round,remainHp,S.score.P,S.score.E);
+    const sc=challengeScoreCode(S.config.challenge,score,win,S.round);
+    challengeMsg="<p>非同步挑戰 <b>"+score+" 分</b>（"+(win?"勝利":"敗北")+"・"+S.round+" 輪）<br>成績碼 <b>"+sc+"</b></p>"+
+     "<button onclick=\"copyScoreCode('"+sc+"')\">複製成績碼</button>";}
+  const dailyRec=recordDailyResult();
+  const dailyMsg=dailyRec?"<p>每日挑戰 "+dailyRec.code+"：<b>"+dailyRec.score+" 分</b>（剩餘血量 "+dailyRec.remainHp+"）"+
+    (dailyRec.isBest?"・新最佳紀錄！":"・最佳 "+dailyRec.best+" 分")+"</p>":"";
   showOverlay("<h2>"+(win?"勝利！":"敗北")+"</h2>"+
-    "<p>比分 我方 "+S.score.P+"："+S.score.E+" 敵方，第 "+S.round+" 輪結束。</p>"+
-    "<button onclick='hideOverlay();showReplay()'>觀看本場回放（文字）</button>"+btn);
+    "<p>比分 我方 "+S.score.P+"："+S.score.E+" 敵方，第 "+S.round+" 輪結束。</p>"+storyRewardMsg+challengeMsg+dailyMsg+
+    "<button onclick='hideOverlay();showReplay()'>觀看本場回放（畫面重演）</button>"+btn);
 }
 $("btnHelp").onclick=()=>{
   showOverlay("<h2>玩法說明</h2>"+
@@ -1459,38 +1723,52 @@ try{showMenu();}catch(e){}
 /* ===== 主選單 / 編成選擇 ===== */
 function showScreen(html){$("screenWrap").innerHTML=html;$("screen").style.display="block";}
 function hideScreen(){$("screen").style.display="none";}
+function showCampaignMenu(){
+  showScreen("<div class='menuWrap'><div class='menuHead'><div><h1>國戰戰役</h1>"+
+   "<div class='menuSub'>5 勢力 30 據點、外交、研究、事件、探索；占領 12 據點或全部主城獲勝</div></div></div>"+
+   "<div class='menuGrid' style='margin-top:10px'>"+
+   "<button onclick=\"newCampaign('easy')\">簡單<small>新手友善</small></button>"+
+   "<button onclick=\"newCampaign('normal')\">普通<small>標準節奏</small></button>"+
+   "<button onclick=\"newCampaign('hard')\">困難<small>敵方收入+15%、起始金幣較少</small></button>"+
+   "<button onclick=\"newCampaign('normal',1)\">環形海灣<small>第二張大陸地圖，勢力環海對峙</small></button>"+
+   "<button onclick='showFactionSelect()'>選擇勢力<small>五勢力任選開局</small></button>"+
+   "<button class='minor' onclick='showMenu()'>返回主選單</button>"+
+   "</div></div>");
+}
 function showMenu(){
-  const hasSave=!!store.get("cangqiong-b1-save");
-  let pendingLabel="";
-  try{const raw=store.get("cangqiong-b1-save");
-    if(raw&&JSON.parse(raw).pendingBattle)pendingLabel="（攻城進行中，點此恢復戰鬥）";}catch(e){}
-  showScreen("<svg id='menuBanner' viewBox='0 0 800 110' preserveAspectRatio='none'>"+
-   "<rect width='800' height='110' fill='#16203a'/>"+
-   "<polygon points='0,110 140,30 280,110' fill='#24365e'/>"+
-   "<polygon points='180,110 360,10 540,110' fill='#2e4470'/>"+
-   "<polygon points='480,110 640,35 800,110' fill='#24365e'/>"+
-   "<polygon points='330,32 360,10 392,32 372,26 360,36 348,26' fill='#e8ecf4'/>"+
-   "<rect x='388' y='48' width='24' height='62' fill='#8a93a8'/>"+
-   "<polygon points='384,48 400,30 416,48' fill='#ffd97a'/>"+
-   "<circle cx='400' cy='66' r='7' fill='#ffd97a'/></svg>"+"<h1>蒼穹疆策</h1><p style='color:#9fb0d0'>誓約諸國・B5.2（30 指揮官・24 獸專屬剪影・內政民心・忠誠・劇情六章・教學・設定・回放）</p>"+
-   "<button class='bigbtn' onclick='showTeamSelect()'>快速戰鬥<small>選指揮官與 3 隻契約獸、三張戰鬥地圖、難度三檔</small></button>"+
-   "<button class='bigbtn' onclick=\"newCampaign('easy')\">國戰戰役・簡單<small>5 勢力 30 據點、外交、研究、事件、探索；占領 12 據點或全部主城獲勝</small></button>"+
-   "<button class='bigbtn' onclick=\"newCampaign('normal')\">國戰戰役・普通</button>"+
-   "<button class='bigbtn' onclick=\"newCampaign('hard')\">國戰戰役・困難<small>敵方收入+15%、起始金幣較少</small></button>"+
-   "<button class='bigbtn' onclick=\"newCampaign('normal',1)\">國戰戰役・環形海灣<small>第二張大陸地圖，勢力環海對峙</small></button>"+
-   "<button class='bigbtn' onclick='showFactionSelect()'>國戰戰役・選擇勢力<small>五勢力任選開局</small></button>"+
-   "<button class='bigbtn' onclick='startTutorial()'>新手教學<small>引導式第一戰：選單位→移動→攻擊→技能→結束；另含國戰第一旬提示</small></button>"+
-   "<button class='bigbtn' onclick='showSettings()'>設定<small>動畫速度、音量、字體大小</small></button>"+
-   "<button class='bigbtn' onclick='showReplay()'>戰鬥回放<small>最近一場戰鬥的文字回放，可逐步播放</small></button>"+
-   "<button class='bigbtn' onclick='showCommanders()'>指揮官列傳<small>30 名指揮官（每勢力 6 名，含增援池）</small></button>"+
-   "<button class='bigbtn' onclick='showAchievements()'>成就總覽<small>跨戰役累計</small></button>"+
-   "<button class='bigbtn' onclick='exportGameData()'>匯出遊戲資料 JSON<small>獸與指揮官資料（模組化）</small></button>"+
-   "<button class='bigbtn' onclick='showStory()'>劇情模式<small>六章，章節間保留養成等級</small></button>"+
-   "<button class='bigbtn' onclick='showBestiary()'>契約獸圖鑑<small>24 家族・四形態（基礎／守護／攻勢／二次進化）</small></button>"+
-   (hasSave?"<button class='bigbtn' onclick='loadCampaign()'>繼續戰役"+pendingLabel+"<small>讀取自動存檔</small></button>":"")+
-   "<button class='bigbtn' onclick='ensureAudio();setMuted(!sfxMuted);showMenu()'>音效："+(sfxMuted?"關":"開")+"<small>點此切換，設定會記住</small></button>"+
-   "<button class='bigbtn' onclick='toggleFullscreen()'>全螢幕遊玩<small>進入全螢幕並嘗試鎖定橫向；iPhone 請用 Safari「加入主畫面」後開啟效果最佳</small></button>"+
-   "<button class='bigbtn' onclick='hideScreen()'>回到目前戰鬥</button>");
+  const raw=store.get("cangqiong-b1-save");
+  const hasSave=!!raw;
+  let continueLabel="讀取自動存檔";
+  try{if(raw){const d=JSON.parse(raw);
+    const FN={P:"霜鐵",E:"碧潮",F:"焰砂",W:"森語",T:"雷霆"};
+    continueLabel="第 "+(d.turn||1)+" 旬・"+(FN[d.playerFid]||"霜鐵")+"・讀取自動存檔"+
+      (d.pendingBattle?"（攻城進行中，點此恢復戰鬥）":"");}}catch(e){}
+  let dailyBestLabel="日期種子固定一局、計分存最佳紀錄";
+  try{const code=dailyCodeFor(dailyDateStr()),best=dailyBest(code);
+    if(best)dailyBestLabel="今日最佳 "+best.score+" 分・挑戰碼可分享";}catch(e){}
+  showScreen("<div class='menuWrap'>"+
+   "<div class='menuHead'><div><h1>蒼穹疆策</h1>"+
+   "<div class='menuSub'>誓約諸國・B8.1（48 指揮官・24 獸・72 形態圖鑑）</div></div>"+
+   "<div class='menuTools'>"+
+   "<button onclick='showSettings()'>設定</button>"+
+   "<button onclick='ensureAudio();setMuted(!sfxMuted);showMenu()'>音效"+(sfxMuted?"關":"開")+"</button>"+
+   "<button onclick='toggleFullscreen()'>全螢幕</button>"+
+   "</div></div>"+
+   (hasSave?"<button class='continueBtn' onclick='loadCampaign()'>▶ 繼續戰役 <small>"+continueLabel+"</small></button>":"")+
+   "<div class='menuGrid'>"+
+   "<button onclick='showCampaignMenu()'>國戰戰役<small>難度／地圖／勢力點入選擇</small></button>"+
+   "<button onclick='showTeamSelect()'>快速戰鬥<small>選指揮官與 3 隻契約獸、三張戰鬥地圖、難度三檔</small></button>"+
+   "<button onclick='showStory()'>劇情模式<small>主線六章＋勢力專屬章節</small></button>"+
+   "<button onclick='showDaily()'>每日挑戰<small>"+dailyBestLabel+"</small></button>"+
+   "<button class='minor' onclick='showChallenge()'>非同步挑戰</button>"+
+   "<button class='minor' onclick='showReplay()'>戰鬥回放</button>"+
+   "<button class='minor' onclick='showCommanders()'>指揮官列傳</button>"+
+   "<button class='minor' onclick='showBestiary()'>契約獸圖鑑</button>"+
+   "<button class='minor' onclick='showAchievements()'>成就總覽</button>"+
+   "<button class='minor' onclick='startTutorial()'>新手教學</button>"+
+   "</div>"+
+   "<div class='menuFoot'>匯出 JSON 在設定頁・回到目前戰鬥：<a href='#' onclick='hideScreen();return false' style='color:#ffd97a'>點此返回</a>・iPhone 全螢幕請用 Safari「加入主畫面」後開啟</div>"+
+   "</div>");
 }
 const STORY=[
  {title:"第一章・霜鐵立誓",text:"艾琳：「諸國紛爭已久，霜鐵的旗幟，今日立誓——」先擊退來犯的碧潮斥候隊。",
@@ -1510,12 +1788,48 @@ const STORY=[
   eTeam:[{kind:"commander",tid:"mage"},{kind:"beast",tid:"fish"},{kind:"beast",tid:"stormBird"},{kind:"beast",tid:"sandScorpion"}],map:1,pLv:10,eLv:5,eMult:0.95},
  {title:"第六章・蒼穹之誓",text:"艾琳：「最後一戰。讓蒼穹見證，誓約諸國的新生！」五勢力聯軍壓境。",
   pTeam:[{kind:"commander",tid:"shield"},{kind:"beast",tid:"magmaTurtle"},{kind:"beast",tid:"emberHorse"},{kind:"beast",tid:"voltRhino"}],
-  eTeam:[{kind:"commander",tid:"banner"},{kind:"beast",tid:"rock"},{kind:"beast",tid:"flame"},{kind:"beast",tid:"mist"}],map:2,pLv:9,eLv:7,eMult:1.15}];
+  eTeam:[{kind:"commander",tid:"banner"},{kind:"beast",tid:"rock"},{kind:"beast",tid:"flame"},{kind:"beast",tid:"mist"}],map:2,pLv:9,eLv:7,eMult:1.22}];
+const FACTION_STORY={
+ P:{fid:"P",title:"霜鐵專屬・北境誓火",text:"艾琳：「北境的誓火不能熄。布倫、伊莉絲，隨我守住鐵礦鎮的最後一道雪線！」雷霆教團的先鋒已越過石林。",
+  pTeam:[{kind:"commander",tid:"shield"},{kind:"beast",tid:"frostWolf"},{kind:"beast",tid:"rock"},{kind:"beast",tid:"moonOwl"}],
+  eTeam:[{kind:"commander",tid:"mage"},{kind:"beast",tid:"stormBird"},{kind:"beast",tid:"voltRhino"},{kind:"beast",tid:"weasel"}],map:2,pLv:8,eLv:5,eMult:1.15,reward:"獎勵：國戰金+100、糧+50（下場戰役生效）"},
+ E:{fid:"E",title:"碧潮專屬・千帆之誓",text:"娜雅：「潮汐漲起時，千帆同誓。海葵、帆影，護住鹽田鎮的航道！」焰砂的駝隊護衛正逼近海灣。",
+  pTeam:[{kind:"commander",tid:"mage"},{kind:"beast",tid:"tideWhale"},{kind:"beast",tid:"coralGolem"},{kind:"beast",tid:"fish"}],
+  eTeam:[{kind:"commander",tid:"banner"},{kind:"beast",tid:"emberHorse"},{kind:"beast",tid:"sandScorpion"},{kind:"beast",tid:"emberFox"}],map:1,pLv:8,eLv:5,eMult:1.05,reward:"獎勵：國戰金+100、糧+50（下場戰役生效）"},
+ F:{fid:"F",title:"焰砂專屬・綠洲之火",text:"薩拉：「綠洲是沙漠的心臟，誰也別想奪走。沙棘、餘燼，讓他們見識焰砂的火！」森語的斥候已摸到駝隊鎮外。",
+  pTeam:[{kind:"commander",tid:"banner"},{kind:"beast",tid:"emberHorse"},{kind:"beast",tid:"magmaTurtle"},{kind:"beast",tid:"sandScorpion"}],
+  eTeam:[{kind:"commander",tid:"scout"},{kind:"beast",tid:"vineSnake"},{kind:"beast",tid:"leopard"},{kind:"beast",tid:"deer"}],map:0,pLv:8,eLv:5,eMult:1.32,reward:"獎勵：國戰金+100、糧+50（下場戰役生效）"},
+ W:{fid:"W",title:"森語專屬・古樹低語",text:"希爾：「古樹在低語——有人帶著斧頭來了。葉影、桐生，守住藤橋，別讓戰火進森林。」霜鐵的伐木隊正集結。",
+  pTeam:[{kind:"commander",tid:"banner"},{kind:"beast",tid:"vineSnake"},{kind:"beast",tid:"deer"},{kind:"beast",tid:"moonOwl"}],
+  eTeam:[{kind:"commander",tid:"shield"},{kind:"beast",tid:"frostWolf"},{kind:"beast",tid:"stoneApe"},{kind:"beast",tid:"fox"}],map:0,pLv:8,eLv:5,eMult:0.94,reward:"獎勵：國戰金+100、糧+50（下場戰役生效）"},
+ T:{fid:"T",title:"雷霆專屬・雲塔鐘聲",text:"雷克斯：「雲塔的鐘聲響起時，烏雲也得讓路。凱拉、布隆，守住避雷要塞！」碧潮的艦隊炮火已瞄準雲塔。",
+  pTeam:[{kind:"commander",tid:"mage"},{kind:"beast",tid:"stormBird"},{kind:"beast",tid:"voltRhino"},{kind:"beast",tid:"leopard"}],
+  eTeam:[{kind:"commander",tid:"priest"},{kind:"beast",tid:"tideWhale"},{kind:"beast",tid:"coralGolem"},{kind:"beast",tid:"mist"}],map:2,pLv:8,eLv:5,eMult:1.22,reward:"獎勵：國戰金+100、糧+50（下場戰役生效）"}};
+function factionStoryUnlocked(){
+  const done=JSON.parse(store.get("cangqiong-story")||"[]");
+  return done.filter(x=>typeof x==="number").length>=3;}
+function startFactionStory(fid){
+  fid=fid||((G&&G.playerFid)||currentPlayerFid||"P");
+  const c=FACTION_STORY[fid];if(!c)return false;
+  hideScreen();
+  const done=JSON.parse(store.get("cangqiong-story")||"[]");
+  const lv=Math.max(c.pLv||1,1+done.filter(x=>typeof x==="number").length);
+  startGame(Math.floor(Math.random()*1e9),{map:c.map,
+    pTeam:c.pTeam.map(s=>({...s,lv})),eTeam:c.eTeam.map(s=>({...s,lv:c.eLv||1})),
+    eMult:c.eMult,onEnd:true,storyFaction:fid});
+  return true;}
 function showStory(){
   const done=JSON.parse(store.get("cangqiong-story")||"[]");
+  const fid=(G&&G.playerFid)||currentPlayerFid||"P";
+  const fc=FACTION_STORY[fid],unlocked=factionStoryUnlocked();
+  const fDone=done.includes("F_"+fid);
   showScreen("<h1>劇情模式</h1>"+STORY.map((c,i)=>
     "<button class='bigbtn' onclick='startStory("+i+")'>"+c.title+(done.includes(i)?" ✓已完成":"")+
     "<small>"+c.text+"</small></button>").join("")+
+    "<h3>勢力專屬劇情（依目前勢力顯示）</h3>"+
+    (unlocked?"<button class='bigbtn' onclick=\"startFactionStory('"+fid+"')\">"+fc.title+(fDone?" ✓已完成":"")+
+      "<small>"+fc.text+"<br>"+fc.reward+"</small></button>"
+     :"<button class='bigbtn' disabled>"+fc.title+"（完成任三章主線劇情後解鎖）<small>"+fc.text+"</small></button>")+
     "<button class='bigbtn' onclick='showMenu()'>返回</button>");
 }
 function startStory(i){
@@ -1529,10 +1843,10 @@ function startStory(i){
 }
 function showCommanders(){
   applyFactionSwap(currentPlayerFid);
-  showScreen("<h1>指揮官列傳（30 名）</h1><p style='color:#9fb0d0'>每勢力 6 名：前 4 名開局領軍，後 2 名在增援池，可於國戰面板以 80 金徵召（軍團上限 6 支）。</p>"+
+  showScreen("<h1>指揮官列傳（48 名）</h1><p style='color:#9fb0d0'>每勢力 9–10 名：前 4 名開局領軍，其餘在增援池，可於國戰面板以 80 金徵召（軍團上限 6 支）。</p>"+
    FIDS.map(f=>
     "<h3>"+FACTIONS[f].name+"</h3>"+CMD_NAMES[f].map((n,i)=>
-      "<p><b>"+n+"</b>（"+COMMANDERS[CMD_ARCH[f][i]].cls+(i>=4?"・增援池":"")+"）被動："+
+      "<p>"+commanderIconSVG(CMD_ARCH[f][i],f,36)+"<b>"+n+"</b>（"+COMMANDERS[CMD_ARCH[f][i]].cls+(i>=4?"・增援池":"")+"）被動："+
       CMD_PASSIVE[CMD_ARCH[f][i]]+"<br><span style='color:#9fb0d0'>"+(CMD_BIO[n]||"")+"</span></p>").join("")
     ).join("")+"<button class='bigbtn' onclick='showMenu()'>返回</button>");
 }
@@ -1543,8 +1857,8 @@ function showAchievements(){
     "<button class='bigbtn' onclick='showMenu()'>返回</button>");
 }
 function exportGameData(){
-  prompt("遊戲資料 JSON（可複製保存／模組化調整）：",
-    JSON.stringify({beasts:BEASTS,commanders:COMMANDERS,skills:SKILLS}));
+  copyCode(JSON.stringify({beasts:BEASTS,commanders:COMMANDERS,skills:SKILLS}),
+    "遊戲資料 JSON（可複製保存／模組化調整）");
 }
 function beastForms(tid){
   const b=BEASTS[tid];
@@ -1559,8 +1873,10 @@ function beastForms(tid){
    {name:"二次進化（Lv9，80金）",hp:st[0]+35,atk:st[1]+5,def:st[2]+9,mag:st[3]+5,spd:st[5]+2,
     look:"金冠＋光環（守護支 HP+20 防+4／攻勢支 攻術+5 速+2，數值為兩支合計上限）"}];
 }
+function bestiary72(){ /* 24獸 × 基礎/守護A/攻勢C = 72形態 */
+  return Object.keys(BEASTS).flatMap(tid=>beastForms(tid).slice(0,3).map(f=>({tid,beast:BEASTS[tid].name,...f})));}
 function showBestiary(){
-  showScreen("<h1>契約獸圖鑑（24 家族・四形態）</h1>"+
+  showScreen("<h1>契約獸圖鑑（72 形態總覽）</h1><p style='color:#9fb0d0'>24 家族 × 基礎／進化A守護／進化C攻勢 ＝ 72 形態；每家族另有二次進化（Lv9）附列於後。</p>"+
     Object.keys(BEASTS).map(tid=>{const b=BEASTS[tid];
       return "<h3>"+b.name+"（"+b.cls+"・"+b.element+"）移"+b.st[6]+
       (b.moveType==="fly"?"・飛行":b.moveType==="aqua"?"・水棲":"")+
@@ -1575,7 +1891,7 @@ let teamSel={commander:"shield",beasts:["rock","flame","feather"],map:0,difficul
 function showTeamSelect(){
   const cmdChips=Object.keys(COMMANDERS).map(k=>
     "<button class='chip"+(teamSel.commander===k?" on":"")+"' onclick=\"teamSel.commander='"+k+"';showTeamSelect()\">"+
-    COMMANDERS[k].name+"</button>").join("");
+    commanderIconSVG(k,(typeof currentPlayerFid!=="undefined"?currentPlayerFid:"P"),26)+COMMANDERS[k].name+"</button>").join("");
   const beastChips=Object.keys(BEASTS).map(k=>
     "<button class='chip"+(teamSel.beasts.includes(k)?" on":"")+"' onclick=\"toggleBeast('"+k+"')\">"+
     BEASTS[k].name+"（"+BEASTS[k].cls+"）</button>").join("");
@@ -1638,16 +1954,16 @@ const BASE_NAMES={
  E:{capital:"碧潮主城",fortress:["潮汐要塞","珊瑚要塞"],resource:["鹽田鎮","漁港鎮","珍珠鎮"]},
  F:{capital:"焰砂主城",fortress:["熔岩要塞","沙丘要塞"],resource:["琉璃鎮","駝隊鎮","綠洲鎮"]}};
 const CMD_NAMES={
- P:["艾琳・霜衛","凱恩・弩手","薇拉・戰旗","諾亞・術師","赫克・斥候","瑟琳・祭司"],
- W:["希爾・森語","洛恩・斥候","米婭・祭司","芙蘿・弩手","柏恩・盾衛","露娜・術師"],
- T:["雷克斯・術師","索爾・盾衛","伊芙・弩手","宙斯・戰旗","伏特・斥候","奧丁・祭司"],
- E:["娜雅・術師","波頓・祭司","珊瑚・斥候","潮汐・盾衛","渦流・戰旗","珍珠・弩手"],
- F:["薩拉・戰旗","哈桑・盾衛","焰姬・術師","阿米爾・斥候","駝鈴・祭司","熔心・弩手"]};
-const CMD_ARCH={P:["shield","crossbow","banner","mage","scout","priest"],
- W:["banner","scout","priest","crossbow","shield","mage"],
- T:["mage","shield","crossbow","banner","scout","priest"],
- E:["mage","priest","scout","shield","banner","crossbow"],
- F:["banner","shield","mage","scout","priest","crossbow"]};
+ P:["艾琳・霜衛","凱恩・弩手","薇拉・戰旗","諾亞・術師","赫克・斥候","瑟琳・祭司","布倫・盾衛","伊莉絲・弩手","奧托・戰旗","米拉・術師"],
+ W:["希爾・森語","洛恩・斥候","米婭・祭司","芙蘿・弩手","柏恩・盾衛","露娜・術師","葉影・斥候","桐生・盾衛","菖蒲・祭司"],
+ T:["雷克斯・術師","索爾・盾衛","伊芙・弩手","宙斯・戰旗","伏特・斥候","奧丁・祭司","凱拉・術師","布隆・盾衛","霓克・斥候"],
+ E:["娜雅・術師","波頓・祭司","珊瑚・斥候","潮汐・盾衛","渦流・戰旗","珍珠・弩手","海葵・祭司","浪花・弩手","錨手・盾衛","帆影・戰旗"],
+ F:["薩拉・戰旗","哈桑・盾衛","焰姬・術師","阿米爾・斥候","駝鈴・祭司","熔心・弩手","沙棘・斥候","烈陽・戰旗","玻璃・弩手","餘燼・術師"]};
+const CMD_ARCH={P:["shield","crossbow","banner","mage","scout","priest","shield","crossbow","banner","mage"],
+ W:["banner","scout","priest","crossbow","shield","mage","scout","shield","priest"],
+ T:["mage","shield","crossbow","banner","scout","priest","mage","shield","scout"],
+ E:["mage","priest","scout","shield","banner","crossbow","priest","crossbow","shield","banner"],
+ F:["banner","shield","mage","scout","priest","crossbow","scout","banner","crossbow","mage"]};
 const CMD_PASSIVE={shield:"相鄰友方防+2",mage:"技能EN-1、開場護盾",scout:"移動+1",
  crossbow:"射程+1",priest:"治療+20%",banner:"全隊士氣下限50"};
 const CMD_BIO={
@@ -1680,7 +1996,25 @@ const CMD_BIO={
  "焰姬・術師":"綠洲鎮的火焰舞者，術式與舞步合而為一。",
  "阿米爾・斥候":"駝隊嚮導出身，沙漠裡沒有他找不到的路。",
  "駝鈴・祭司":"隨駝隊行醫的祭司，鈴聲到處傷者得救。",
- "熔心・弩手":"琉璃鎮的工匠弩手，自製弩箭能穿透板甲。"};
+ "熔心・弩手":"琉璃鎮的工匠弩手，自製弩箭能穿透板甲。",
+ "布倫・盾衛":"鐵礦鎮的礦工之子，盾面嵌著一整塊未煉的霜鐵原石。",
+ "伊莉絲・弩手":"南嶺要塞的夜哨，雪夜裡也能憑呼吸聲鎖定敵軍。",
+ "奧托・戰旗":"老兵旗手，旗杆上刻著同盟歷次立誓的日期。",
+ "米拉・術師":"諾亞的學生，專研冰晶術式，性子卻比火焰還急。",
+ "葉影・斥候":"苔原鎮的獵手，足跡輕得連落葉都不驚動。",
+ "桐生・盾衛":"藤橋要塞的年輕守將，盾法師承柏恩，沉穩如古樹。",
+ "菖蒲・祭司":"藥草鎮的學徒祭司，隨身帶著整座森林的藥香。",
+ "凱拉・術師":"銅礦鎮出身的雷術師，術式快如閃電，脾氣也一樣。",
+ "布隆・盾衛":"石林鎮的石匠，舉盾如舉城門，無人能撼。",
+ "霓克・斥候":"雲塔要塞的傳令兵，在雷雲之間穿梭送信。",
+ "海葵・祭司":"鹽田鎮的潮汐祭司，祈禱時海葵會隨浪搖曳。",
+ "浪花・弩手":"漁港鎮的浪尖射手，站在船頭射弩從不失手。",
+ "錨手・盾衛":"碧潮艦隊的錨手轉職守將，盾沉如錨、穩如港灣。",
+ "帆影・戰旗":"珍珠鎮的帆匠之女，戰旗由她親手縫製，迎風獵獵。",
+ "沙棘・斥候":"綠洲鎮的沙漠之子，沙棘叢中來去無蹤。",
+ "烈陽・戰旗":"沙丘要塞的旗手，烈日下舉旗三日不倒。",
+ "玻璃・弩手":"琉璃鎮的玻璃匠，弩箭箭頭是她燒製的琉璃尖。",
+ "餘燼・術師":"熔岩要塞的守火人，相信餘燼也能燎原。"};
 const ARMY_CAP=6,RESERVE_COST=80;
 const POLICIES={farm:{name:"重農",desc:"糧秣收入+30%"},
  trade:{name:"重商",desc:"金幣收入+25%"},
@@ -1761,7 +2095,7 @@ function showFactionSelect(){
   showScreen("<h1>選擇勢力</h1>"+FIDS.map(f=>
     "<button class='bigbtn' onclick=\"newCampaign('normal',0,'"+f+"')\">"+FACTIONS[f].name+
     "<small>指揮官："+CMD_NAMES[f].join("、")+"</small></button>").join("")+
-    "<button class='bigbtn' onclick='showMenu()'>返回</button>");
+    "<button class='bigbtn' onclick='showCampaignMenu()'>返回</button>");
 }
 function mkArmy(id,side,cmdTid,cmdName,base,beastTids){
   return{id,side,cmdTid,cmdName,base,cmdHp:COMMANDERS[cmdTid].st[0],cmdXp:0,
@@ -1789,9 +2123,9 @@ function newCampaign(difficulty,mapId,playerFid){
       armies.push(mkArmy(fid.toLowerCase()+(i+1),fid,CMD_ARCH[fid][i],
         CMD_NAMES[fid][i],spots[i].id,fid==="P"?P_START_BEASTS[i]:START_BEASTS[i]));
   }
-  G={turn:1,version:"B5.2",difficulty:difficulty||"normal",mapId:mapId||0,playerFid:playerFid||"P",inventory:[],reputationUntil:0,lastReport:[],
+  G={turn:1,version:"B8.1",difficulty:difficulty||"normal",mapId:mapId||0,playerFid:playerFid||"P",inventory:[],reputationUntil:0,lastReport:[],
     policy:{P:"farm",E:"trade",F:"military",W:"farm",T:"military"},cmdUsed:{},
-    thunderFid:pf==="T"?"P":"T",tideFid:pf==="E"?"P":"E",flameFid:pf==="F"?"P":"F",frostFid:pf,
+    thunderFid:pf==="T"?"P":"T",tideFid:pf==="E"?"P":"E",flameFid:pf==="F"?"P":"F",frostFid:pf==="P"?"P":pf,
     diplomacy:{},research:{},explored:{},
     gold:{P:difficulty==="hard"?260:320,E:150,F:150,W:150,T:150},
     grain:{P:90,E:90,F:90,W:90,T:90},
@@ -1801,12 +2135,18 @@ function newCampaign(difficulty,mapId,playerFid){
   for(const fid of FIDS)G.cmdUsed[fid]=G.armies.filter(a=>a.side===fid).map(a=>a.cmdName);
   /* 平衡微調（B4模擬觀察）：雷霆相對弱勢→起始金+40、糧+20、守軍護盾+4；
      碧潮結束太快→起始金-30、糧-10。幅度保守。 */
-  G.gold[G.thunderFid]+=40;G.grain[G.thunderFid]+=30;
+  G.gold[G.thunderFid]+=60;G.grain[G.thunderFid]+=30; /* B8 雷霆小加：起始金再+20（累計+60） */
   G.gold[G.tideFid]=Math.max(60,G.gold[G.tideFid]-15); /* B5.2 碧潮20/100場偏低，減弱原削弱 */
   G.grain[G.tideFid]=Math.max(30,G.grain[G.tideFid]-5);
   /* B5.2 大樣本平衡（各20場）：焰砂0/20、終局據點2.7，中央受圍崩盤→
      起始金+95、糧+55、守軍護盾+14（迭代：+110版焰砂35%但霜鐵25%/碧潮20%，故收斂且不削霜鐵）。 */
   G.gold[G.flameFid]+=95;G.grain[G.flameFid]+=55;
+  /* B6 大樣本平衡（B5.2各40場）：霜鐵60%偏高、其餘35–40%，霜鐵起始金-70、糧-30、守軍護盾-8（首輪-35後仍63%，再加一輪）。 */
+  G.gold[G.frostFid]=Math.max(60,G.gold[G.frostFid]-70); /* B8.1 各40場定版：霜鐵55%碧潮25%全在25–55%內，不再調整（試削-20一輪霜鐵27/40屬隨機變異，已還原） */
+  G.grain[G.frostFid]=Math.max(30,G.grain[G.frostFid]-30);
+  if(store.get("cangqiong-story-bonus")==="1"){
+    G.gold.P+=100;G.grain.P+=50;store.set("cangqiong-story-bonus","");
+    G.log.push("【劇情獎勵】勢力專屬劇情獎勵生效：金+100、糧+50。");}
   selBase=capitalOf("P").id;selArmy="p1";stratZoom=1;
   saveCampaign();renderStrategic();
 }
@@ -1822,7 +2162,7 @@ function normalizeG(){endTurnBusy=false;
   if(!G.thunderFid)G.thunderFid=pf==="T"?"P":"T";
   if(!G.tideFid)G.tideFid=pf==="E"?"P":"E";
   if(!G.flameFid)G.flameFid=pf==="F"?"P":"F";
-  if(!G.frostFid)G.frostFid=pf;
+  if(!G.frostFid)G.frostFid=pf==="P"?"P":pf;
   G.cmdUsed=G.cmdUsed||{};
   for(const f of FIDS){
     if(!Array.isArray(G.cmdUsed[f]))G.cmdUsed[f]=[];
@@ -1943,6 +2283,7 @@ function rollEvent(){
   }
 }
 let stratZoom=1;
+function setStratZoom(z){stratZoom=Math.max(0.6,Math.min(2,Math.round(z*100)/100));renderStrategic();return stratZoom;}
 function baseById(id){return G.bases.find(b=>b.id===id);}
 function armyById(id){return G.armies.find(a=>a.id===id);}
 function armiesAt(baseId,side){return G.armies.filter(a=>a.base===baseId&&(!side||a.side===side));}
@@ -1977,13 +2318,13 @@ function loadSlot(n){
 }
 function exportSave(){
   const code=btoa(unescape(encodeURIComponent(JSON.stringify(G))));
-  prompt("複製存檔碼保存：",code);
+  copyCode(code,"複製存檔碼保存");
 }
 function importSave(){
   const code=prompt("貼上存檔碼：");
   if(!code)return;
   try{const data=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
-    if(["B1","B2","B3","B4","B5","B5.1","B5.2"].indexOf(data.version)<0){alert("此存檔碼為舊版（A 系列），與大陸版不相容");return;}
+    if(["B1","B2","B3","B4","B5","B5.1","B5.2","B6","B7","B8","B8.1"].indexOf(data.version)<0){alert("此存檔碼為舊版（A 系列），與大陸版不相容");return;}
     G=data;applyFactionSwap(G.playerFid||"P");normalizeG();resetTransientState();selBase=capitalOf("P").id;selArmy=null;saveCampaign();renderStrategic();}
   catch(e){alert("存檔碼無效");}
 }
@@ -2077,7 +2418,7 @@ function showEndingScreen(cs,best){
 }
 function lvOf(xp){return Math.min(10,1+Math.floor((xp||0)/35));}
 function armyToTeam(army){
-  return[{kind:"commander",tid:army.cmdTid,hp:army.cmdHp,lv:lvOf(army.cmdXp),equip:army.equip,ref:{armyId:army.id,slot:"cmd"}},
+  return[{kind:"commander",tid:army.cmdTid,fid:army.side==="P"?((typeof G!=="undefined"&&G&&G.playerFid)||"P"):army.side,hp:army.cmdHp,lv:lvOf(army.cmdXp),equip:army.equip,ref:{armyId:army.id,slot:"cmd"}},
     ...army.beasts.map((b,i)=>({kind:"beast",tid:b.tid,hp:b.hp,lv:lvOf(b.xp),evo:b.evo,evo2:b.evo2,ref:{armyId:army.id,slot:i}}))];
 }
 function writeBackArmy(army,battleSide){
@@ -2100,7 +2441,8 @@ function defShieldOf(base){
   if(basesOf(base.owner)<=4)s+=10; /* 抗雪球守軍強化 */
   if(G.thunderFid&&base.owner===G.thunderFid)s+=6; /* 雷霆微調：守軍護盾+6（B5.1 再+2） */
   if(G.flameFid&&base.owner===G.flameFid)s+=14; /* B5.2 焰砂微調：守軍護盾+14 */
-  return s;
+  if(G.frostFid&&base.owner===G.frostFid)s-=8; /* B6 霜鐵微調：守軍護盾-8 */
+  return Math.max(0,s);
 }
 function captureBase(army,base){
   army.base=base.id;base.owner=army.side;base.settle=1;base.morale=30;playSfx("capture");
@@ -2504,12 +2846,14 @@ function startPlayerTurn(){
 function renderStrategic(){
   if(!G)return;
   const baseHtml=G.bases.map(b=>{
-    const armies=armiesAt(b.id).map(a=>
-      "<div class='army'>"+(a.side==="P"?"◆":"◇")+COMMANDERS[a.cmdTid].cls+"隊・獸"+a.beasts.length+"</div>").join("");
-    return "<button class='base "+b.owner+(selBase===b.id?" sel":"")+"' style='left:"+b.x+"%;top:"+b.y+"%' "+
+    const atBase=armiesAt(b.id);
+    const armies=atBase.length?"<div class='army'>"+(atBase[0].side==="P"?"◆":"◇")+
+      (atBase.length===1?COMMANDERS[atBase[0].cmdTid].cls+"隊・獸"+atBase[0].beasts.length
+        :"軍團×"+atBase.length+"・獸"+atBase.reduce((n,a)=>n+a.beasts.length,0))+"</div>":"";
+    return "<button class='base "+b.owner+(selBase===b.id?" sel":"")+"' title='"+b.name+"・"+TYPE_NAME[b.type]+"・"+FACTIONS[b.owner].name+(b.building?"・"+BUILDINGS[b.building].name:"")+"' style='left:"+b.x+"%;top:"+b.y+"%' "+
       "onclick=\"playSfx('baseClick');selBase='"+b.id+"';renderStrategic()\">"+
-      "<b><span class='bicon'>"+(b.type==="capital"?"♜":b.type==="fortress"?"⚑":"⌂")+"</span>"+b.name+"</b><span class='basemeta'><br>"+TYPE_NAME[b.type]+"・"+FACTIONS[b.owner].short+"</span>"+
-      (b.building?"・"+BUILDINGS[b.building].name:"")+armies+"</button>";
+      "<b><span class='bicon'>"+(b.type==="capital"?"♜":b.type==="fortress"?"⚑":"⌂")+"</span>"+b.name+"</b><span class='basemeta'><br>"+TYPE_NAME[b.type]+"・"+FACTIONS[b.owner].short+
+      (b.building?"・"+BUILDINGS[b.building].name:"")+"</span>"+armies+"</button>";
   }).join("");
   let panel="";
   const b=baseById(selBase);
@@ -2593,13 +2937,16 @@ function renderStrategic(){
   const standings=FIDS.map(f=>FACTIONS[f].short+" "+basesOf(f)).join("　");
   showScreen("<h1>大陸戰役</h1>"+
    "<p>第 "+G.turn+" 旬（"+["春耕・糧+20%","夏戰・金+10%","秋收・糧+30%","冬休・維護+50%"][(G.turn-1)%4]+"）　"+FACTIONS.P.name+"　金幣 "+G.gold.P+"　糧秣 "+G.grain.P+"　據點："+standings+"</p>"+
-   "<p>地圖縮放 <button onclick='stratZoom=Math.max(1,stratZoom-0.25);renderStrategic()'>－</button>"+
-   "<button onclick='stratZoom=Math.min(2,stratZoom+0.25);renderStrategic()'>＋</button> "+Math.round(stratZoom*100)+"%</p>"+
-   "<div id='stratLayout'><div id='stratMap' style='overflow:auto'><div style='position:relative;width:"+(stratZoom*100)+"%;height:"+(stratZoom*100)+"%;min-height:100%'><svg id='stratRoads' viewBox='0 0 100 100' preserveAspectRatio='none'>"+
+   "<p>地圖縮放 <button onclick='setStratZoom(stratZoom-0.2)'>－</button>"+
+   "<button onclick='setStratZoom(stratZoom+0.2)'>＋</button>"+
+   "<button onclick='setStratZoom(1)'>全圖</button> "+Math.round(stratZoom*100)+"%（可縮至60%看全圖）</p>"+
+   "<div id='stratLayout'><div id='stratMap' style='overflow:auto'><div style='position:relative;margin:0 auto;width:"+(stratZoom*100)+"%;height:"+(stratZoom*100)+"%;min-height:"+(stratZoom>=1?100:0)+"%'><svg id='stratRoads' viewBox='0 0 100 100' preserveAspectRatio='none'>"+
    EDGES.map(e=>{const a=baseById(e[0]),b=baseById(e[1]);
      return "<line x1='"+a.x+"' y1='"+a.y+"' x2='"+b.x+"' y2='"+b.y+"' stroke='rgba(200,180,140,.45)' stroke-width='0.7' stroke-dasharray='1.6 1.2'/>";}).join("")+
    "</svg>"+baseHtml+"</div></div>"+
-   "<div id='stratPanel'>"+panel+
+   "<div id='stratPanel'><div id='stratTopBar'>"+
+   "<button onclick='showMenu()'>主選單（退出國戰）</button>"+
+   "<button onclick='saveCampaign();alert(\"已存檔\")'>存檔</button></div>"+panel+
    "<div id='stratFoot'>"+(G.over?"<b>"+(G.winner==="P"?"勝利！":"敗北")+"</b><br>"+endingText(G.winner==="P")+"<br>":
      "<button id='btnEndTurn' class='primary' style='width:100%;font-size:16px;padding:12px' "+(endTurnBusy?"disabled":"")+" onclick='endPlayerTurn()'>"+(endTurnBusy?"各勢力行動中…":"結束本旬（各勢力行動）")+"</button>")+"</div>"+
    "<p><button onclick='saveCampaign();alert(\"已存檔\")'>存檔</button>"+
@@ -2630,9 +2977,9 @@ window.__A1={get S(){return S},get G(){return G},startGame,aiActivate,reachable,
   get SETTINGS(){return SETTINGS},
   startTutorial,startTutorialCampaign,advanceTutorial,skipTutorial,tutorialCheck,
   get tutorial(){return tutorial},get aiQueue(){return aiQueue},get endTurnBusy(){return endTurnBusy},get pendingBattle(){return pendingBattle},
-  showReplay,replayStep,replayAuto,saveReplay,
-  get lastReplay(){return lastReplay},
-  renderStrategic,showMenu,armyById,baseById,STORY,startStory,endPlayerTurn,get endTurnBusy(){return endTurnBusy},
+  showReplay,replayStep,replayAuto,saveReplay,replayBoardSVG,recordReplay,snapshotUnits,commanderIconSVG,FACTION_COLORS,drawCommander,bestiary72,showDaily,startDaily,showChallenge,startChallenge,makeChallenge,encodeChallengeCode,challengeScoreCode,parseScoreCode,compareScoreCodes,setStratZoom,get stratZoom(){return stratZoom},dailySeed,dailyCodeFor,parseChallengeCode,dailyConfig,dailyScore,dailyBest,recordDailyResult,dailyDateStr,
+  get lastReplay(){return lastReplay},get replayState(){return replayState},
+  renderStrategic,showMenu,showCampaignMenu,copyCode,copyChallengeCode,copyDailyCode,copyScoreCode,exportSave,exportGameData,armyById,baseById,STORY,startStory,FACTION_STORY,startFactionStory,factionStoryUnlocked,SKILLS,COMMANDERS,doSkill,endPlayerTurn,get endTurnBusy(){return endTurnBusy},
   setHeadless(v){S.headless=v;}};
 
 </script>
