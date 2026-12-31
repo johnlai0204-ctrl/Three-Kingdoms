@@ -9,7 +9,7 @@
 <link rel="manifest" href='data:application/manifest+json,{"name":"蒼穹疆策","short_name":"蒼穹疆策","display":"fullscreen","orientation":"landscape","background_color":"%2310141d","theme_color":"%2310141d","start_url":".","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%2310141d%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2756%27 text-anchor=%27middle%27 fill=%27%23ffd97a%27%3E蒼%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2310141d'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23ffd97a'%3E蒼%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>蒼穹疆策 2.0.1</title>
+<title>蒼穹疆策 2.1</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;background:#10141d;color:#e8ecf4;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;height:100%}
@@ -237,12 +237,11 @@
 </head>
 <body>
 <div id="bootFallback" style="padding:24px;line-height:1.8">
-<h1>蒼穹疆策</h1><p>遊戲載入中…若一直停在此畫面，代表目前檢視器不執行遊戲程式，
-請下載檔案後用 Chrome 開啟，並橫放手機遊玩。</p></div>
+<h1>蒼穹疆策</h1><p>遊戲載入中（立繪／景圖解碼）…</p><div style="height:10px;background:#24304d;border-radius:99px;overflow:hidden;max-width:420px"><div id="loadFill" style="height:100%;width:35%;background:#ffd97a;border-radius:99px;transition:width .3s"></div></div><p id="loadPct">載入中…若一直停在此畫面，代表目前檢視器不執行遊戲程式，請下載檔案後用 Chrome 開啟，並橫放手機遊玩。</p></div>
 <div id="app">
   <div id="rotateHint">建議將手機橫放遊玩，戰場會大很多</div>
   <div id="topbar">
-    <span class="title">蒼穹疆策 2.0.1</span>
+    <span class="title">蒼穹疆策 2.1</span>
     <span class="score p">我方 <span id="scoreP">0</span> 分</span>
     <span id="roundInfo">第 1 輪</span>
     <span class="score e">敵方 <span id="scoreE">0</span> 分</span>
@@ -596,7 +595,7 @@ function toggleStratDrawer(){stratDrawerOpen=!stratDrawerOpen;
  const h=document.getElementById("drawerHandle");if(h)h.textContent=stratDrawerOpen?"收合面板 ▾":"展開面板 ▴";}
 /* 1.0 更新日誌＋攻略摘要 */
 function showChangelog(){showScreen(backTopBtn()+"<h1>更新日誌</h1>"+
- "<div class='infoCard'><h3>2.0.1</h3><p>戰鬥背景提亮：景圖改全不透明並提升亮度／飽和，深藍遮罩大幅降低；地形格透明度再降（平原等 0.35、水域／山地／城牆／目標 0.50）讓景圖透出，格線改全不透明獨立繪製，雪原靠格線與地形圖示辨識。存檔相容 B1–2.0.1，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.0</h3><p>P0+P1 全執行：啟動順序條與威脅預告、補給線與疲勞、Lv8專精分支與Lv16終極技、CP計費與編成協同、AI意圖預告、裝備36件套裝強化、據點專精與內政事件、旬末消長圖、前三旬引導、檔案瘦身、成就圖鑑里程碑。存檔相容B1–2.0。</p></div>"+"<div class='infoCard'><h3>1.1.5</h3><p>戰鬥六角裁切改逐角色焦點（72 角色依核對表逐一修正，zoom 1.15 水平平移，敵方鏡像焦點取 1-fx），頭頂與主體不再被統一焦點裁掉。</p></div>"+"<div class='infoCard'><h3>1.1.4</h3><p>棋盤格改半透明讓戰鬥景圖透出（地形色分級保留辨識、格線加強、深色遮罩防雪原洗白）；設定頁景圖文案更新。併含 1.1.3 六角裁切立繪。</p></div>"+"<div class='infoCard'><h3>1.1.3</h3><p>戰鬥單位立繪改六角裁切貼合棋盤格，敵我色框沿六角邊，血條／護盾數字描邊保可讀；側欄與技能 cut-in 維持原圖。</p></div>"+"<div class='infoCard'><h3>1.1.2</h3><p>修正非霜鐵開局景圖錯位、攻城中重載恢復戰鬥不重複消耗，景圖存在感提高。</p></div>"+"<div class='infoCard'><h3>1.1.1</h3><p>六職業通用隊長借用職業相符指揮官立繪（盾衛艾琳／術師娜雅／斥候洛恩／弩手凱恩／祭司波頓／戰旗薩拉），戰鬥棋盤、側欄與技能 cut-in 生效；名稱與數值不變。</p></div>"+
+ "<div class='infoCard'><h3>2.1</h3><p>P0+P1可做項：戰鬥動畫節奏（滑行緩動、暴擊浮字放大、敵方速度含跳過動畫）、國戰地圖圖層開關（補給／意圖／疲勞／勢力範圍）、專精A/B對照卡與重置確認、列傳專精徽章與終極技、內政事件擴至40＋進階目標、載入進度提示、攻略同步、每日挑戰特殊規則輪替與成績碼專精記錄。平衡定版與報告修復待AG報告，未猜測調整。存檔相容B1–2.1。</p></div>"+"<div class='infoCard'><h3>2.0.1</h3><p>戰鬥背景提亮：景圖改全不透明並提升亮度／飽和，深藍遮罩大幅降低；地形格透明度再降（平原等 0.35、水域／山地／城牆／目標 0.50）讓景圖透出，格線改全不透明獨立繪製，雪原靠格線與地形圖示辨識。存檔相容 B1–2.0.1，平衡未改。</p></div>"+"<div class='infoCard'><h3>2.0</h3><p>P0+P1 全執行：啟動順序條與威脅預告、補給線與疲勞、Lv8專精分支與Lv16終極技、CP計費與編成協同、AI意圖預告、裝備36件套裝強化、據點專精與內政事件、旬末消長圖、前三旬引導、檔案瘦身、成就圖鑑里程碑。存檔相容B1–2.0。</p></div>"+"<div class='infoCard'><h3>1.1.5</h3><p>戰鬥六角裁切改逐角色焦點（72 角色依核對表逐一修正，zoom 1.15 水平平移，敵方鏡像焦點取 1-fx），頭頂與主體不再被統一焦點裁掉。</p></div>"+"<div class='infoCard'><h3>1.1.4</h3><p>棋盤格改半透明讓戰鬥景圖透出（地形色分級保留辨識、格線加強、深色遮罩防雪原洗白）；設定頁景圖文案更新。併含 1.1.3 六角裁切立繪。</p></div>"+"<div class='infoCard'><h3>1.1.3</h3><p>戰鬥單位立繪改六角裁切貼合棋盤格，敵我色框沿六角邊，血條／護盾數字描邊保可讀；側欄與技能 cut-in 維持原圖。</p></div>"+"<div class='infoCard'><h3>1.1.2</h3><p>修正非霜鐵開局景圖錯位、攻城中重載恢復戰鬥不重複消耗，景圖存在感提高。</p></div>"+"<div class='infoCard'><h3>1.1.1</h3><p>六職業通用隊長借用職業相符指揮官立繪（盾衛艾琳／術師娜雅／斥候洛恩／弩手凱恩／祭司波頓／戰旗薩拉），戰鬥棋盤、側欄與技能 cut-in 生效；名稱與數值不變。</p></div>"+
    "<div class='infoCard'><h3>1.1</h3><p>戰鬥單位立繪全身小圖取代剪影（敵我色框）、受擊閃白／技能光效／進化光柱、進化形態光環與大小色調差異、指揮官技能 cut-in 特寫；戰鬥景圖 13 張全整合（五勢力戰場／主城／要塞攻城／劇情六章，依戰鬥類型自動選圖）。</p></div>"+
  "<div class='infoCard'><h3>1.0 正式版</h3><p>P1 體驗：戰鬥單位小立繪（側欄＋棋盤徽章）、主要圖示改 SVG、國戰直向底部抽屜、五勢力 BGM 差異（設定可關）。定版：更新日誌、攻略摘要、發布包（manifest／APK 指南）。</p></div>"+
  "<div class='infoCard'><h3>B10.1</h3><p>三獸重切（熔岩龜／雷霆鳥／潮歌鯨）、首頁有存檔一屏。</p></div>"+
@@ -608,6 +607,9 @@ function showGuide(){showScreen(backTopBtn()+"<h1>攻略摘要</h1>"+
  "<div class='infoCard'><h3>戰鬥</h3><p>占領 ★ 目標點計分，先達 9 分且領先 2 分勝；8 輪後比分高者勝。移動後可攻擊／技能／防禦／待機，紅圈為可攻擊目標，先看命中傷害預覽再確認。</p></div>"+
  "<div class='infoCard'><h3>國戰</h3><p>占領 12 座據點或全部主城獲勝，主城失守敗北。每旬結算金幣／糧秣，糧秣見底忠誠下降；據點可招募、休整、建設，軍團上限 6 支。</p></div>"+
  "<div class='infoCard'><h3>養成</h3><p>獸 Lv6／Lv9 可進化（50／80 金）；研究三線各 Lv3；內政方針重農／重商／重軍依局勢切換；外交停戰結盟可避免多線作戰。</p></div>"+
+ "<div class='infoCard'><h3>補給與疲勞</h3><p>據點須經己方據點連通主城／要塞才有補給（地圖綠色虛線，圖層可開關）；斷補給軍團戰鬥EN-1、士氣-10。行軍與參戰累積疲勞，駐守休整回復；疲勞高時戰力下降，別連續遠征。看AI意圖🎯提前守被盯上的據點。</p></div>"+
+ "<div class='infoCard'><h3>專精、終極技與CP</h3><p>指揮官Lv8選專精A/B（對照卡看差異，重置需重置券並確認），Lv16解鎖終極技。獸有CP費用（2–5），軍團CP上限=10+指揮官等級；編成看協同提示，補齊護衛／輔助／遠程與指揮官協同職責。</p></div>"+
+ "<div class='infoCard'><h3>每日挑戰新規則</h3><p>每日挑戰輪替特殊規則（斷補給開局／疲勞加倍／CP上限降低），我方指揮官Lv8帶專精出戰，成績碼會記錄專精配置。</p></div>"+
  "<div class='infoCard'><h3>勢力</h3><p>霜鐵均衡、碧潮水戰、焰砂進攻、森語回復、雷霆爆發；依地圖與難度選開局，完整攻略見隨附文件。</p></div>"+
  "<button class='bigbtn' onclick='showMenu()'>返回</button>");}
 let S=null;
@@ -667,6 +669,7 @@ function startGame(seed,config){
   if(config.difficulty==="easy")for(const u of units)if(u.side==="E"){u.en=2;u.morale=52;}
   sel=null;moveTiles=null;skillMode=false;forecast=null;startPos=null;moved=false;bonusMove=null;floaters=[];
   addLog("戰鬥開始（"+MAP_NAMES[S.map]+"）：占領目標點計分，先達 9 分領先 2 分，或殲滅對方。8 輪後比分高者勝。","r");
+  if(config.ruleName)addLog("特殊規則："+config.ruleName+"（"+config.ruleDesc+"）","r");
   render();
 }
 function alive(side){return S.units.filter(u=>u.hp>0&&(!side||u.side===side));}
@@ -700,8 +703,8 @@ function calcDamage(att,def,mult,magic,skillHit){
   return{base,critDmg:Math.round(base*1.5),hit,crit,elem};
 }
 let floaters=[];
-function addFloater(x,y,text,color){
-  floaters.push({x,y,text,color:color||"#ffd97a",t:Date.now()});
+function addFloater(x,y,text,color,size){
+  floaters.push({x,y,text,color:color||"#ffd97a",t:Date.now(),size:size||1});
   if(typeof requestAnimationFrame==="function"&&!S.headless)
     requestAnimationFrame(function step(){render();
       if(floaters.some(f=>Date.now()-f.t<1100))requestAnimationFrame(step);});
@@ -715,7 +718,7 @@ function applyDamage(att,def,mult,magic,skillHit,label,noGuard){
   let dmg=isCrit?c.critDmg:c.base;
   const absorbed=Math.min(def.shield,dmg);def.shield-=absorbed;dmg-=absorbed;
   def.hp=Math.max(0,def.hp-dmg);
-  addFloater(def.x,def.y,"-"+dmg+(isCrit?" 暴擊":""),isCrit?"#ff8a5a":"#ffd97a");
+  addFloater(def.x,def.y,"-"+dmg+(isCrit?" 暴擊":""),isCrit?"#ff8a5a":"#ffd97a",isCrit?1.65:1);
   if(!noGuard&&dmg>0){
     const guardian=alive(def.side).find(u=>u.guardPassive&&u.id!==def.id&&hexDist(u.x,u.y,def.x,def.y)===1);
     if(guardian){
@@ -1134,7 +1137,7 @@ const unitAnim={};const ghosts=[];const lastPos={};
 function setAnim(id,kind,dx,dy){unitAnim[id]={kind,dx:dx||0,dy:dy||0,t0:performance.now()};}
 function animOffset(u){
   const a=unitAnim[u.id];if(!a)return[0,0,1,0];
-  const age=(performance.now()-a.t0)/280;
+  const age=(performance.now()-a.t0)/(SETTINGS.animSpeed==="turbo"?60:280);
   if(age>=1){delete unitAnim[u.id];return[0,0,1,0];}
   if(a.kind==="lunge"){const k=Math.sin(age*Math.PI);return[a.dx*k*0.45,a.dy*k*0.45,1,0];}
   if(a.kind==="flash")return[0,0,1,1-age];
@@ -1403,7 +1406,7 @@ function render(){
     if(u.hp<=0)continue;
     let[cx,cy]=hexCenter(u.x,u.y);
     const lp=lastPos[u.id];
-    if(lp&&(lp[0]!==u.x||lp[1]!==u.y)&&!S.headless){
+    if(lp&&(lp[0]!==u.x||lp[1]!==u.y)&&!S.headless&&slideMs()>0){
       const[px,py]=hexCenter(lp[0],lp[1]);
       unitAnim[u.id]={kind:"slide",fx:px,fy:py,t0:performance.now()};
       playSfx("move");
@@ -1412,7 +1415,8 @@ function render(){
     const a=unitAnim[u.id];
     let scale=1,flash=0;
     if(a&&a.kind==="slide"){
-      const age=Math.min(1,(performance.now()-a.t0)/200);
+      const raw=Math.min(1,(performance.now()-a.t0)/Math.max(1,slideMs()));
+      const age=1-Math.pow(1-raw,3);
       cx=a.fx+(cx-a.fx)*age;cy=a.fy+(cy-a.fy)*age;
       if(age>=1)delete unitAnim[u.id];
     }else{
@@ -1457,7 +1461,7 @@ function render(){
     const[cx,cy]=hexCenter(f.x,f.y);
     const age=(Date.now()-f.t)/1100;
     ctx.globalAlpha=1-age;
-    ctx.fillStyle=f.color;ctx.font="bold "+Math.max(13,hexSize*0.5)+"px sans-serif";
+    ctx.fillStyle=f.color;ctx.font="bold "+Math.max(13,hexSize*0.5*(f.size||1))+"px sans-serif";ctx.lineWidth=3;ctx.strokeStyle="rgba(0,0,0,.75)";ctx.strokeText(f.text,cx,cy-hexSize*0.8-age*hexSize*0.7);
     ctx.textAlign="center";
     ctx.fillText(f.text,cx,cy-hexSize*0.8-age*hexSize*0.7);
     ctx.globalAlpha=1;
@@ -1644,13 +1648,14 @@ $("btnAuto").onclick=()=>{
 let SETTINGS={animSpeed:"normal",volume:70,fontSize:"medium",bgm:"on"};
 try{const raw=store.get("cangqiong-settings");
   if(raw){const d=JSON.parse(raw);
-    if(["slow","normal","fast"].includes(d.animSpeed))SETTINGS.animSpeed=d.animSpeed;
+    if(["slow","normal","fast","turbo"].includes(d.animSpeed))SETTINGS.animSpeed=d.animSpeed;
     if(typeof d.volume==="number")SETTINGS.volume=clamp(d.volume,0,100);
     if(["small","medium","large"].includes(d.fontSize))SETTINGS.fontSize=d.fontSize;
     if(["on","off"].includes(d.bgm))SETTINGS.bgm=d.bgm;}
 }catch(e){}
 function volScale(){return SETTINGS.volume/70;}
-function animDelay(){return SETTINGS.animSpeed==="slow"?1000:(SETTINGS.animSpeed==="fast"?250:650);}
+function animDelay(){return SETTINGS.animSpeed==="slow"?1000:(SETTINGS.animSpeed==="turbo"?60:(SETTINGS.animSpeed==="fast"?300:650));}
+function slideMs(){return SETTINGS.animSpeed==="turbo"?0:(SETTINGS.animSpeed==="slow"?340:(SETTINGS.animSpeed==="fast"?150:240));}
 function applySettings(){
   aiDelay=animDelay();
   try{
@@ -1672,8 +1677,8 @@ function showSettings(){
   const chip=(k,v,label)=>"<button class='chip"+(SETTINGS[k]===v?" on":"")+
     "' onclick=\"setSetting('"+k+"','"+v+"')\">"+label+"</button>";
   showScreen("<h1>設定</h1>"+
-   "<h3>動畫速度（影響 AI 行動節奏）</h3><div class='chips'>"+
-   chip("animSpeed","slow","慢")+chip("animSpeed","normal","正常")+chip("animSpeed","fast","快")+"</div>"+
+   "<h3>戰鬥動畫／敵方回合速度</h3><div class='chips'>"+
+   chip("animSpeed","slow","慢")+chip("animSpeed","normal","1x")+chip("animSpeed","fast","2x")+chip("animSpeed","turbo","跳過動畫")+"</div>"+
    "<h3>音量 "+SETTINGS.volume+"</h3>"+
    "<input type='range' min='0' max='100' step='5' value='"+SETTINGS.volume+
    "' style='width:100%;height:44px' onchange='setSetting(\"volume\",+this.value)'>"+
@@ -1681,7 +1686,7 @@ function showSettings(){
    "<h3>字體大小</h3><div class='chips'>"+
    chip("fontSize","small","小")+chip("fontSize","medium","中")+chip("fontSize","large","大")+"</div>"+
    "<p style='color:#9fb0d0'>設定保存在此瀏覽器，重開遊戲自動生效。</p>"+
-   "<h3>資料</h3><p style='color:#9fb0d0'>版本 2.0.1（戰鬥景圖提亮：景圖全不透明＋亮度飽和提升、遮罩大幅降低、地形格更透明透景、格線全不透明保留；P0+P1：威脅預告/補給疲勞/專精終極技/CP協同/AI意圖/裝備套裝/據點專精內政事件/消長圖/前三旬引導/成就圖鑑串連/檔案瘦身；六角裁切逐角色焦點；六角裁切立繪；棋盤半透明透出五勢力／攻城／劇情景圖；通用隊長借用立繪；戰鬥特效／技能 cut-in／進化外觀）。匯出會把 JSON 複製到剪貼簿，請確認後再執行。</p>"+
+   "<h3>資料</h3><p style='color:#9fb0d0'>版本 2.1（P0+P1可做項：戰鬥動畫節奏/地圖圖層/專精對照卡/事件40+進階目標/載入提示/攻略同步/每日挑戰新規則；戰鬥景圖提亮：景圖全不透明＋亮度飽和提升、遮罩大幅降低、地形格更透明透景、格線全不透明保留；P0+P1：威脅預告/補給疲勞/專精終極技/CP協同/AI意圖/裝備套裝/據點專精內政事件/消長圖/前三旬引導/成就圖鑑串連/檔案瘦身；六角裁切逐角色焦點；六角裁切立繪；棋盤半透明透出五勢力／攻城／劇情景圖；通用隊長借用立繪；戰鬥特效／技能 cut-in／進化外觀）。匯出會把 JSON 複製到剪貼簿，請確認後再執行。</p>"+
    "<button class='bigbtn' onclick='confirmExport()'>匯出遊戲資料 JSON<small>獸與指揮官資料（模組化），自動複製到剪貼簿</small></button>"+
    "<button class='bigbtn' onclick='showMenu()'>返回</button>");
 }
@@ -1902,15 +1907,15 @@ function makeChallenge(seed){
   seed=(typeof seed==="number")?seed:Math.floor(Math.random()*1e9);
   const cfg=dailyConfig(seed);
   return{seed,cfg,code:encodeChallengeCode(seed,cfg)};}
-function challengeScoreCode(code,score,win,rounds){
-  return "CQS-"+code.replace(/^CQ[78]-/,"")+"-"+score.toString(36).toUpperCase()+"-"+(win?"W":"L")+rounds;}
+function challengeScoreCode(code,score,win,rounds,spec){
+  return "CQS-"+code.replace(/^CQ[78]-/,"")+"-"+score.toString(36).toUpperCase()+"-"+(win?"W":"L")+rounds+(spec?"-S"+spec:"");}
 function parseScoreCode(code){
   if(!code)return null;
-  const m=String(code).trim().toUpperCase().match(/^CQS-(.+)-([0-9A-Z]+)-([WL])(\d+)$/);
+  const m=String(code).trim().toUpperCase().match(/^CQS-(.+)-([0-9A-Z]+)-([WL])(\d+)(?:-S([AB]))?$/);
   if(!m)return null;
   const score=parseInt(m[2],36);
   if(!isFinite(score))return null;
-  return{challenge:m[1],score,win:m[3]==="W",rounds:+m[4]};}
+  return{challenge:m[1],score,win:m[3]==="W",rounds:+m[4],spec:m[5]||null};}
 function compareScoreCodes(a,b){
   const x=parseScoreCode(a),y=parseScoreCode(b);
   if(!x||!y)return null;
@@ -1942,17 +1947,26 @@ function showChallenge(){
    "<button class='bigbtn' onclick='inputAsyncChallengeCode()'>輸入挑戰碼<small>挑戰朋友傳來的那一局（CQ8-…）</small></button>"+
    "<button class='bigbtn' onclick='inputScoreCodes()'>成績碼互比<small>貼上雙方成績碼（CQS-…）比分數</small></button>"+
    "<button class='bigbtn' onclick='showMenu()'>返回</button>");}
+const DAILY_RULES=[{id:"supply",name:"斷補給開局",desc:"我方士氣-15、指揮官EN-1"},
+ {id:"fatigue",name:"疲勞加倍",desc:"我方全員EN-2"},
+ {id:"cp",name:"CP上限降低",desc:"我方只帶CP≤3的獸"}];
+function dailyRule(seed){return DAILY_RULES[Math.abs(seed)%DAILY_RULES.length];}
 function dailyConfig(seed){
   const r=mulberry32(seed);
   const cmdKeys=Object.keys(COMMANDERS),beastKeys=Object.keys(BEASTS);
   const pick=a=>a[Math.floor(r()*a.length)];
   const pickBeasts=()=>{const pool=[...beastKeys],out=[];
     while(out.length<3)out.push(pool.splice(Math.floor(r()*pool.length),1)[0]);return out;};
-  const map=Math.floor(r()*MAPS.length);
-  return{map,difficulty:"normal",
-    pTeam:[{kind:"commander",tid:pick(cmdKeys),fid:(typeof currentPlayerFid!=="undefined"?currentPlayerFid:"P")},
-      ...pickBeasts().map(t=>({kind:"beast",tid:t}))],
-    eTeam:[{kind:"commander",tid:pick(cmdKeys)},...pickBeasts().map(t=>({kind:"beast",tid:t}))]};}
+  const map=Math.floor(r()*MAPS.length),rule=dailyRule(seed);
+  const cmdTid=pick(cmdKeys),spec=r()<0.5?"A":"B";
+  let pBeasts=pickBeasts();
+  if(rule.id==="cp"){const low=beastKeys.filter(t=>beastCP(t)<=3);
+    pBeasts=[...low].sort(()=>r()-0.5).slice(0,3);}
+  const pTeam=[{kind:"commander",tid:cmdTid,lv:8,spec,fid:(typeof currentPlayerFid!=="undefined"?currentPlayerFid:"P"),
+      enAdj:rule.id==="supply"?-1:(rule.id==="fatigue"?-2:0),moraleAdj:rule.id==="supply"?-15:0},
+    ...pBeasts.map(t=>({kind:"beast",tid:t,enAdj:rule.id==="fatigue"?-2:0,moraleAdj:rule.id==="supply"?-15:0}))];
+  return{map,difficulty:"normal",rule:rule.id,ruleName:rule.name,ruleDesc:rule.desc,spec,
+    pTeam,eTeam:[{kind:"commander",tid:pick(cmdKeys)},...pickBeasts().map(t=>({kind:"beast",tid:t}))]};}
 function dailyScore(win,rounds,remainHp,scoreP,scoreE){
   return Math.max(0,(win?1000:0)+remainHp*2-rounds*30+(scoreP-scoreE)*50);}
 function dailyBest(code){
@@ -1961,7 +1975,7 @@ function recordDailyResult(){
   if(!S||!S.config||!S.config.daily)return null;
   const remainHp=S.units.filter(u=>u.side==="P").reduce((n,u)=>n+Math.max(0,u.hp),0);
   const score=dailyScore(S.winner==="P",S.round,remainHp,S.score.P,S.score.E);
-  const rec={score,win:S.winner==="P",rounds:S.round,remainHp,date:dailyDateStr()};
+  const _dc=S.units.find(u=>u.side==="P"&&u.kind==="commander");const rec={score,win:S.winner==="P",rounds:S.round,remainHp,date:dailyDateStr(),rule:S.config.rule||null,spec:_dc?_dc.spec:null};
   let all={};try{all=JSON.parse(store.get("cangqiong-daily-best")||"{}");}catch(e){}
   const prev=all[S.config.daily];
   if(!prev||score>prev.score){all[S.config.daily]=rec;
@@ -1980,6 +1994,7 @@ function showDaily(){
   const cfg=dailyConfig(dailySeed(today));
   const teamName=t=>t.map(s=>s.kind==="commander"?COMMANDERS[s.tid].name:BEASTS[s.tid].name).join("・");
   showScreen(backTopBtn()+"<h1>每日挑戰</h1><p>"+today+"・地圖「"+MAP_NAMES[cfg.map]+"」・挑戰碼 <b>"+code+"</b></p>"+
+   "<p>特殊規則：<b>"+cfg.ruleName+"</b>（"+cfg.ruleDesc+"）・我方指揮官Lv8專精"+cfg.spec+"「"+SPEC[cfg.pTeam[0].tid][cfg.spec].name+"」</p>"+
    "<p>我方："+teamName(cfg.pTeam)+"<br>敵方："+teamName(cfg.eTeam)+"</p>"+
    "<p>計分：勝利 1000＋剩餘血量×2－輪數×30＋比分差×50。"+
    (best?"今日最佳：<b>"+best.score+"</b> 分（"+(best.win?"勝利":"敗北")+"・"+best.rounds+" 輪・剩餘血量 "+best.remainHp+"）":"今日尚無紀錄")+"</p>"+
@@ -2003,6 +2018,13 @@ function codeInputDialog(title,cb,preset){
 function confirmExport(){codeInputDialog('匯出遊戲資料 JSON？按確定複製到剪貼簿',v=>{exportGameData();},'');}
 function backTopBtn(){return "<button class='backTop' onclick='showMenu()'>‹ 返回主選單</button><br>";}
 let stratTab="army",recruitFilter="全部",beastFilter="全部",cmdFilter="全部",teamFilter="全部";
+let stratLayers={supply:true,intent:true,fatigue:false,territory:false};
+try{const _l=JSON.parse(store.get("cangqiong-layers")||"null");if(_l)stratLayers={...stratLayers,..._l};}catch(e){}
+function toggleLayer(k){stratLayers[k]=!stratLayers[k];
+ try{store.set("cangqiong-layers",JSON.stringify(stratLayers));}catch(e){}renderStrategic();}
+function layerHtml(){const L=[["supply","補給"],["intent","AI意圖"],["fatigue","疲勞"],["territory","勢力範圍"]];
+ return "<div class='chips' style='padding:4px 8px'>圖層："+L.map(x=>"<button class='chip"+(stratLayers[x[0]]?" on":"")+
+  "' onclick=\"toggleLayer('"+x[0]+"')\">"+x[1]+"</button>").join("")+"</div>";}
 function setStratTab(t){stratTab=t;renderStrategic();}
 function showOverlay(html){$("overlayCard").innerHTML=html;$("overlay").style.display="flex";}
 function hideOverlay(){$("overlay").style.display="none";}
@@ -2033,7 +2055,7 @@ function showResult(){
   if(S.config&&S.config.challenge){
     const remainHp=S.units.filter(u=>u.side==="P").reduce((n,u)=>n+Math.max(0,u.hp),0);
     const score=dailyScore(win,S.round,remainHp,S.score.P,S.score.E);
-    const sc=challengeScoreCode(S.config.challenge,score,win,S.round);
+    const _cmd=S.units.find(u=>u.side==="P"&&u.kind==="commander");const sc=challengeScoreCode(S.config.challenge,score,win,S.round,_cmd&&_cmd.spec);
     challengeMsg="<p>非同步挑戰 <b>"+score+" 分</b>（"+(win?"勝利":"敗北")+"・"+S.round+" 輪）<br>成績碼 <b>"+sc+"</b></p>"+
      "<button onclick=\"copyScoreCode('"+sc+"')\">複製成績碼</button>";}
   const dailyRec=recordDailyResult();
@@ -2189,7 +2211,7 @@ function showCommanders(){
     "<h3>"+FACTIONS[f].name+"</h3>"+CMD_NAMES[f].map((n,i)=>
       "<div class='infoCard artFlex' style='margin:6px 0'>"+(artImg(n)||commanderIconSVG(CMD_ARCH[f][i],f,36))+
       "<div><b>"+n+"</b>（"+COMMANDERS[CMD_ARCH[f][i]].cls+(i>=4?"・增援池":"")+"）被動："+
-      CMD_PASSIVE[CMD_ARCH[f][i]]+"<br><span style='color:#9fb0d0'>"+(CMD_BIO[n]||"")+"</span></div></div>").join("")
+      CMD_PASSIVE[CMD_ARCH[f][i]]+"<br><span class='chip on'>專精A "+SPEC[CMD_ARCH[f][i]].A.name+"</span> <span class='chip'>專精B "+SPEC[CMD_ARCH[f][i]].B.name+"</span> <span class='chip'>★Lv16 "+ULT[CMD_ARCH[f][i]].name+"："+ULT[CMD_ARCH[f][i]].desc+"</span><br><span style='color:#9fb0d0'>"+(CMD_BIO[n]||"")+"</span></div></div>").join("")
     ).join("")+"<button class='bigbtn' onclick='showMenu()'>返回</button>");
 }
 function showAchievements(){
@@ -2479,7 +2501,7 @@ function newCampaign(difficulty,mapId,playerFid){
       armies.push(mkArmy(fid.toLowerCase()+(i+1),fid,CMD_ARCH[fid][i],
         CMD_NAMES[fid][i],spots[i].id,fid==="P"?P_START_BEASTS[i]:START_BEASTS[i]));
   }
-  G={turn:1,version:"2.0.1",difficulty:difficulty||"normal",mapId:mapId||0,playerFid:playerFid||"P",inventory:[],reputationUntil:0,lastReport:[],
+  G={turn:1,version:"2.1",difficulty:difficulty||"normal",mapId:mapId||0,playerFid:playerFid||"P",inventory:[],reputationUntil:0,lastReport:[],
     policy:{P:"farm",E:"trade",F:"military",W:"farm",T:"military"},cmdUsed:{},
     thunderFid:pf==="T"?"P":"T",tideFid:pf==="E"?"P":"E",flameFid:pf==="F"?"P":"F",frostFid:pf==="P"?"P":pf,
     diplomacy:{},research:{},explored:{},
@@ -2527,7 +2549,7 @@ function normalizeG(){endTurnBusy=false;
       G.cmdUsed[f].push(a.cmdName);
   }
   G.history=G.history||[];G.keyEvents=G.keyEvents||[];G.aiIntent=G.aiIntent||{};
-  G.pendingEvent=G.pendingEvent||null;G.guideClaimed=G.guideClaimed||{};G.specReset=G.specReset||0;G.evoMarks=G.evoMarks||0;
+  G.pendingEvent=G.pendingEvent||null;G.guideClaimed=G.guideClaimed||{};G.advClaimed=G.advClaimed||{};G.specReset=G.specReset||0;G.evoMarks=G.evoMarks||0;
   for(const b of G.bases){if(typeof b.morale!=="number")b.morale=70;b.focus=b.focus||null;}
   for(const a of G.armies){a.equip=a.equip||null;a.relic=a.relic||null;a.spec=a.spec||null;
     if(typeof a.fatigue!=="number")a.fatigue=0;
@@ -2689,7 +2711,7 @@ function importSave(){
   codeInputDialog("貼上存檔碼",code=>{
   if(!code)return;
   try{const data=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
-    if(["B1","B2","B3","B4","B5","B5.1","B5.2","B6","B7","B8","B8.1","B9","B10","B10.1","1.0","1.1","1.1.1","1.1.2","1.1.3","1.1.4","1.1.5","2.0","2.0.1"].indexOf(data.version)<0){toast("此存檔碼為舊版（A 系列），與大陸版不相容");return;}
+    if(["B1","B2","B3","B4","B5","B5.1","B5.2","B6","B7","B8","B8.1","B9","B10","B10.1","1.0","1.1","1.1.1","1.1.2","1.1.3","1.1.4","1.1.5","2.0","2.0.1","2.1"].indexOf(data.version)<0){toast("此存檔碼為舊版（A 系列），與大陸版不相容");return;}
     G=data;applyFactionSwap(G.playerFid||"P");normalizeG();const _pb=G.pendingBattle||null;resetTransientState();G.pendingBattle=_pb;pendingBattle=_pb;selBase=capitalOf("P").id;selArmy=null;saveCampaign();if(_pb){resumePendingBattle();}else renderStrategic();toast("存檔匯入成功");}
   catch(e){toast("存檔碼無效");}
   });}
@@ -3239,15 +3261,18 @@ function renderStrategic(){
       "onclick=\"playSfx('baseClick');selBase='"+b.id+"';renderStrategic()\">"+
       "<b><span class='bicon'>"+iconSVG(b.type==="capital"?"castle":b.type==="fortress"?"flag":"house",b.type==="capital"?"主城":b.type==="fortress"?"要塞":"據點")+"</span>"+b.name+"</b><span class='basemeta'><br>"+TYPE_NAME[b.type]+"・"+FACTIONS[b.owner].short+
       (b.building?"・"+BUILDINGS[b.building].name:"")+(b.focus?"・"+FOCUS[b.focus].name:"")+"</span>"+
-      (intentTargetIds().includes(b.id)?"<div class='intentBadge'>🎯AI意圖</div>":"")+
-      (b.owner==="P"&&!baseSupplied(b)?"<div class='warnBadge'>⚠斷補給</div>":"")+armies+"</button>";
+      (stratLayers.intent&&intentTargetIds().includes(b.id)?"<div class='intentBadge'>🎯AI意圖</div>":"")+
+      (stratLayers.supply&&b.owner==="P"&&!baseSupplied(b)?"<div class='warnBadge'>⚠斷補給</div>":"")+
+      (stratLayers.fatigue&&atBase.some(a=>(a.fatigue||0)>=40)?"<div class='warnBadge'>疲勞"+Math.max(...atBase.map(a=>a.fatigue||0))+"</div>":"")+
+      (stratLayers.territory?"<div style='color:"+FACTION_COLORS[b.owner]+";font-weight:700'>■"+FACTIONS[b.owner].short+"</div>":"")+armies+"</button>";
   }).join("");
   let panel="",panelB="",panelC="";
   const b=baseById(selBase);
   if(b){
     panel+="<b>"+b.name+"</b>（"+TYPE_NAME[b.type]+"，"+FACTIONS[b.owner].name+"）收入 金"+INCOME[b.type][0]+"／糧"+INCOME[b.type][1]+
       (b.building?"・"+BUILDINGS[b.building].name:"")+(b.settle>0?"・整頓中（收入減半）":"")+
-      "・民心 "+(typeof b.morale==="number"?b.morale:70)+((b.morale||70)<50?"（收入打折，駐軍可提升）":"")+"<br>";
+      "・民心 "+(typeof b.morale==="number"?b.morale:70)+((b.morale||70)<50?"（收入打折，駐軍可提升）":"")+
+      "<br>補給："+(baseSupplied(b)?"連通":"⚠斷補給")+"・駐軍最高疲勞："+(armiesAt(b.id).length?Math.max(...armiesAt(b.id).map(a=>a.fatigue||0)):"—")+"<br>";
     for(const a of armiesAt(b.id)){
       const sel=selArmy===a.id;
       panel+="<button class='"+(sel?"primary":"")+"' onclick=\"selArmy='"+a.id+"';renderStrategic()\">"+
@@ -3336,15 +3361,15 @@ function renderStrategic(){
      G.lastReport.map(m=>"<div>"+m+"</div>").join("")+"</details>":"")+
    "<div style='color:#9fb0d0;font-size:13px;max-height:160px;overflow-y:auto'>"+
    G.log.slice(-14).map(m=>"<div>"+m+"</div>").join("")+"</div>";
-  const guideEv=(G.turn<=3?guideHtml():"")+eventHtml()+intentHtml();
+  const guideEv=(G.turn<=3?guideHtml():advHtml())+eventHtml()+(stratLayers.intent?intentHtml():"");
   const tabBody=guideEv+(stratTab==="recruit"?(panelB||"<p>選我方據點軍團後可招募／建設。</p>")
     :stratTab==="dip"?(panelC||"<p>戰役結束。</p>")
     :stratTab==="save"?saveHtml+chronicleHtml():panel);
   showScreen("<div class='stratStatus'><b>大陸戰役</b><span>第 "+G.turn+" 旬（"+["春耕・糧+20%","夏戰・金+10%","秋收・糧+30%","冬休・維護+50%"][(G.turn-1)%4]+"）</span>"+
    "<span>"+FACTIONS.P.name+"</span><span>"+iconSVG("coin","金幣")+"金幣 "+G.gold.P+"</span><span>"+iconSVG("grain","糧秣")+"糧秣 "+G.grain.P+"</span><span>據點："+standings+"</span></div>"+
-   "<div id='stratLayout'><div id='stratMap' style='overflow:auto'><div style='position:relative;margin:0 auto;width:"+(stratZoom*100)+"%;height:"+(stratZoom*100)+"%;min-height:"+(stratZoom>=1?100:0)+"%'><svg id='stratRoads' viewBox='0 0 100 100' preserveAspectRatio='none'>"+
+   layerHtml()+"<div id='stratLayout'><div id='stratMap' style='overflow:auto'><div style='position:relative;margin:0 auto;width:"+(stratZoom*100)+"%;height:"+(stratZoom*100)+"%;min-height:"+(stratZoom>=1?100:0)+"%'><svg id='stratRoads' viewBox='0 0 100 100' preserveAspectRatio='none'>"+
    EDGES.map(e=>{const a=baseById(e[0]),b=baseById(e[1]);
-     const sup=a.owner==="P"&&b.owner==="P"&&baseSupplied(a)&&baseSupplied(b);
+     const sup=stratLayers.supply&&a.owner==="P"&&b.owner==="P"&&baseSupplied(a)&&baseSupplied(b);
      return "<line x1='"+a.x+"' y1='"+a.y+"' x2='"+b.x+"' y2='"+b.y+"' stroke='"+(sup?"rgba(123,228,149,.85)":"rgba(200,180,140,.45)")+"' stroke-width='"+(sup?1.3:0.7)+"' stroke-dasharray='1.6 1.2'/>" }).join("")+
    "</svg>"+baseHtml+"</div>"+
    "<div class='zoomFloat'><button onclick='setStratZoom(stratZoom-0.2)'>－</button><button onclick='setStratZoom(1)'>全圖</button><button onclick='setStratZoom(stratZoom+0.2)'>＋</button></div></div>"+
@@ -3407,7 +3432,27 @@ const INTERNAL_EVENTS=[
  ["駝隊借道","收取通行費（金+50）","免費借道（民心+4，糧+20）"],
  ["星象吉兆","舉行誓約禮（忠誠+8）","低調行事（無事）"],
  ["盜匪出沒","剿匪（金+40，經驗+15）","招安盜匪（忠誠-4，金+20）"],
- ["豐年稅議","減稅（民心+9，金-30）","照常徵稅（金+60，民心-3）"]];
+ ["豐年稅議","減稅（民心+9，金-30）","照常徵稅（金+60，民心-3）"],
+ ["霜鐵邊牆","加固邊牆（金-40，民心+6）","徵調民夫（民心-5，經驗+20）"],
+ ["碧潮港務","擴建港口（金-50，糧+40）","提高港稅（金+70，民心-4）"],
+ ["焰砂馬市","開放馬市（金+80，忠誠-3）","管制馬匹（忠誠+6）"],
+ ["森語聖林","守護聖林（民心+9）","採集藥草（糧+30，民心-4）"],
+ ["雷霆晶塔","校準晶塔（經驗+30，金-30）","開放參觀（金+50）"],
+ ["霜鐵礦工","改善待遇（金-40，忠誠+8）","提高產量（金+80，民心-6）"],
+ ["碧潮漁汛","組織漁隊（糧+60）","休漁養海（民心+6）"],
+ ["焰砂綠洲","疏浚水源（金-40，糧+50）","收取水費（金+60，民心-5）"],
+ ["森語蜂群","引蜂授粉（糧+40，民心+4）","採蜜出售（金+60）"],
+ ["雷霆學徒","擴大招生（經驗+25，忠誠+4）","收取學費（金+60，忠誠-3）"],
+ ["春耕大典","親自主持（民心+8，糧+30）","節省開支（金+40）"],
+ ["夏戰演習","全軍演習（經驗+35，忠誠-3）","小規模操練（經驗+15）"],
+ ["秋收慶典","與民同樂（民心+10，糧-30）","徵收秋稅（金+80，民心-5）"],
+ ["冬休慰問","發放冬糧（糧-50，忠誠+10）","加強巡邏（經驗+20，民心+3）"],
+ ["補給車隊","護送車隊（糧+60，經驗+15）","就地徵糧（糧+30，民心-6）"],
+ ["糧道受阻","派兵清道（經驗+25，糧+30）","繞道運輸（金-40，糧+40）"],
+ ["軍團疲憊","輪休整補（忠誠+10，糧-30）","精神喊話（忠誠+4）"],
+ ["驛站擴建","擴建驛站（金-50，經驗+20）","維持現況（金+30）"],
+ ["斷補傳聞","公開闢謠（民心+6）","秘密調查（經驗+20，民心-3）"],
+ ["休整營地","設立營地（金-40，忠誠+8）","就地紮營（忠誠+3）"]];
 function beastCP(tid){const b=BEASTS[tid];if(!b)return 3;
  if(b.cls==="護衛"||b.st[0]>=100)return 5; if(b.st[0]>=85||b.cls==="破陣")return 4;
  if(b.st[0]<=65)return 2; return 3;}
@@ -3435,11 +3480,18 @@ function chooseSpec(armyId,k){const a=armyById(armyId);if(!a||a.spec||lvOf(a.cmd
  a.spec=k;glog(a.cmdName+" 選擇專精「"+SPEC[a.cmdTid][k].name+"」");playSfx("evolve");saveCampaign();renderStrategic();return true;}
 function resetSpec(armyId){const a=armyById(armyId);if(!a||!a.spec||!(G.specReset>0))return false;
  G.specReset--;a.spec=null;glog(a.cmdName+" 使用專精重置券，可重新選擇專精");saveCampaign();renderStrategic();return true;}
+function confirmResetSpec(armyId){const a=armyById(armyId);if(!a||!a.spec)return;
+ showOverlay("<h2>重置專精？</h2><p>"+a.cmdName+" 目前專精「"+SPEC[a.cmdTid][a.spec].name+"」，重置將消耗重置券×1（剩"+G.specReset+"），可重新選A/B。</p>"+
+ "<button onclick=\"hideOverlay();resetSpec('"+a.id+"')\">確定重置</button>"+
+ "<button onclick='hideOverlay()' style='background:#24304d;border-color:#3b4a73'>取消</button>");}
 function specHtml(a){if(a.side!=="P")return "";
- if(lvOf(a.cmdXp)>=16)return " <b>★Lv16終極技「"+ULT[a.cmdTid].name+"」</b>"+(a.spec?" 專精："+SPEC[a.cmdTid][a.spec].name:"");
- if(a.spec)return " 專精："+SPEC[a.cmdTid][a.spec].name+(G.specReset>0?" <button onclick=\"resetSpec('"+a.id+"')\">重置專精（券×"+G.specReset+"）</button>":"");
- if(lvOf(a.cmdXp)>=8)return " <b>可選專精：</b>"+["A","B"].map(k=>"<button class='primary' onclick=\"chooseSpec('"+a.id+"','"+k+"')\">"+SPEC[a.cmdTid][k].name+"（"+SPEC[a.cmdTid][k].desc+"）</button>").join("");
- return " （Lv8解鎖專精、Lv16終極技）";}
+ const ult=lvOf(a.cmdXp)>=16?" <b>★Lv16終極技「"+ULT[a.cmdTid].name+"」</b>（"+ULT[a.cmdTid].desc+"）":"";
+ if(a.spec)return " <span class='chip on'>專精"+a.spec+" "+SPEC[a.cmdTid][a.spec].name+"</span>"+ult+
+  (G.specReset>0?" <button onclick=\"confirmResetSpec('"+a.id+"')\">重置專精（券×"+G.specReset+"）</button>":"");
+ if(lvOf(a.cmdXp)>=8)return "<div style='display:flex;gap:8px;flex-wrap:wrap;margin:6px 0'>"+["A","B"].map(k=>
+  "<div class='infoCard' style='flex:1;min-width:150px;margin:0'><b>專精"+k+" "+SPEC[a.cmdTid][k].name+"</b><br><span style='color:#ffd97a'>"+SPEC[a.cmdTid][k].desc+"</span><br>"+
+  "<button class='primary' onclick=\"chooseSpec('"+a.id+"','"+k+"')\">選"+k+"</button></div>").join("")+"</div>"+ult;
+ return " （Lv8解鎖專精A/B、Lv16終極技「"+ULT[a.cmdTid].name+"」）";}
 function equipHtml(a){const one=(eq,slot)=>eq?(" "+(slot==="relic"?"遺物":"武器")+"："+eq.name+"+"+(eq.lv||0)+
   "（攻"+eq.atk+"防"+eq.def+(eq.series?"・"+eq.series+"套":"")+")"+
   (a.side==="P"&&(eq.lv||0)<3?" <button "+(G.gold.P<[40,70,110][eq.lv||0]?"disabled":"")+
@@ -3505,6 +3557,18 @@ function guideTasks(){const my=G.armies.filter(a=>a.side==="P");
   {id:"explore",name:"探索一座據點",done:Object.keys(G.explored||{}).length>0},
   {id:"supply",name:"確認補給線（綠色虛線連通主城）",done:my.every(a=>supplyConnected(a))},
   {id:"attack",name:"占領一座敵方據點",done:basesOf("P")>6}];}
+function advTasks(){const my=G.armies.filter(a=>a.side==="P");
+ return [
+  {id:"adv9",name:"占領據點達9座",done:basesOf("P")>=9},
+  {id:"advSpec",name:"首位指揮官選擇專精",done:my.some(a=>a.spec)},
+  {id:"advLv16",name:"首位指揮官達Lv16終極技",done:my.some(a=>lvOf(a.cmdXp)>=16)},
+  {id:"advSupply",name:"使敵軍團斷補給",done:G.armies.some(a=>a.side!=="P"&&!supplyConnected(a))},
+  {id:"advForms",name:"圖鑑收集48形態",done:seenForms().length>=48}];}
+function claimAdv(id){const t=advTasks().find(x=>x.id===id);G.advClaimed=G.advClaimed||{};
+ if(!t||!t.done||G.advClaimed[id])return false;G.advClaimed[id]=true;G.gold.P+=80;
+ glog("進階目標完成："+t.name+"，金+80");saveCampaign();renderStrategic();return true;}
+function advHtml(){return "<div class='infoCard'><b>進階目標</b>"+advTasks().map(t=>"<div>"+(t.done?"✓":"○")+" "+t.name+
+ (t.done&&!(G.advClaimed||{})[t.id]?" <button onclick=\"claimAdv('"+t.id+"')\">領80金</button>":"")+"</div>").join("")+"</div>";}
 function guideHtml(){return "<div class='infoCard'><b>前三旬引導（第"+G.turn+"旬）</b>"+
  guideTasks().map(t=>"<div>"+(t.done?"✓":"○")+" "+t.name+
   (t.done&&!(G.guideClaimed||{})[t.id]?" <button onclick=\"claimGuide('"+t.id+"')\">領30金</button>":"")+"</div>").join("")+"</div>";}
@@ -3566,7 +3630,7 @@ window.__A1={get S(){return S},get G(){return G},startGame,aiActivate,reachable,
   renderStrategic,showMenu,showCampaignMenu,toast,codeInputDialog,setStratTab,get stratTab(){return stratTab},showTeamSelect,showStory,copyCode,copyChallengeCode,copyDailyCode,copyScoreCode,exportSave,exportGameData,armyById,baseById,STORY,startStory,FACTION_STORY,startFactionStory,factionStoryUnlocked,SKILLS,COMMANDERS,doSkill,endPlayerTurn,get endTurnBusy(){return endTurnBusy},
   supplyConnected,baseSupplied,beastCP,armyCP,cpCap,teamCP,synergyHtml,SPEC,ULT,EQUIP_POOL,FOCUS,INTERNAL_EVENTS,
   chooseSpec,resetSpec,upgradeEquip,setBaseFocus,resolveEvent,guideTasks,claimGuide,recordHistory,computeAiIntent,
-  chronicleHtml,milestoneHtml,seenForms,updateOrderBar,threatHtml,
+  chronicleHtml,milestoneHtml,seenForms,updateOrderBar,threatHtml,DAILY_RULES,dailyRule,advTasks,claimAdv,advHtml,toggleLayer,get stratLayers(){return stratLayers},confirmResetSpec,slideMs,
   setHeadless(v){S.headless=v;}};
 
 </script>
