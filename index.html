@@ -9,7 +9,7 @@
 <link rel="manifest" href='data:application/manifest+json,{"name":"蒼穹疆策","short_name":"蒼穹疆策","display":"fullscreen","orientation":"landscape","background_color":"%2310141d","theme_color":"%2310141d","start_url":".","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%2310141d%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2756%27 text-anchor=%27middle%27 fill=%27%23ffd97a%27%3E蒼%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2310141d'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23ffd97a'%3E蒼%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>蒼穹疆策 1.1.3</title>
+<title>蒼穹疆策 1.1.5</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;background:#10141d;color:#e8ecf4;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;height:100%}
@@ -238,7 +238,7 @@
 <div id="app">
   <div id="rotateHint">建議將手機橫放遊玩，戰場會大很多</div>
   <div id="topbar">
-    <span class="title">蒼穹疆策 1.1.3</span>
+    <span class="title">蒼穹疆策 1.1.5</span>
     <span class="score p">我方 <span id="scoreP">0</span> 分</span>
     <span id="roundInfo">第 1 輪</span>
     <span class="score e">敵方 <span id="scoreE">0</span> 分</span>
@@ -441,6 +441,8 @@ function artImg(name,cls){const src=ART[artKey(name)];
   return src?"<img class='"+(cls||"portrait")+"' src='"+src+"' alt='"+name+"立繪' loading='lazy' decoding='async'>":"";}
 /* ===== 1.1.1 六職業通用隊長借用立繪（借職業相符之現有48指揮官，僅顯示不改數值/名稱） ===== */
 const CMD_ART={shield:"艾琳",mage:"娜雅",scout:"洛恩",crossbow:"凱恩",priest:"波頓",banner:"薩拉"};
+/* 1.1.5 六角裁切逐角色焦點（依72角色核對表建議值，fx/fy為object-position式平移比例） */
+const ART_FOCUS={"雷針鼬":[0.45,1.0],"沙蠍":[0.5,0.76],"燼鬃馬":[0.5,0.8],"渦流":[0.5,0.25],"月梟":[0.5,0.55],"療羽精":[0.5,0.76],"瑟琳":[0.45,0.03],"娜雅":[0.43,0.0],"幽石蛛":[0.5,0.85],"菖蒲":[0.49,0.02],"浪花":[0.5,0.01],"葉影":[0.64,0.0],"玻璃":[0.54,0.04],"弩葉狐":[0.5,0.8],"伊芙":[0.54,0.0],"露娜":[0.4,0.02],"雷角犀":[0.5,0.72],"潮泡魚":[0.55,0.58],"潮汐":[0.56,0.03],"盾芽鹿":[0.45,0.72],"浮錘獸":[0.45,0.75],"帆影":[0.43,0.01],"岩角獸":[0.5,0.85],"布倫":[0.59,0.0],"烈陽":[0.41,0.01],"奧托":[0.51,0.0],"柏恩":[0.56,0.0],"洛恩":[0.57,0.0],"凱拉":[0.63,0.0],"熔心":[0.5,0.0],"布隆":[0.45,0.0],"艾琳":[0.52,0.01],"索爾":[0.49,0.02],"奧丁":[0.7,0.0],"芙蘿":[0.46,0.0],"珊瑚":[0.48,0.02],"桐生":[0.53,0.0],"雷克斯":[0.54,0.0],"月芽兔":[0.51,1.0],"風翼豹":[0.5,0.9],"焰姬":[0.5,0.65],"波頓":[0.32,0.08],"海葵":[0.36,0.17],"霧刃貂":[0.53,1.0],"藤蔓蛇":[0.54,0.89],"米婭":[0.51,0.14],"駝鈴":[0.51,0.14],"宙斯":[0.45,0.34],"希爾":[0.4,0.41],"伏特":[0.49,0.16],"珍珠":[0.47,0.11],"諾亞":[0.5,0.08],"米拉":[0.44,0.24],"阿米爾":[0.52,0.87],"哈桑":[0.56,0.23],"薩拉":[0.42,0.07],"凱恩":[0.55,0.29],"伊莉絲":[0.48,0.5],"焰鬃犬":[0.46,0.79],"沙棘":[0.52,0.33],"薇拉":[0.48,0.06],"擲石猿":[0.46,0.95],"珊瑚魔像":[0.48,1.0],"燼尾狐":[0.44,0.18],"雷霆鳥":[0.35,0.51],"餘燼":[0.41,0.14],"潮歌鯨":[0.51,0.57],"熔岩龜":[0.5,0.5],"霜牙狼":[0.67,0.43],"錨手":[0.5,0.25],"赫克":[0.53,0.23],"霓克":[0.52,0.83]};
 function unitArtName(u){if(!u)return "";
   if(ART[artKey(u.name)])return u.name;
   if(u.kind==="commander"&&CMD_ART[u.tid])return CMD_ART[u.tid];
@@ -486,8 +488,8 @@ function drawBattleBG(){try{const key=battleBgKey(),im=bgImage(key);
  ctx.save();
  if(im){const sc=Math.max(canvas.width/im.naturalWidth,canvas.height/im.naturalHeight);
   const w=im.naturalWidth*sc,h=im.naturalHeight*sc;
-  ctx.globalAlpha=0.72;ctx.drawImage(im,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
-  ctx.globalAlpha=1;ctx.fillStyle="rgba(8,12,26,.28)";ctx.fillRect(0,0,canvas.width,canvas.height);}
+  ctx.globalAlpha=0.88;ctx.drawImage(im,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+  ctx.globalAlpha=1;ctx.fillStyle="rgba(8,12,26,.20)";ctx.fillRect(0,0,canvas.width,canvas.height);}
  else{const g=ctx.createLinearGradient(0,0,0,canvas.height);
   g.addColorStop(0,"#101a30");g.addColorStop(1,"#0a0f1e");
   ctx.fillStyle=g;ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -528,7 +530,7 @@ function hexPath(cx,cy,size){ctx.beginPath();
   i?ctx.lineTo(px,py):ctx.moveTo(px,py);}
  ctx.closePath();}
 function drawUnitPortrait(u,cx,cy,hs,scale,flash){
- try{const im=artBadgeImg(unitArtName(u));if(!im)return false;
+ try{const artName=unitArtName(u),im=artBadgeImg(artName);if(!im)return false;
   const es=evoScale(u),size=hs*0.90*scale*Math.min(es,1.10);
   const bw=Math.sqrt(3)*size,bh=2*size;
   ctx.save();
@@ -540,14 +542,16 @@ function drawUnitPortrait(u,cx,cy,hs,scale,flash){
    hexPath(cx,cy,size*1.04*pulse);ctx.stroke();
    if(u.evo2){hexPath(cx,cy,size*1.10*pulse);ctx.lineWidth=2;ctx.stroke();}
    ctx.restore();}
-  /* 六角裁切立繪（cover，焦點上段，敵方鏡像） */
+  /* 六角裁切立繪（cover+zoom1.15，逐角色焦點ART_FOCUS，敵方鏡像fx取1-fx） */
   hexPath(cx,cy,size);ctx.clip();
   ctx.fillStyle=u.side==="P"?"#16325e":"#5e1626";ctx.fillRect(cx-bw/2,cy-bh/2,bw,bh);
   const sw=im.naturalWidth,sh=im.naturalHeight;
-  const sc=Math.max(bw/sw,bh/sh),dw=sw*sc,dh=sh*sc;
-  const dx=cx-dw/2,dy=cy-bh/2-(dh-bh)*0.18;
+  const sc=Math.max(bw/sw,bh/sh)*1.15,dw=sw*sc,dh=sh*sc;
+  const f=ART_FOCUS[artKey(artName)]||[0.5,0.18];
+  const fx=u.side==="P"?f[0]:1-f[0];
+  const dx=cx-bw/2-(dw-bw)*fx,dy=cy-bh/2-(dh-bh)*f[1];
   ctx.save();
-  if(u.side!=="P"){ctx.translate(cx,0);ctx.scale(-1,1);ctx.translate(-cx,0);}
+  if(u.side!=="P"){ctx.translate(dx+dw/2,0);ctx.scale(-1,1);ctx.translate(-(dx+dw/2),0);}
   try{ctx.filter=(flash>0.05?"brightness("+(1+flash*2.4)+") ":"")+
    (u.evo2?"saturate(1.35) contrast(1.08)":u.evo==="C"?"saturate(1.25) hue-rotate(-8deg)":
     u.evo==="A"?"saturate(1.12) brightness(1.07)":"");}catch(e){}
@@ -585,7 +589,7 @@ function toggleStratDrawer(){stratDrawerOpen=!stratDrawerOpen;
  const h=document.getElementById("drawerHandle");if(h)h.textContent=stratDrawerOpen?"收合面板 ▾":"展開面板 ▴";}
 /* 1.0 更新日誌＋攻略摘要 */
 function showChangelog(){showScreen(backTopBtn()+"<h1>更新日誌</h1>"+
- "<div class='infoCard'><h3>1.1.3</h3><p>戰鬥單位立繪改六角裁切貼合棋盤格，敵我色框沿六角邊，血條／護盾數字描邊保可讀；側欄與技能 cut-in 維持原圖。</p></div>"+"<div class='infoCard'><h3>1.1.2</h3><p>修正非霜鐵開局景圖錯位、攻城中重載恢復戰鬥不重複消耗，景圖存在感提高。</p></div>"+"<div class='infoCard'><h3>1.1.1</h3><p>六職業通用隊長借用職業相符指揮官立繪（盾衛艾琳／術師娜雅／斥候洛恩／弩手凱恩／祭司波頓／戰旗薩拉），戰鬥棋盤、側欄與技能 cut-in 生效；名稱與數值不變。</p></div>"+
+ "<div class='infoCard'><h3>1.1.5</h3><p>戰鬥六角裁切改逐角色焦點（72 角色依核對表逐一修正，zoom 1.15 水平平移，敵方鏡像焦點取 1-fx），頭頂與主體不再被統一焦點裁掉。</p></div>"+"<div class='infoCard'><h3>1.1.4</h3><p>棋盤格改半透明讓戰鬥景圖透出（地形色分級保留辨識、格線加強、深色遮罩防雪原洗白）；設定頁景圖文案更新。併含 1.1.3 六角裁切立繪。</p></div>"+"<div class='infoCard'><h3>1.1.3</h3><p>戰鬥單位立繪改六角裁切貼合棋盤格，敵我色框沿六角邊，血條／護盾數字描邊保可讀；側欄與技能 cut-in 維持原圖。</p></div>"+"<div class='infoCard'><h3>1.1.2</h3><p>修正非霜鐵開局景圖錯位、攻城中重載恢復戰鬥不重複消耗，景圖存在感提高。</p></div>"+"<div class='infoCard'><h3>1.1.1</h3><p>六職業通用隊長借用職業相符指揮官立繪（盾衛艾琳／術師娜雅／斥候洛恩／弩手凱恩／祭司波頓／戰旗薩拉），戰鬥棋盤、側欄與技能 cut-in 生效；名稱與數值不變。</p></div>"+
    "<div class='infoCard'><h3>1.1</h3><p>戰鬥單位立繪全身小圖取代剪影（敵我色框）、受擊閃白／技能光效／進化光柱、進化形態光環與大小色調差異、指揮官技能 cut-in 特寫；戰鬥景圖 13 張全整合（五勢力戰場／主城／要塞攻城／劇情六章，依戰鬥類型自動選圖）。</p></div>"+
  "<div class='infoCard'><h3>1.0 正式版</h3><p>P1 體驗：戰鬥單位小立繪（側欄＋棋盤徽章）、主要圖示改 SVG、國戰直向底部抽屜、五勢力 BGM 差異（設定可關）。定版：更新日誌、攻略摘要、發布包（manifest／APK 指南）。</p></div>"+
  "<div class='infoCard'><h3>B10.1</h3><p>三獸重切（熔岩龜／雷霆鳥／潮歌鯨）、首頁有存檔一屏。</p></div>"+
@@ -1342,7 +1346,7 @@ function render(){
   const skillTargets=sel&&skillMode?skillTargetList(sel):[];
   for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
     const[cx,cy]=hexCenter(x,y),ch=MAP[y][x];
-    ctx.save();if(_hasBG)ctx.globalAlpha=0.80;drawHex(cx,cy,hexSize*0.96,TCOL[ch],"#141a29",1.5);ctx.restore();
+    ctx.save();if(_hasBG)ctx.globalAlpha=("WM#O".indexOf(ch)>=0?0.68:0.52);drawHex(cx,cy,hexSize*0.96,TCOL[ch],"rgba(8,12,22,.92)",2);ctx.restore();
     drawTerrainDetail(ch,cx,cy,hexSize);
     ctx.textAlign="center";ctx.textBaseline="middle";
     if(ch==="O"){
@@ -1658,7 +1662,7 @@ function showSettings(){
    "<h3>字體大小</h3><div class='chips'>"+
    chip("fontSize","small","小")+chip("fontSize","medium","中")+chip("fontSize","large","大")+"</div>"+
    "<p style='color:#9fb0d0'>設定保存在此瀏覽器，重開遊戲自動生效。</p>"+
-   "<h3>資料</h3><p style='color:#9fb0d0'>版本 1.1.3（通用隊長借用立繪；戰鬥立繪單位／特效／技能 cut-in／進化外觀；景圖接口預留）。匯出會把 JSON 複製到剪貼簿，請確認後再執行。</p>"+
+   "<h3>資料</h3><p style='color:#9fb0d0'>版本 1.1.5（六角裁切逐角色焦點修正；六角裁切立繪；棋盤半透明透出五勢力／攻城／劇情景圖；通用隊長借用立繪；戰鬥特效／技能 cut-in／進化外觀）。匯出會把 JSON 複製到剪貼簿，請確認後再執行。</p>"+
    "<button class='bigbtn' onclick='confirmExport()'>匯出遊戲資料 JSON<small>獸與指揮官資料（模組化），自動複製到剪貼簿</small></button>"+
    "<button class='bigbtn' onclick='showMenu()'>返回</button>");
 }
@@ -2455,7 +2459,7 @@ function newCampaign(difficulty,mapId,playerFid){
       armies.push(mkArmy(fid.toLowerCase()+(i+1),fid,CMD_ARCH[fid][i],
         CMD_NAMES[fid][i],spots[i].id,fid==="P"?P_START_BEASTS[i]:START_BEASTS[i]));
   }
-  G={turn:1,version:"1.1.3",difficulty:difficulty||"normal",mapId:mapId||0,playerFid:playerFid||"P",inventory:[],reputationUntil:0,lastReport:[],
+  G={turn:1,version:"1.1.5",difficulty:difficulty||"normal",mapId:mapId||0,playerFid:playerFid||"P",inventory:[],reputationUntil:0,lastReport:[],
     policy:{P:"farm",E:"trade",F:"military",W:"farm",T:"military"},cmdUsed:{},
     thunderFid:pf==="T"?"P":"T",tideFid:pf==="E"?"P":"E",flameFid:pf==="F"?"P":"F",frostFid:pf==="P"?"P":pf,
     diplomacy:{},research:{},explored:{},
@@ -2656,7 +2660,7 @@ function importSave(){
   codeInputDialog("貼上存檔碼",code=>{
   if(!code)return;
   try{const data=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
-    if(["B1","B2","B3","B4","B5","B5.1","B5.2","B6","B7","B8","B8.1","B9","B10","B10.1","1.0","1.1","1.1.1","1.1.2","1.1.3"].indexOf(data.version)<0){toast("此存檔碼為舊版（A 系列），與大陸版不相容");return;}
+    if(["B1","B2","B3","B4","B5","B5.1","B5.2","B6","B7","B8","B8.1","B9","B10","B10.1","1.0","1.1","1.1.1","1.1.2","1.1.3","1.1.4","1.1.5"].indexOf(data.version)<0){toast("此存檔碼為舊版（A 系列），與大陸版不相容");return;}
     G=data;applyFactionSwap(G.playerFid||"P");normalizeG();const _pb=G.pendingBattle||null;resetTransientState();G.pendingBattle=_pb;pendingBattle=_pb;selBase=capitalOf("P").id;selArmy=null;saveCampaign();if(_pb){resumePendingBattle();}else renderStrategic();toast("存檔匯入成功");}
   catch(e){toast("存檔碼無效");}
   });}
@@ -3314,7 +3318,7 @@ window.__A1={get S(){return S},get G(){return G},startGame,aiActivate,reachable,
   CMD_NAMES,CMD_ARCH,CMD_BIO,CMD_PASSIVE,ENDINGS,POLICIES,ARMY_CAP,RESERVE_COST,
   endingText,showEndingScreen,resetTransientState,beastForms,setPolicy,choosePolicy,reservePool,recruitReserve,comfortArmy,
   checkDefection,loyaltyTurn,seasonAttackFactor,factionIncome,recruitCost,healCost,
-  showCommanders,showBestiary,ART,artImg,showSettings,setSetting,applySettings,iconSVG,FACTION_BGM,currentBgmFaction,showChangelog,showGuide,toggleStratDrawer,BG,drawBattleBG,spawnFx,drawFx,drawUnitPortrait,showCutin,evoScale,fxList,CMD_ART,unitArtName,COMMANDERS,CMD_NAMES,CMD_ARCH,
+  showCommanders,showBestiary,ART,artImg,showSettings,setSetting,applySettings,iconSVG,FACTION_BGM,currentBgmFaction,showChangelog,showGuide,toggleStratDrawer,BG,drawBattleBG,spawnFx,drawFx,drawUnitPortrait,ART_FOCUS,showCutin,evoScale,fxList,CMD_ART,unitArtName,COMMANDERS,CMD_NAMES,CMD_ARCH,
   get SETTINGS(){return SETTINGS},
   startTutorial,startTutorialCampaign,advanceTutorial,skipTutorial,tutorialCheck,
   get tutorial(){return tutorial},get aiQueue(){return aiQueue},get endTurnBusy(){return endTurnBusy},get pendingBattle(){return pendingBattle},
