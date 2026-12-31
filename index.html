@@ -6,8 +6,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#10141d">
+<link rel="manifest" href='data:application/manifest+json,{"name":"蒼穹疆策","short_name":"蒼穹疆策","display":"fullscreen","orientation":"landscape","background_color":"%2310141d","theme_color":"%2310141d","start_url":".","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%2310141d%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2756%27 text-anchor=%27middle%27 fill=%27%23ffd97a%27%3E蒼%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2310141d'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23ffd97a'%3E蒼%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>蒼穹疆策 B1.2 整合版</title>
+<title>蒼穹疆策 B4 整合版</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;background:#10141d;color:#e8ecf4;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;height:100%}
@@ -81,13 +83,19 @@
     #side{width:auto;flex:1;border-left:none;border-top:1px solid #2a3350}
     #unitInfo{min-height:0}
   }
+  :fullscreen{background:#10141d}
+  :-webkit-full-screen{background:#10141d}
+  html:fullscreen body,html:-webkit-full-screen body{height:100dvh}
 </style>
 </head>
 <body>
+<div id="bootFallback" style="padding:24px;line-height:1.8">
+<h1>蒼穹疆策</h1><p>遊戲載入中…若一直停在此畫面，代表目前檢視器不執行遊戲程式，
+請下載檔案後用 Chrome 開啟，並橫放手機遊玩。</p></div>
 <div id="app">
   <div id="rotateHint">建議將手機橫放遊玩，戰場會大很多</div>
   <div id="topbar">
-    <span class="title">蒼穹疆策 B1.2</span>
+    <span class="title">蒼穹疆策 B4</span>
     <span class="score p">我方 <span id="scoreP">0</span> 分</span>
     <span id="roundInfo">第 1 輪</span>
     <span class="score e">敵方 <span id="scoreE">0</span> 分</span>
@@ -128,8 +136,9 @@
 const COLS=13, ROWS=9, MAX_ROUND=8, WIN_SCORE=9, WIN_LEAD=2;
 const MAPS=[
 ["....F.S.F....",".F....O....F.","...F.M.M.F...","..R...R...R..",".F.#W.O.W#.F.","..R...R...R..","...F.M.M.F...",".F....O....F.","....F.S.F...."],
-["....F.W.F....",".F....W....F.","...M..R..M...","..F...W...F..",".F..O.O.O..F.","..F...W...F..","...M..R..M...",".F....W....F.","....F.W.F...."]];
-const MAP_NAMES=["誓約平原","裂谷河橋"];
+["....F.W.F....",".F....W....F.","...M..R..M...","..F...W...F..",".F..O.O.O..F.","..F...W...F..","...M..R..M...",".F....W....F.","....F.W.F...."],
+["..M..S.S..M..",".S...O...S...","..F.M...M.F..",".S...R...S...","..M.O.R.O.M..",".S...R...S...","..F.M...M.F..","...S.O.S.....","..M..S.S..M.."]];
+const MAP_NAMES=["誓約平原","裂谷河橋","雪原遺跡"];
 let MAP=MAPS[0];
 const TERRAIN={
  ".":{name:"平原",cost:1,def:0},
@@ -217,7 +226,13 @@ const SKILLS={
  moonBless:{name:"月芽祝福",en:2,cd:2,range:[1,3],kind:"heal",desc:"治療 Mag×1.4+8"},
  bubble:{name:"潮泡護盾",en:2,cd:2,range:[0,2],kind:"shield",amount:22,desc:"友方護盾 22"},
  web:{name:"幽網",en:3,cd:2,range:[1,2],kind:"damage",mult:0.9,magic:true,slow:1,breakDef:2,desc:"法傷×0.9，緩速＋破甲"},
- hammer:{name:"震錘",en:3,cd:2,range:[1,1],kind:"damage",mult:1.15,breakDef:2,desc:"物傷×1.15，破甲2輪"}};
+ hammer:{name:"震錘",en:3,cd:2,range:[1,1],kind:"damage",mult:1.15,breakDef:2,desc:"物傷×1.15，破甲2輪"},
+ emberWard:{name:"燼火護",en:2,cd:2,range:[0,2],kind:"shield",amount:24,desc:"友方護盾 24"},
+ stormCall:{name:"喚雷",en:3,cd:2,range:[1,3],kind:"aoe",mult:1.05,magic:true,desc:"半徑1法傷×1.05"},
+ stoneShot:{name:"擲石",en:2,cd:2,range:[2,4],kind:"damage",mult:1.2,hit:5,desc:"物傷×1.2，命中+5"},
+ vineBind:{name:"藤縛",en:2,cd:2,range:[1,2],kind:"damage",mult:0.9,magic:true,slow:1,desc:"法傷×0.9，緩速"},
+ frostBite:{name:"霜咬",en:2,cd:2,range:[1,1],kind:"damage",mult:1.2,slow:1,desc:"物傷×1.2，緩速"},
+ tideSong:{name:"潮汐歌",en:2,cd:2,range:[0,2],kind:"morale",desc:"周圍友方士氣+12"}};
 function mkUnit(id,name,side,kind,cls,x,y,st,rngMin,rngMax,magic,element,skillId,glyph){
   return{id,name,side,kind,cls,x,y,hp:st[0],maxhp:st[0],atk:st[1],def:st[2],mag:st[3],res:st[4],spd:st[5],move:st[6],
     rng:[rngMin,rngMax],magic:!!magic,element:element||null,skill:SKILLS[skillId],
@@ -234,7 +249,19 @@ const BEASTS={
  weasel:{name:"雷針鼬",cls:"術擊",st:[65,22,7,16,10,15,4],rng:[1,3],magic:true,element:"雷",skill:"thunder",glyph:"鼬",cost:40},
  rabbit:{name:"月芽兔",cls:"輔助",st:[58,12,7,22,12,17,5],rng:[1,2],magic:true,element:"森",skill:"moonBless",glyph:"兔",cost:35},
  fish:{name:"潮泡魚",cls:"輔助",st:[74,9,10,23,16,10,4],rng:[1,2],magic:true,element:"岩",skill:"bubble",glyph:"魚",moveType:"aqua",cost:40},
- spider:{name:"幽石蛛",cls:"陷阱",st:[80,22,12,18,11,12,4],rng:[1,2],magic:true,element:"岩",skill:"web",glyph:"蛛",cost:45}};
+ spider:{name:"幽石蛛",cls:"陷阱",st:[80,22,12,18,11,12,4],rng:[1,2],magic:true,element:"岩",skill:"web",glyph:"蛛",cost:45},
+ emberFox:{name:"燼尾狐",cls:"輔助",st:[70,11,9,24,13,13,4],rng:[1,2],magic:true,element:"焰",skill:"emberWard",glyph:"燼",cost:40},
+ stormBird:{name:"雷霆鳥",cls:"術擊",st:[68,10,8,27,11,14,5],rng:[1,3],magic:true,element:"雷",skill:"stormCall",glyph:"雷",moveType:"fly",cost:45},
+ stoneApe:{name:"擲石猿",cls:"遠擊",st:[88,25,11,8,10,9,3],rng:[2,4],magic:false,element:"岩",skill:"stoneShot",glyph:"猿",cost:40},
+ vineSnake:{name:"藤蔓蛇",cls:"陷阱",st:[76,20,10,20,12,12,4],rng:[1,2],magic:true,element:"森",skill:"vineBind",glyph:"藤",cost:40},
+ frostWolf:{name:"霜牙狼",cls:"突擊",st:[84,25,11,8,10,15,5],rng:[1,1],magic:false,element:"岩",skill:"frostBite",glyph:"霜",cost:40},
+ tideWhale:{name:"潮歌鯨",cls:"輔助",st:[95,12,12,22,15,8,3],rng:[1,2],magic:true,element:"岩",skill:"tideSong",glyph:"鯨",moveType:"aqua",cost:45},
+ magmaTurtle:{name:"熔岩龜",cls:"護衛",st:[115,20,20,10,13,6,3],rng:[1,1],magic:false,element:"焰",skill:"guardAlly",glyph:"龜",guard:true,cost:45},
+ voltRhino:{name:"雷角犀",cls:"破陣",st:[102,26,14,9,10,9,4],rng:[1,1],magic:false,element:"雷",skill:"hammer",glyph:"犀",cost:45},
+ sandScorpion:{name:"沙蠍",cls:"陷阱",st:[78,24,11,14,10,13,4],rng:[1,2],magic:false,element:"焰",skill:"web",glyph:"蠍",cost:40},
+ moonOwl:{name:"月梟",cls:"遠擊",st:[66,23,7,18,12,14,5],rng:[2,4],magic:true,element:"森",skill:"leaf",glyph:"梟",moveType:"fly",cost:40},
+ coralGolem:{name:"珊瑚魔像",cls:"護衛",st:[108,21,18,8,14,7,3],rng:[1,1],magic:false,element:"岩",skill:"sproutGuard",glyph:"珊",guard:true,cost:45},
+ emberHorse:{name:"燼鬃馬",cls:"突擊",st:[86,27,10,10,9,16,6],rng:[1,1],magic:false,element:"焰",skill:"rush",glyph:"馬",cost:45}};
 const COMMANDERS={
  shield:{name:"盾衛指揮官",cls:"盾衛",st:[110,23,18,8,14,8,3],rng:[1,1],magic:false,skill:"shieldAlly",glyph:"盾"},
  mage:{name:"術師指揮官",cls:"術師",st:[80,27,7,28,13,11,4],rng:[1,3],magic:true,skill:"aoe",glyph:"術"},
@@ -256,6 +283,9 @@ function buildUnit(spec,side,idx,pos,diffMult){
     u.atk=Math.round(u.atk*m);u.mag=Math.round(u.mag*m);}
   if(spec.evo==="A"){u.maxhp+=15;u.hp+=15;u.def+=5;u.res+=3;}
   if(spec.evo==="C"){u.atk+=4;u.mag+=4;u.spd+=2;}
+  if(spec.evo2){if(spec.evo==="A"){u.maxhp+=20;u.hp+=20;u.def+=4;}
+    else{u.atk+=5;u.mag+=5;u.spd+=2;}}
+  if(spec.equip){u.atk+=spec.equip.atk||0;u.mag+=spec.equip.atk||0;u.def+=spec.equip.def||0;}
   if(spec.hp!==undefined)u.hp=clamp(spec.hp,1,u.maxhp);
   if(spec.kind==="commander"){
     u.passive=spec.tid;
@@ -266,7 +296,7 @@ function buildUnit(spec,side,idx,pos,diffMult){
   if(spec.kind==="commander"&&lv>=6)u.skill={...u.skill,en:Math.max(1,u.skill.en-1)};
   return u;
 }
-const DEPLOY_P=[[0,2],[1,3],[1,5],[0,6],[0,4],[1,1]];
+const DEPLOY_P=[[0,2],[1,3],[1,5],[0,6],[0,4],[1,1],[0,0],[1,7]];
 function startGame(seed,config){
   config=config||{};
   rng=mulberry32(seed);
@@ -621,7 +651,8 @@ function drawHex(cx,cy,size,fill,stroke,lw){
 
 /* ===== 音效（WebAudio 合成） ===== */
 let audioCtx=null,masterGain=null,bgmGain=null,bgmTimer=null,bgmStep=0,lastSfxAt=0,sfxVoices=0;
-let sfxMuted=localStorage.getItem("cangqiong-sfx-muted")==="1";
+const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+let sfxMuted=store.get("cangqiong-sfx-muted")==="1";
 function ensureAudio(){
   if(audioCtx){if(audioCtx.state==="suspended")audioCtx.resume();return;}
   try{
@@ -702,9 +733,11 @@ function startBgm(){
     const scr=document.getElementById("screen");const inBattle=S&&S.phase==="play"&&scr&&scr.style.display!=="block";
     bgmGain.gain.value=inBattle?0.025:0.05;
     const chord=chords[Math.floor(bgmStep/2)%4];
+    const transpose=(typeof G!=="undefined"&&G&&!G.over)?
+      [1,1.06,0.94,1.12,0.89][FIDS.indexOf(FIDS.slice().sort((a,b)=>basesOf(b)-basesOf(a))[0])]:1;
     if(bgmStep%2===0)for(const f of chord){
       const o=audioCtx.createOscillator(),g=audioCtx.createGain();
-      o.type="triangle";o.frequency.value=f;
+      o.type="triangle";o.frequency.value=f*transpose;
       g.gain.setValueAtTime(0.16,audioCtx.currentTime);
       g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+1.9);
       o.connect(g);g.connect(bgmGain);o.start();o.stop(audioCtx.currentTime+2);
@@ -719,7 +752,7 @@ function startBgm(){
   },950);
 }
 function setMuted(m){
-  sfxMuted=m;localStorage.setItem("cangqiong-sfx-muted",m?"1":"0");
+  sfxMuted=m;store.set("cangqiong-sfx-muted",m?"1":"0");
   if(masterGain)masterGain.gain.value=m?0:0.5;
   const b=document.getElementById("btnMute");if(b)b.textContent=m?"音效關":"音效開";
 }
@@ -1098,6 +1131,11 @@ $("btnThreat").onclick=()=>{showThreat=!showThreat;$("btnThreat").classList.togg
 $("btnSpeed").onclick=()=>{aiDelay=aiDelay>300?220:650;$("btnSpeed").classList.toggle("on",aiDelay<=300);};
 $("btnMenu").onclick=()=>showMenu();
 function toggleFullscreen(){
+  const embedded=(()=>{try{return window.self!==window.top;}catch(e){return true;}})();
+  if(embedded&&!document.fullscreenElement){
+    alert("目前在 App 內嵌檢視器中，全螢幕可能黑屏。請下載檔案後用 Chrome 開啟，再點全螢幕；或直接橫放手機遊玩。");
+    return;
+  }
   if(document.fullscreenElement){
     document.exitFullscreen&&document.exitFullscreen();
     if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();
@@ -1105,15 +1143,24 @@ function toggleFullscreen(){
     const el=document.documentElement;
     const req=el.requestFullscreen||el.webkitRequestFullscreen;
     if(req){const r=req.call(el);
-      if(r&&r.then)r.then(()=>{if(screen.orientation&&screen.orientation.lock)
-        screen.orientation.lock("landscape").catch(()=>{});}).catch(()=>{});}
+      if(r&&r.then)r.then(()=>{
+        if(screen.orientation&&screen.orientation.lock)
+          screen.orientation.lock("landscape").catch(()=>{});
+        setTimeout(()=>{ /* 黑屏看門狗：尺寸異常自動退出 */
+          if(document.fullscreenElement&&(innerWidth<50||innerHeight<50))
+            document.exitFullscreen&&document.exitFullscreen();
+          render();
+        },600);
+      }).catch(()=>alert("此瀏覽器不支援全螢幕，請橫放手機遊玩。"));}
+    else alert("此瀏覽器不支援全螢幕，請橫放手機遊玩。");
   }
   setTimeout(render,350);
 }
 $("btnFull").onclick=toggleFullscreen;
 $("btnMute").onclick=()=>{ensureAudio();setMuted(!sfxMuted);if(!sfxMuted)playSfx("select");};
 setMuted(sfxMuted);
-document.addEventListener("fullscreenchange",()=>setTimeout(render,120));
+document.addEventListener("fullscreenchange",()=>{setTimeout(render,120);setTimeout(render,500);});
+document.addEventListener("webkitfullscreenchange",()=>setTimeout(render,200));
 $("btnAuto").onclick=()=>{
   S.auto=!S.auto;
   $("btnAuto").classList.toggle("on",S.auto);
@@ -1123,9 +1170,15 @@ function showOverlay(html){$("overlayCard").innerHTML=html;$("overlay").style.di
 function hideOverlay(){$("overlay").style.display="none";}
 function showResult(){
   if(S.headless)return;
+  if(S.config&&S.config.story!==undefined&&S.winner==="P"){
+    const done=JSON.parse(store.get("cangqiong-story")||"[]");
+    if(!done.includes(S.config.story)){done.push(S.config.story);
+      store.set("cangqiong-story",JSON.stringify(done));}}
   playSfx(S.winner==="P"?"victory":"defeat");
   const win=S.winner==="P";
-  const btn=S.onEnd
+  const btn=(S.config&&S.config.story!==undefined)
+    ?"<button onclick='hideOverlay();showStory()'>返回劇情章節</button>"
+    :S.onEnd
     ?"<button onclick='hideOverlay();finishCampaignBattle()'>返回國戰地圖</button>"
     :"<button onclick='hideOverlay();startGame(Math.floor(Math.random()*1e9),S.config)'>再來一場</button>"+
      "<button onclick='hideOverlay();showMenu()' style='background:#24304d;border-color:#3b4a73'>主選單</button>";
@@ -1142,16 +1195,19 @@ $("btnHelp").onclick=()=>{
    "<button onclick='hideOverlay()'>知道了</button>");
 };
 window.addEventListener("resize",render);
-startGame(Math.floor(Math.random()*1e9));
-showMenu();
+var bf=document.getElementById("bootFallback");if(bf)bf.style.display="none";
+try{showMenu();}catch(e){document.body.insertAdjacentHTML("beforeend",
+  "<div style='padding:20px'>載入錯誤："+e.message+"<br>請下載檔案後用 Chrome 開啟。</div>");}
+try{startGame(Math.floor(Math.random()*1e9));}catch(e){}
+try{showMenu();}catch(e){}
 
 /* ===== 主選單 / 編成選擇 ===== */
 function showScreen(html){$("screenWrap").innerHTML=html;$("screen").style.display="block";}
 function hideScreen(){$("screen").style.display="none";}
 function showMenu(){
-  const hasSave=!!localStorage.getItem("cangqiong-b1-save");
+  const hasSave=!!store.get("cangqiong-b1-save");
   let pendingLabel="";
-  try{const raw=localStorage.getItem("cangqiong-b1-save");
+  try{const raw=store.get("cangqiong-b1-save");
     if(raw&&JSON.parse(raw).pendingBattle)pendingLabel="（攻城進行中，點此恢復戰鬥）";}catch(e){}
   showScreen("<svg id='menuBanner' viewBox='0 0 800 110' preserveAspectRatio='none'>"+
    "<rect width='800' height='110' fill='#16203a'/>"+
@@ -1161,13 +1217,83 @@ function showMenu(){
    "<polygon points='330,32 360,10 392,32 372,26 360,36 348,26' fill='#e8ecf4'/>"+
    "<rect x='388' y='48' width='24' height='62' fill='#8a93a8'/>"+
    "<polygon points='384,48 400,30 416,48' fill='#ffd97a'/>"+
-   "<circle cx='400' cy='66' r='7' fill='#ffd97a'/></svg>"+"<h1>蒼穹疆策</h1><p style='color:#9fb0d0'>誓約諸國・B1 大陸版（5 勢力 30 據點＋12 獸＋進化＋美術音效）</p>"+
+   "<circle cx='400' cy='66' r='7' fill='#ffd97a'/></svg>"+"<h1>蒼穹疆策</h1><p style='color:#9fb0d0'>誓約諸國・B4（可選勢力・24 獸・季節・劇情六章）</p>"+
    "<button class='bigbtn' onclick='showTeamSelect()'>快速戰鬥<small>選指揮官與 3 隻契約獸、兩張地圖、難度三檔</small></button>"+
-   "<button class='bigbtn' onclick='newCampaign()'>國戰戰役（新）<small>5 勢力 30 據點：招募、建設、進化，占領 12 據點或全部主城獲勝</small></button>"+
+   "<button class='bigbtn' onclick=\"newCampaign('easy')\">國戰戰役・簡單<small>5 勢力 30 據點、外交、研究、事件、探索；占領 12 據點或全部主城獲勝</small></button>"+
+   "<button class='bigbtn' onclick=\"newCampaign('normal')\">國戰戰役・普通</button>"+
+   "<button class='bigbtn' onclick=\"newCampaign('hard')\">國戰戰役・困難<small>敵方收入+15%、起始金幣較少</small></button>"+
+   "<button class='bigbtn' onclick=\"newCampaign('normal',1)\">國戰戰役・環形海灣<small>第二張大陸地圖，勢力環海對峙</small></button>"+
+   "<button class='bigbtn' onclick='showFactionSelect()'>國戰戰役・選擇勢力<small>五勢力任選開局</small></button>"+
+   "<button class='bigbtn' onclick='showCommanders()'>指揮官列傳<small>20 名指揮官</small></button>"+
+   "<button class='bigbtn' onclick='showAchievements()'>成就總覽<small>跨戰役累計</small></button>"+
+   "<button class='bigbtn' onclick='exportGameData()'>匯出遊戲資料 JSON<small>獸與指揮官資料（模組化）</small></button>"+
+   "<button class='bigbtn' onclick='showStory()'>劇情模式<small>六章，章節間保留養成等級</small></button>"+
+   "<button class='bigbtn' onclick='showBestiary()'>契約獸圖鑑<small>24 家族</small></button>"+
    (hasSave?"<button class='bigbtn' onclick='loadCampaign()'>繼續戰役"+pendingLabel+"<small>讀取自動存檔</small></button>":"")+
    "<button class='bigbtn' onclick='ensureAudio();setMuted(!sfxMuted);showMenu()'>音效："+(sfxMuted?"關":"開")+"<small>點此切換，設定會記住</small></button>"+
    "<button class='bigbtn' onclick='toggleFullscreen()'>全螢幕遊玩<small>進入全螢幕並嘗試鎖定橫向；iPhone 請用 Safari「加入主畫面」後開啟效果最佳</small></button>"+
    "<button class='bigbtn' onclick='hideScreen()'>回到目前戰鬥</button>");
+}
+const STORY=[
+ {title:"第一章・霜鐵立誓",text:"艾琳：「諸國紛爭已久，霜鐵的旗幟，今日立誓——」先擊退來犯的碧潮斥候隊。",
+  pTeam:[{kind:"commander",tid:"shield"},{kind:"beast",tid:"rock"},{kind:"beast",tid:"flame"},{kind:"beast",tid:"feather"}],
+  eTeam:[{kind:"commander",tid:"scout"},{kind:"beast",tid:"fox"},{kind:"beast",tid:"mist"},{kind:"beast",tid:"leopard"}],map:0},
+ {title:"第二章・河橋之戰",text:"凱恩：「河橋是通往大陸腹地的咽喉，守住它！」焰砂軍團正在橋頭集結。",
+  pTeam:[{kind:"commander",tid:"crossbow"},{kind:"beast",tid:"deer"},{kind:"beast",tid:"frostWolf"},{kind:"beast",tid:"rabbit"}],
+  eTeam:[{kind:"commander",tid:"banner"},{kind:"beast",tid:"emberFox"},{kind:"beast",tid:"hammer"},{kind:"beast",tid:"vineSnake"}],map:1},
+ {title:"第三章・誓約終戰",text:"薇拉：「誓約之旗在此，諸國的命運，由這一戰決定！」雷霆教團主力壓境。",
+  pTeam:[{kind:"commander",tid:"banner"},{kind:"beast",tid:"stormBird"},{kind:"beast",tid:"stoneApe"},{kind:"beast",tid:"tideWhale"}],
+  eTeam:[{kind:"commander",tid:"mage"},{kind:"beast",tid:"spider"},{kind:"beast",tid:"weasel"},{kind:"beast",tid:"fish"}],map:0},
+ {title:"第四章・雪原遺跡",text:"諾亞：「遺跡深處有誓約石碑的碎片，森語的守衛不會輕易放行。」",
+  pTeam:[{kind:"commander",tid:"mage"},{kind:"beast",tid:"frostWolf"},{kind:"beast",tid:"moonOwl"},{kind:"beast",tid:"emberFox"}],
+  eTeam:[{kind:"commander",tid:"priest"},{kind:"beast",tid:"deer"},{kind:"beast",tid:"vineSnake"},{kind:"beast",tid:"rabbit"}],map:2},
+ {title:"第五章・海灣決戰",text:"珊瑚：「碧潮的艦隊已封鎖海灣，突破它，諸國就再無退路。」",
+  pTeam:[{kind:"commander",tid:"scout"},{kind:"beast",tid:"tideWhale"},{kind:"beast",tid:"coralGolem"},{kind:"beast",tid:"leopard"}],
+  eTeam:[{kind:"commander",tid:"mage"},{kind:"beast",tid:"fish"},{kind:"beast",tid:"stormBird"},{kind:"beast",tid:"sandScorpion"}],map:1},
+ {title:"第六章・蒼穹之誓",text:"艾琳：「最後一戰。讓蒼穹見證，誓約諸國的新生！」五勢力聯軍壓境。",
+  pTeam:[{kind:"commander",tid:"shield"},{kind:"beast",tid:"magmaTurtle"},{kind:"beast",tid:"emberHorse"},{kind:"beast",tid:"voltRhino"}],
+  eTeam:[{kind:"commander",tid:"banner"},{kind:"beast",tid:"rock"},{kind:"beast",tid:"flame"},{kind:"beast",tid:"mist"}],map:2}];
+function showStory(){
+  const done=JSON.parse(store.get("cangqiong-story")||"[]");
+  showScreen("<h1>劇情模式</h1>"+STORY.map((c,i)=>
+    "<button class='bigbtn' onclick='startStory("+i+")'>"+c.title+(done.includes(i)?" ✓已完成":"")+
+    "<small>"+c.text+"</small></button>").join("")+
+    "<button class='bigbtn' onclick='showMenu()'>返回</button>");
+}
+function startStory(i){
+  const c=STORY[i];hideScreen();
+  const done=JSON.parse(store.get("cangqiong-story")||"[]");
+  const lv=1+done.length;
+  const pTeam=c.pTeam.map(s=>({...s,lv}));
+  startGame(Math.floor(Math.random()*1e9),{map:c.map,pTeam,eTeam:c.eTeam,
+    onEnd:true,story:i});
+}
+function showCommanders(){
+  applyFactionSwap(currentPlayerFid);
+  showScreen("<h1>指揮官列傳</h1>"+FIDS.map(f=>
+    "<h3>"+FACTIONS[f].name+"</h3>"+CMD_NAMES[f].map((n,i)=>
+      "<p><b>"+n+"</b>（"+COMMANDERS[CMD_ARCH[f][i]].cls+"）被動："+
+      {shield:"相鄰友方防+2",mage:"技能EN-1、開場護盾",scout:"移動+1",
+       crossbow:"射程+1",priest:"治療+20%",banner:"全隊士氣下限50"}[CMD_ARCH[f][i]]+"</p>").join("")
+    ).join("")+"<button class='bigbtn' onclick='showMenu()'>返回</button>");
+}
+function showAchievements(){
+  const all=JSON.parse(store.get("cangqiong-achievements")||"[]");
+  showScreen("<h1>成就總覽</h1>"+
+    (all.length?all.map(a=>"<p>🏆 "+a+"</p>").join(""):"<p>尚未獲得成就，完成一場國戰戰役吧。</p>")+
+    "<button class='bigbtn' onclick='showMenu()'>返回</button>");
+}
+function exportGameData(){
+  prompt("遊戲資料 JSON（可複製保存／模組化調整）：",
+    JSON.stringify({beasts:BEASTS,commanders:COMMANDERS,skills:SKILLS}));
+}
+function showBestiary(){
+  showScreen("<h1>契約獸圖鑑（24 家族）</h1>"+
+    Object.values(BEASTS).map(b=>"<p><b>"+b.name+"</b>（"+b.cls+"・"+b.element+"）HP"+b.st[0]+
+      " 攻"+b.st[1]+" 防"+b.st[2]+" 術"+b.st[3]+" 速"+b.st[5]+" 移"+b.st[6]+
+      (b.moveType==="fly"?"・飛行":b.moveType==="aqua"?"・水棲":"")+
+      "・技能「"+SKILLS[b.skill].name+"」"+SKILLS[b.skill].desc+"・招募"+b.cost+"金</p>").join("")+
+    "<button class='bigbtn' onclick='showMenu()'>返回</button>");
 }
 let teamSel={commander:"shield",beasts:["rock","flame","feather"],map:0,difficulty:"normal"};
 function showTeamSelect(){
@@ -1216,14 +1342,19 @@ const FACTIONS={
  T:{name:"雷霆教團",short:"雷霆"}};
 const FIDS=Object.keys(FACTIONS);
 /* 6x5 網格據點：每勢力主城1＋要塞2＋資源鎮3 */
-const GRID=[
- ["W","W","W","T","T","T"],
- ["W","W","W","T","T","E"],
- ["P","P","F","T","E","E"],
- ["P","P","F","F","E","E"],
- ["P","P","F","F","F","E"]];
-const CAPITALS={P:[0,4],W:[0,0],T:[5,0],E:[5,3],F:[3,4]};
-const FORTS={P:[[1,2],[1,3]],W:[[2,0],[2,1]],T:[[3,1],[3,2]],E:[[4,2],[4,3]],F:[[2,2],[3,3]]};
+const MAP_DEFS=[
+{name:"誓約大陸",grid:[
+ ["W","W","W","T","T","T"],["W","W","W","T","T","E"],["P","P","F","T","E","E"],
+ ["P","P","F","F","E","E"],["P","P","F","F","F","E"]],
+ capitals:{P:[0,4],W:[0,0],T:[5,0],E:[5,3],F:[3,4]},
+ forts:{P:[[1,2],[1,3]],W:[[2,0],[2,1]],T:[[3,1],[3,2]],E:[[4,2],[4,3]],F:[[2,2],[3,3]]}},
+{name:"環形海灣",grid:[
+ ["W","W","T","T","E","E"],["W","F","F","T","T","E"],["P","P","F","T","E","E"],
+ ["P","P","W","W","T","E"],["P","P","F","W","F","F"]],
+ capitals:{P:[0,4],W:[0,0],T:[3,0],E:[5,3],F:[5,4]},
+ forts:{P:[[1,3],[1,2]],W:[[0,1],[3,3]],T:[[4,1],[4,3]],E:[[4,2],[5,2]],F:[[2,1],[4,4]]}}];
+/* 環形海灣各勢力據點數需各 6：下方 buildBaseDefs 以 grid 為準 */
+let GRID=MAP_DEFS[0].grid,CAPITALS=MAP_DEFS[0].capitals,FORTS=MAP_DEFS[0].forts;
 const BASE_NAMES={
  P:{capital:"霜鐵主城",fortress:["北境要塞","南嶺要塞"],resource:["鐵礦鎮","霜麥鎮","寒松鎮"]},
  W:{capital:"森語主城",fortress:["古樹要塞","藤橋要塞"],resource:["藥草鎮","蜂巢鎮","苔原鎮"]},
@@ -1231,15 +1362,19 @@ const BASE_NAMES={
  E:{capital:"碧潮主城",fortress:["潮汐要塞","珊瑚要塞"],resource:["鹽田鎮","漁港鎮","珍珠鎮"]},
  F:{capital:"焰砂主城",fortress:["熔岩要塞","沙丘要塞"],resource:["琉璃鎮","駝隊鎮","綠洲鎮"]}};
 const CMD_NAMES={
- P:["艾琳・霜衛","凱恩・弩手","薇拉・戰旗"],
- W:["希爾・森語","洛恩・斥候","米婭・祭司"],
- T:["雷克斯・術師","索爾・盾衛","伊芙・弩手"],
- E:["娜雅・術師","波頓・祭司","珊瑚・斥候"],
- F:["薩拉・戰旗","哈桑・盾衛","焰姬・術師"]};
-const CMD_ARCH={P:["shield","crossbow","banner"],W:["banner","scout","priest"],
- T:["mage","shield","crossbow"],E:["mage","priest","scout"],F:["banner","shield","mage"]};
-const START_BEASTS=[["rock","flame"],["fox"],["feather"]];
-const P_START_BEASTS=[["rock","flame"],["fox","deer"],["feather","rabbit"]];
+ P:["艾琳・霜衛","凱恩・弩手","薇拉・戰旗","諾亞・術師"],
+ W:["希爾・森語","洛恩・斥候","米婭・祭司","芙蘿・弩手"],
+ T:["雷克斯・術師","索爾・盾衛","伊芙・弩手","宙斯・戰旗"],
+ E:["娜雅・術師","波頓・祭司","珊瑚・斥候","潮汐・盾衛"],
+ F:["薩拉・戰旗","哈桑・盾衛","焰姬・術師","阿米爾・斥候"]};
+const CMD_ARCH={P:["shield","crossbow","banner","mage"],W:["banner","scout","priest","crossbow"],
+ T:["mage","shield","crossbow","banner"],E:["mage","priest","scout","shield"],F:["banner","shield","mage","scout"]};
+const START_BEASTS=[["rock","flame"],["fox"],["feather"],["mist"]];
+const P_START_BEASTS=[["rock","flame"],["fox","deer"],["feather","rabbit"],["spider","weasel"]];
+const RESEARCH={mil:{name:"軍事",desc:"軍團戰力+8%/級"},
+ eco:{name:"經濟",desc:"金幣收入+10%/級"},
+ pact:{name:"契約",desc:"招募折扣5金/級、休整折扣5金/級"}};
+const RESEARCH_COST=[80,120,180];
 function buildBaseDefs(){
   const counters={},defs=[];
   for(let r=0;r<5;r++)for(let c=0;c<6;c++){
@@ -1266,32 +1401,180 @@ const BUILDINGS={wall:{name:"城牆",cost:100,desc:"守軍護盾+12"},
  market:{name:"市場",cost:100,desc:"金幣收入+6"},
  stable:{name:"獸欄",cost:100,desc:"招募折扣15金"}};
 let G=null,selBase=null,selArmy=null,aiQueue=null,pendingBattle=null;
+let currentPlayerFid="P";
+function applyFactionSwap(fid){
+  fid=fid||"P";
+  if(currentPlayerFid===fid)return;
+  const swap=(obj,a,b)=>{const t=obj[a];obj[a]=obj[b];obj[b]=t;};
+  /* 先換回原狀，再換入新勢力（內部玩家永遠是 P） */
+  if(currentPlayerFid!=="P"){
+    swap(FACTIONS,"P",currentPlayerFid);swap(BASE_NAMES,"P",currentPlayerFid);
+    swap(CMD_NAMES,"P",currentPlayerFid);swap(CMD_ARCH,"P",currentPlayerFid);
+    currentPlayerFid="P";
+  }
+  if(fid!=="P"){
+    swap(FACTIONS,"P",fid);swap(BASE_NAMES,"P",fid);
+    swap(CMD_NAMES,"P",fid);swap(CMD_ARCH,"P",fid);
+    currentPlayerFid=fid;
+  }
+}
+function showFactionSelect(){
+  applyFactionSwap("P");
+  showScreen("<h1>選擇勢力</h1>"+FIDS.map(f=>
+    "<button class='bigbtn' onclick=\"newCampaign('normal',0,'"+f+"')\">"+FACTIONS[f].name+
+    "<small>指揮官："+CMD_NAMES[f].join("、")+"</small></button>").join("")+
+    "<button class='bigbtn' onclick='showMenu()'>返回</button>");
+}
 function mkArmy(id,side,cmdTid,cmdName,base,beastTids){
   return{id,side,cmdTid,cmdName,base,cmdHp:COMMANDERS[cmdTid].st[0],cmdXp:0,
-    beasts:beastTids.map(t=>({tid:t,hp:BEASTS[t].st[0],xp:0,evo:null})),
-    moved:false,wounded:0};}
+    beasts:beastTids.map(t=>({tid:t,hp:BEASTS[t].st[0],xp:0,evo:null,evo2:false})),
+    moved:false,wounded:0,equip:null,auto:false};}
 function capitalOf(side){return G.bases.find(b=>b.type==="capital"&&
   b.name===BASE_NAMES[side].capital);}
-function newCampaign(){
+function newCampaign(difficulty,mapId,playerFid){
+  applyFactionSwap(playerFid||"P");
+  const md=MAP_DEFS[mapId||0];
+  const pf=playerFid||"P";
+  const swapId=x=>x==="P"?pf:(x===pf?"P":x);
+  GRID=md.grid.map(row=>row.map(swapId));
+  CAPITALS={};FORTS={};
+  for(const f of FIDS){CAPITALS[swapId(f)]=md.capitals[f];FORTS[swapId(f)]=md.forts[f];}
   const bases=buildBaseDefs();
   const armies=[];
   for(const fid of FIDS){
     const own=bases.filter(b=>b.owner===fid);
     const spots=[own.find(b=>b.type==="capital"),
-      ...own.filter(b=>b.type==="fortress")];
-    for(let i=0;i<3;i++)
+      ...own.filter(b=>b.type==="fortress"),
+      own.find(b=>b.type==="resource")];
+    for(let i=0;i<4;i++)
       armies.push(mkArmy(fid.toLowerCase()+(i+1),fid,CMD_ARCH[fid][i],
         CMD_NAMES[fid][i],spots[i].id,fid==="P"?P_START_BEASTS[i]:START_BEASTS[i]));
   }
-  G={turn:1,version:"B1",
-    gold:{P:320,E:150,F:150,W:150,T:150},
+  G={turn:1,version:"B4",difficulty:difficulty||"normal",mapId:mapId||0,playerFid:playerFid||"P",inventory:[],reputationUntil:0,lastReport:[],
+    diplomacy:{},research:{},explored:{},
+    gold:{P:difficulty==="hard"?260:320,E:150,F:150,W:150,T:150},
     grain:{P:90,E:90,F:90,W:90,T:90},
     bases,armies,
-    log:["戰役開始：占領 12 座據點或全部主城獲勝；霜鐵主城失守則敗北。"],
+    log:["【"+md.name+"】"+FACTIONS.P.name+"立誓：占領 12 座據點或全部主城，統一誓約諸國；主城失守則敗北。"],
     over:false,winner:null};
-  selBase=capitalOf("P").id;selArmy="p1";
+  selBase=capitalOf("P").id;selArmy="p1";stratZoom=1;
   saveCampaign();renderStrategic();
 }
+function normalizeG(){
+  if(!G)return;
+  G.diplomacy=G.diplomacy||{};G.research=G.research||{};G.explored=G.explored||{};
+  G.inventory=G.inventory||[];G.reputationUntil=G.reputationUntil||0;G.lastReport=G.lastReport||[];
+  G.difficulty=G.difficulty||"normal";
+  for(const a of G.armies){a.equip=a.equip||null;
+    for(const b of a.beasts)b.evo2=!!b.evo2;}
+}
+function dipKey(a,b){return[a,b].sort().join("_");}
+function dipState(a,b){const d=G.diplomacy[dipKey(a,b)];
+  return d&&d.until>=G.turn?d.kind:null;}
+function researchLv(side,k){return(G.research[side]&&G.research[side][k])||0;}
+function doResearch(side,k){
+  const lv=researchLv(side,k);
+  if(lv>=3||G.gold[side]<RESEARCH_COST[lv])return false;
+  G.gold[side]-=RESEARCH_COST[lv];
+  G.research[side]=G.research[side]||{};G.research[side][k]=lv+1;
+  glog(FACTIONS[side].name+" 完成研究「"+RESEARCH[k].name+"」Lv"+(lv+1));
+  playSfx("build");saveCampaign();return true;
+}
+function proposeDiplomacy(fid,kind){
+  const cost=kind==="alliance"?80:40;
+  if(G.gold.P<cost)return;
+  const cur=dipState("P",fid);
+  if(kind==="alliance"&&cur!=="truce"){alert("需先與對方停戰，才能結盟");return;}
+  G.gold.P-=cost;
+  const accept=Math.random()<(G.turn<=G.reputationUntil?0.1:0.45)+(basesOf(fid)<=basesOf("P")?0.25:0)+(kind==="alliance"?0.15:0);
+  if(accept){
+    G.diplomacy[dipKey("P",fid)]={kind,until:G.turn+(kind==="alliance"?8:5)};
+    glog("外交："+FACTIONS.P.name+"與"+FACTIONS[fid].name+(kind==="alliance"?"結盟 8 旬":"停戰 5 旬"));
+    playSfx("capture");
+  }else glog("外交："+FACTIONS[fid].name+"拒絕了"+(kind==="alliance"?"結盟":"停戰")+"提議");
+  saveCampaign();renderStrategic();
+}
+function demandTribute(fid){
+  if(basesOf("P")<basesOf(fid)){alert("我方據點不占優，對方不會屈服");return;}
+  if(Math.random()<0.55){const g=Math.min(G.gold[fid],60);
+    G.gold[fid]-=g;G.gold.P+=g;
+    glog("外交："+FACTIONS[fid].name+"獻上貢金 "+g);}
+  else glog("外交："+FACTIONS[fid].name+"拒絕納貢，關係緊張");
+  saveCampaign();renderStrategic();
+}
+function breakDiplomacy(fid){
+  delete G.diplomacy[dipKey("P",fid)];
+  G.reputationUntil=G.turn+3;
+  glog("外交："+FACTIONS.P.name+"毀約！與"+FACTIONS[fid].name+"恢復敵對，3 旬內各勢力不信任我方");
+  saveCampaign();renderStrategic();
+}
+function jointWar(fid){
+  const allies=FIDS.filter(f=>f!=="P"&&dipState("P",f)==="alliance");
+  if(!allies.length){alert("需先有結盟勢力，才能共同宣戰");return;}
+  for(const a of allies)delete G.diplomacy[dipKey(a,fid)];
+  delete G.diplomacy[dipKey("P",fid)];
+  glog("外交："+FACTIONS.P.name+"與盟友共同向"+FACTIONS[fid].name+"宣戰！");
+  playSfx("warn");saveCampaign();renderStrategic();
+}
+function equipFromInventory(armyId,idx){
+  const army=armyById(armyId);if(!army||!G.inventory[idx])return;
+  if(army.equip)G.inventory.push(army.equip);
+  army.equip=G.inventory.splice(idx,1)[0];
+  glog(army.cmdName+" 裝備「"+army.equip.name+"」");
+  saveCampaign();renderStrategic();
+}
+function campaignScore(){
+  const evos=G.armies.filter(a=>a.side==="P")
+    .reduce((s,a)=>s+a.beasts.filter(b=>b.evo).length+a.beasts.filter(b=>b.evo2).length*2,0);
+  const score=basesOf("P")*100+Math.max(0,40-G.turn)*10+evos*30+
+    Object.values(G.research.P||{}).reduce((s,v)=>s+v,0)*40;
+  const ach=[];
+  if(G.winner==="P")ach.push("統一誓約諸國");
+  if(basesOf("P")>=12)ach.push("霸主之路");
+  if(G.turn<=15&&G.winner==="P")ach.push("速戰速決");
+  if(evos>=4)ach.push("契約大師");
+  if(Object.values(G.research.P||{}).reduce((s,v)=>s+v,0)>=6)ach.push("學識淵博");
+  return{score,ach};
+}
+function exploreBase(baseId){
+  const b=baseById(baseId);
+  if(!b||b.owner!=="P"||G.explored[baseId])return;
+  G.explored[baseId]=true;
+  const army=armiesAt(baseId,"P")[0];
+  const r=Math.random();
+  if(r<0.4){const g=50+Math.floor(Math.random()*60);G.gold.P+=g;
+    glog("探索"+b.name+"：發現寶藏，金幣+"+g);}
+  else if(r<0.7&&army){
+    const eq=[{name:"誓約之刃",atk:4,def:0},{name:"霜鐵重甲",atk:0,def:4},
+      {name:"雷霆長弓",atk:3,def:1},{name:"森語斗篷",atk:1,def:3}][Math.floor(Math.random()*4)];
+    if(army.equip){G.inventory.push(eq);
+      glog("探索"+b.name+"：獲得裝備「"+eq.name+"」，已放入裝備庫");}
+    else{army.equip=eq;
+      glog("探索"+b.name+"："+army.cmdName+"獲得裝備「"+eq.name+"」");}}
+  else if(army&&army.beasts.length<3){
+    const tids=Object.keys(BEASTS);const t=tids[Math.floor(Math.random()*tids.length)];
+    army.beasts.push({tid:t,hp:BEASTS[t].st[0],xp:0,evo:null,evo2:false});
+    glog("探索"+b.name+"：契約獸卵孵化，"+BEASTS[t].name+"加入"+army.cmdName+"部隊");}
+  else{G.grain.P+=40;glog("探索"+b.name+"：發現糧倉，糧秣+40");}
+  playSfx("recruit");saveCampaign();renderStrategic();
+}
+function rollEvent(){
+  for(const side of FIDS){
+    if(Math.random()>0.4)continue;
+    const r=Math.random(),nm=FACTIONS[side].short;
+    if(r<0.25){G.grain[side]+=35;glog("事件【豐收】"+nm+"糧秣+35");}
+    else if(r<0.5){G.gold[side]+=60;glog("事件【商隊來訪】"+nm+"金幣+60");}
+    else if(r<0.7){const pool=G.armies.filter(x=>x.side===side);
+      const a=pool[Math.floor(Math.random()*pool.length)];
+      if(a){a.cmdHp=Math.max(1,Math.round(a.cmdHp*0.85));
+        glog("事件【獸潮】"+a.cmdName+"部隊受損");}}
+    else if(r<0.85){G.gold[side]+=40;G.grain[side]+=20;
+      glog("事件【遺跡出土】"+nm+"金幣+40、糧秣+20");}
+    else{for(const a of G.armies)if(a.side===side)a.cmdXp=(a.cmdXp||0)+15;
+      glog("事件【誓約祭典】"+nm+"指揮官經驗+15");}
+  }
+}
+let stratZoom=1;
 function baseById(id){return G.bases.find(b=>b.id===id);}
 function armyById(id){return G.armies.find(a=>a.id===id);}
 function armiesAt(baseId,side){return G.armies.filter(a=>a.base===baseId&&(!side||a.side===side));}
@@ -1302,21 +1585,30 @@ function adjacentBases(id){
 }
 function armyPower(a){
   let p=a.cmdHp+COMMANDERS[a.cmdTid].st[1]*2;
-  for(const b of a.beasts)p+=b.hp+BEASTS[b.tid].st[1]*2;
+  for(const b of a.beasts)p+=b.hp+BEASTS[b.tid].st[1]*2+(b.evo2?25:0);
+  if(a.equip)p+=(a.equip.atk+a.equip.def)*6;
+  p*=1+0.08*researchLv(a.side,"mil");
   return p;
 }
 function glog(msg){G.log.push(msg);if(G.log.length>160)G.log.shift();}
 function saveCampaign(){
-  try{localStorage.setItem("cangqiong-b1-save",JSON.stringify(G));}catch(e){}
+  store.set("cangqiong-b1-save",JSON.stringify(G));
 }
 function loadCampaign(){
-  try{const raw=localStorage.getItem("cangqiong-b1-save");
-    if(raw){G=JSON.parse(raw);selBase=capitalOf("P").id;selArmy=null;
+  try{const raw=store.get("cangqiong-b1-save");
+    if(raw){G=JSON.parse(raw);applyFactionSwap(G.playerFid||"P");normalizeG();selBase=capitalOf("P").id;selArmy=null;
       aiQueue=G.aiQueue||null;
       if(G.pendingBattle&&!G.over){resumePendingBattle();return;}
       if(aiQueue&&aiQueue.length&&!G.over){renderStrategic();setTimeout(aiTurnStep,400);return;}
       renderStrategic();return;}}catch(e){}
   newCampaign();
+}
+function saveSlot(n){store.set("cangqiong-b2-slot"+n,JSON.stringify(G));alert("已存入欄位 "+n);}
+function loadSlot(n){
+  const raw=store.get("cangqiong-b2-slot"+n);
+  if(!raw){alert("欄位 "+n+" 是空的");return;}
+  G=JSON.parse(raw);applyFactionSwap(G.playerFid||"P");normalizeG();selBase=capitalOf("P").id;selArmy=null;
+  saveCampaign();renderStrategic();
 }
 function exportSave(){
   const code=btoa(unescape(encodeURIComponent(JSON.stringify(G))));
@@ -1326,8 +1618,8 @@ function importSave(){
   const code=prompt("貼上存檔碼：");
   if(!code)return;
   try{const data=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
-    if(data.version!=="B1"){alert("此存檔碼為舊版（A 系列），與 B1 大陸版不相容");return;}
-    G=data;saveCampaign();renderStrategic();}
+    if(["B1","B2","B3","B4"].indexOf(data.version)<0){alert("此存檔碼為舊版（A 系列），與大陸版不相容");return;}
+    G=data;applyFactionSwap(G.playerFid||"P");normalizeG();saveCampaign();renderStrategic();}
   catch(e){alert("存檔碼無效");}
 }
 function basesOf(side){return G.bases.filter(b=>b.owner===side).length;}
@@ -1341,8 +1633,16 @@ function factionIncome(side){
   }
   /* 抗雪球：落後勢力收入加成 */
   if(basesOf(side)<=4){gold=Math.round(gold*1.2);grain=Math.round(grain*1.2);}
+  gold=Math.round(gold*(1+0.1*researchLv(side,"eco")));
+  const season=(G.turn-1)%4;
+  if(season===0)grain=Math.round(grain*1.2);
+  if(season===1)gold=Math.round(gold*1.1);
+  if(season===2)grain=Math.round(grain*1.3);
+  if(side!=="P"&&G.difficulty==="hard")gold=Math.round(gold*1.15);
+  if(side!=="P"&&G.difficulty==="easy")gold=Math.round(gold*0.85);
   let upkeep=0;
   for(const a of G.armies)if(a.side===side)upkeep+=2+a.beasts.length*4;
+  if((G.turn-1)%4===3)upkeep=Math.round(upkeep*1.5);
   G.gold[side]+=gold;G.grain[side]+=grain-upkeep;
   if(G.grain[side]<0){
     G.grain[side]=0;
@@ -1367,16 +1667,21 @@ function checkCampaignEnd(){
   }
   if(G.over){
     const best=FIDS.slice().sort((a,b)=>basesOf(b)-basesOf(a))[0];
-    glog("戰役結束："+(G.winner==="P"?"霜鐵同盟統一誓約諸國！":
-      "霜鐵同盟敗北，"+FACTIONS[best].name+"勢力最盛（"+basesOf(best)+" 據點）。"));
+    const cs=campaignScore();
+    const allAch=JSON.parse(store.get("cangqiong-achievements")||"[]");
+    for(const a of cs.ach)if(!allAch.includes(a))allAch.push(a);
+    store.set("cangqiong-achievements",JSON.stringify(allAch));
+    glog("戰役結束："+(G.winner==="P"?"霜鐵同盟統一誓約諸國，誓約之旗遍插大陸！":
+      FACTIONS.P.name+"敗北，"+FACTIONS[best].name+"勢力最盛（"+basesOf(best)+" 據點）。")+
+      " 結算評分 "+cs.score+(cs.ach.length?"・成就："+cs.ach.join("、"):""));
     playSfx(G.winner==="P"?"victory":"defeat");
   }
   return G.over;
 }
 function lvOf(xp){return Math.min(10,1+Math.floor((xp||0)/35));}
 function armyToTeam(army){
-  return[{kind:"commander",tid:army.cmdTid,hp:army.cmdHp,lv:lvOf(army.cmdXp),ref:{armyId:army.id,slot:"cmd"}},
-    ...army.beasts.map((b,i)=>({kind:"beast",tid:b.tid,hp:b.hp,lv:lvOf(b.xp),evo:b.evo,ref:{armyId:army.id,slot:i}}))];
+  return[{kind:"commander",tid:army.cmdTid,hp:army.cmdHp,lv:lvOf(army.cmdXp),equip:army.equip,ref:{armyId:army.id,slot:"cmd"}},
+    ...army.beasts.map((b,i)=>({kind:"beast",tid:b.tid,hp:b.hp,lv:lvOf(b.xp),evo:b.evo,evo2:b.evo2,ref:{armyId:army.id,slot:i}}))];
 }
 function writeBackArmy(army,battleSide){
   for(const u of S.units){
@@ -1423,11 +1728,16 @@ function gainXp(army,won){
   const gain=won?45:22;
   army.cmdXp=(army.cmdXp||0)+gain;
   for(const b of army.beasts)b.xp=(b.xp||0)+gain;
-  if(army.side!=="P")for(const b of army.beasts)
+  if(army.side!=="P")for(const b of army.beasts){
     if(lvOf(b.xp)>=6&&!b.evo&&G.gold[army.side]>=50){
       G.gold[army.side]-=50;b.evo=Math.random()<0.5?"A":"C";}
+    if(lvOf(b.xp)>=9&&b.evo&&!b.evo2&&G.gold[army.side]>=80){
+      G.gold[army.side]-=80;b.evo2=true;}}
 }
 function attackBase(attArmy,targetBase,auto){
+  if(dipState(attArmy.side,targetBase.owner)){
+    if(attArmy.side==="P"){alert("與"+FACTIONS[targetBase.owner].name+"停戰／結盟中，不能進攻");}
+    attArmy.moved=true;if(!auto)renderStrategic();return "blocked";}
   const defenders=armiesAt(targetBase.id).filter(a=>a.side!==attArmy.side);
   const defArmy=defenders.sort((a,b)=>armyPower(b)-armyPower(a))[0]||null;
   const origin=attArmy.base;
@@ -1460,7 +1770,7 @@ function attackBase(attArmy,targetBase,auto){
     return "battled";
   }
   hideScreen();
-  startGame(Math.floor(Math.random()*1e9),{map,
+  startGame(Math.floor(Math.random()*1e9),{map,difficulty:G.difficulty,
     pTeam:armyToTeam(pArmy),eTeam:armyToTeam(eArmy),onEnd:true,
     defSide:defArmy.side==="P"?"P":"E",defShield});
   return "battled";
@@ -1513,15 +1823,22 @@ function evolveBeast(armyId,idx,branch){
   glog(BEASTS[army.beasts[idx].tid].name+" 進化為"+(branch==="A"?"守護型":"攻勢型"));
   saveCampaign();renderStrategic();
 }
+function evolveBeast2(armyId,idx){
+  const army=armyById(armyId);if(!army||!army.beasts[idx]||G.gold[army.side]<80)return;
+  G.gold[army.side]-=80;army.beasts[idx].evo2=true;playSfx("evolve");
+  glog(BEASTS[army.beasts[idx].tid].name+" 二次進化！");
+  saveCampaign();renderStrategic();
+}
 function recruitCost(army,tid){
   const base=baseById(army.base);
-  return BEASTS[tid].cost-(base&&base.building==="stable"?15:0);
+  return Math.max(10,BEASTS[tid].cost-(base&&base.building==="stable"?15:0)-5*researchLv(army.side,"pact"));
 }
+function beastCap(side){return researchLv(side,"pact")>=2?4:3;}
 function recruit(army,tid){
   const cost=recruitCost(army,tid);
-  if(G.gold[army.side]<cost||army.beasts.length>=3)return false;
+  if(G.gold[army.side]<cost||army.beasts.length>=beastCap(army.side))return false;
   G.gold[army.side]-=cost;
-  army.beasts.push({tid,hp:BEASTS[tid].st[0],xp:0,evo:null});playSfx("recruit");
+  army.beasts.push({tid,hp:BEASTS[tid].st[0],xp:0,evo:null,evo2:false});playSfx("recruit");
   glog(army.cmdName+" 部隊招募"+BEASTS[tid].name);
   saveCampaign();
   return true;
@@ -1538,9 +1855,10 @@ function buildAt(baseId,kind){
 function armyFullHp(army){
   return army.cmdHp>=COMMANDERS[army.cmdTid].st[0]&&
     army.beasts.every(b=>b.hp>=BEASTS[b.tid].st[0]);}
+function healCost(army){return Math.max(10,30-5*researchLv(army.side,"pact"));}
 function healArmy(army){
-  if(G.gold[army.side]<30||armyFullHp(army))return false;
-  G.gold[army.side]-=30;
+  if(G.gold[army.side]<healCost(army)||armyFullHp(army))return false;
+  G.gold[army.side]-=healCost(army);
   army.cmdHp=Math.min(COMMANDERS[army.cmdTid].st[0],Math.round(army.cmdHp+COMMANDERS[army.cmdTid].st[0]*0.5));
   for(const b of army.beasts)b.hp=Math.min(BEASTS[b.tid].st[0],Math.round(b.hp+BEASTS[b.tid].st[0]*0.5));
   glog(army.cmdName+" 部隊休整回復");
@@ -1558,15 +1876,47 @@ function aiFactionPrep(side,autoManage){
   for(const a of G.armies)if(a.side===side){
     const hurt=a.cmdHp<COMMANDERS[a.cmdTid].st[0]*0.55;
     if(hurt&&G.gold[side]>=50)healArmy(a);
-    if(a.beasts.length<3&&G.gold[side]>=55){
+    if(a.beasts.length<beastCap(side)&&G.gold[side]>=55){
       const haveCls=new Set(a.beasts.map(b=>BEASTS[b.tid].cls));
       const cands=Object.keys(BEASTS).filter(t=>G.gold[side]>=recruitCost(a,t))
         .sort((x,y)=>(haveCls.has(BEASTS[x].cls)?1:0)-(haveCls.has(BEASTS[y].cls)?1:0));
       if(cands.length)recruit(a,cands[0]);
     }
   }
+  /* AI 研究 */
+  if(G.gold[side]>=220){
+    const ks=Object.keys(RESEARCH).filter(k=>researchLv(side,k)<3);
+    if(ks.length){
+      const leader=FIDS.slice().sort((a,b)=>basesOf(b)-basesOf(a))[0];
+      const pick=basesOf(side)<=4&&ks.includes("eco")?"eco":
+        (leader!==side&&basesOf(leader)>=9&&ks.includes("mil"))?"mil":ks[0];
+      doResearch(side,pick);}
+  }
+  /* 抗雪球：弱者彼此停戰、共同對抗領先者 */
+  const leader2=FIDS.slice().sort((a,b)=>basesOf(b)-basesOf(a))[0];
+  if(side!=="P"&&leader2!==side&&basesOf(leader2)>=9&&Math.random()<0.35){
+    const others=FIDS.filter(f=>f!==side&&f!==leader2&&!dipState(side,f));
+    if(others.length){const o=others[0];
+      G.diplomacy[dipKey(side,o)]={kind:"truce",until:G.turn+4};
+      glog("外交："+FACTIONS[side].name+"與"+FACTIONS[o].name+"停戰，共同對抗"+FACTIONS[leader2].name);}}
+  /* AI 索貢與毀約 */
+  if(side!=="P"&&Math.random()<0.08){
+    const weaker=FIDS.filter(f=>f!==side&&basesOf(f)<basesOf(side));
+    if(weaker.length){const w=weaker[0];const g=Math.min(G.gold[w],40);
+      G.gold[w]-=g;G.gold[side]+=g;
+      glog("外交："+FACTIONS[w].name+"向"+FACTIONS[side].name+"納貢 "+g);}}
+  if(side!=="P"&&Math.random()<0.04){
+    const keys=Object.keys(G.diplomacy).filter(k=>k.split("_").includes(side));
+    if(keys.length){const k=keys[0];delete G.diplomacy[k];
+      glog("外交："+FACTIONS[side].name+"撕毀了停戰協定！");}}
+  /* AI 外交：偶爾與鄰國停戰 */
+  if(side!=="P"&&Math.random()<0.12){
+    const others=FIDS.filter(f=>f!==side&&!dipState(side,f));
+    if(others.length){const o=others[Math.floor(Math.random()*others.length)];
+      G.diplomacy[dipKey(side,o)]={kind:"truce",until:G.turn+4};
+      glog("外交："+FACTIONS[side].name+"與"+FACTIONS[o].name+"停戰 4 旬");}}
   /* AI 建設 */
-  if(G.gold[side]>=240){
+  if(G.gold[side]>=200){
     const spot=G.bases.find(b=>b.owner===side&&!b.building);
     if(spot){
       const kind=spot.type==="capital"?"wall":(Math.random()<0.5?"market":"stable");
@@ -1582,20 +1932,28 @@ function aiArmyAct(army,auto){
     army.moved=true;return;}
   const adj=adjacentBases(army.base);
   /* 進攻相鄰敵據點：優先弱小勢力與資源鎮 */
-  const targets=adj.map(baseById).filter(b=>b.owner!==army.side)
-    .sort((x,y)=>(x.type==="resource"?0:1)-(y.type==="resource"?0:1));
+  const targets=adj.map(baseById).filter(b=>b.owner!==army.side&&!dipState(army.side,b.owner))
+    .sort((x,y)=>{
+      const leader=FIDS.slice().sort((a,b)=>basesOf(b)-basesOf(a))[0];
+      const lx=x.owner===leader&&basesOf(leader)>=9?0:1;
+      const ly=y.owner===leader&&basesOf(leader)>=9?0:1;
+      return lx-ly||(x.type==="resource"?0:1)-(y.type==="resource"?0:1);});
   for(const b of targets){
     const defenders=armiesAt(b.id).filter(a=>a.side!==army.side);
     const defPower=defenders.length?Math.max(...defenders.map(armyPower)):0;
     const garrison=b.type==="capital"?240:(b.type==="fortress"?120:70);
     if(b.type==="capital"&&G.turn<=(b.owner==="P"?8:3))continue;
-    if(armyPower(army)>=(defPower+garrison)*1.0){
+    const support=G.armies.filter(a=>a.side===army.side&&a.id!==army.id&&
+      adjacentBases(a.base).includes(b.id)).length;
+    const thresh=(G.difficulty==="easy"&&army.side!=="P")?1.15:(army.auto&&army.side==="P"?1.2:0.92);
+    if(armyPower(army)*(1+0.12*support)>=(defPower+garrison)*thresh){
       attackBase(army,b,auto);return;
     }
   }
   /* 向最近敵據點方向移動 */
   const cur=baseById(army.base);
-  const enemyBases=G.bases.filter(b=>b.owner!==army.side);
+  const enemyBases=G.bases.filter(b=>b.owner!==army.side&&!dipState(army.side,b.owner));
+  if(!enemyBases.length){army.moved=true;return;}
   const distToEnemy=b=>Math.min(...enemyBases.map(e=>Math.hypot(b.x-e.x,b.y-e.y)));
   let best=null,bestD=distToEnemy(cur);
   for(const bid of adj){
@@ -1612,6 +1970,9 @@ function aiArmyAct(army,auto){
 function endPlayerTurn(){
   if(G.over)return;
   playSfx("endTurn");
+  G.lastReport=G.log.slice(-6);
+  for(const a of G.armies)if(a.side==="P"&&a.auto&&!a.moved&&!G.over)aiArmyAct(a,true);
+  if(G.over){saveCampaign();renderStrategic();return;}
   aiQueue=[];
   for(const fid of FIDS)if(fid!=="P"){
     aiQueue.push({prep:fid});
@@ -1641,6 +2002,7 @@ function startPlayerTurn(){
   if(checkCampaignEnd()){saveCampaign();renderStrategic();return;}
   G.turn++;
   aiFactionPrep("P");
+  rollEvent();
   checkCampaignEnd();saveCampaign();renderStrategic();
 }
 function renderStrategic(){
@@ -1667,6 +2029,11 @@ function renderStrategic(){
     }
     const army=armyById(selArmy);
     if(army&&army.side==="P"&&army.base===b.id&&!G.over){
+      panel+="<button class='"+(army.auto?"primary":"")+"' onclick=\"armyById(selArmy).auto=!armyById(selArmy).auto;saveCampaign();renderStrategic()\">自動行動："+(army.auto?"開（結束本旬時自動行軍攻城）":"關")+"</button>"+
+        (army.equip?" 裝備："+army.equip.name:"")+"<br>";
+      if(G.inventory.length)
+        panel+="裝備庫："+G.inventory.map((eq,i)=>
+          "<button onclick=\"equipFromInventory(selArmy,"+i+")\">"+eq.name+"</button>").join("")+"<br>";
       if(!army.moved){
         panel+="移動／進攻："+adjacentBases(b.id).map(id=>{
           const t=baseById(id);
@@ -1674,16 +2041,21 @@ function renderStrategic(){
             (t.owner==="P"?"→ ":"⚔ ")+t.name+"</button>";}).join("")+"<br>";
       }
       army.beasts.forEach((bt,i)=>{
+        if(lvOf(bt.xp)>=9&&bt.evo&&!bt.evo2)
+          panel+="<br>"+BEASTS[bt.tid].name+" 可二次進化（80金）："+
+            "<button class='primary' onclick=\"evolveBeast2(selArmy,"+i+")\">二次進化（守護 HP+20 防+4／攻勢 攻術+5 速+2）</button>";
         if(lvOf(bt.xp)>=6&&!bt.evo)
           panel+="<br>"+BEASTS[bt.tid].name+" 可進化（50金）："+
             "<button class='primary' onclick=\"evolveBeast(selArmy,"+i+",'A')\">A 守護型（HP+15 防+5）</button>"+
             "<button class='primary' onclick=\"evolveBeast(selArmy,"+i+",'C')\">C 攻勢型（攻/術+4 速+2）</button>";
       });
       if(b.owner==="P"){
-        panel+="招募（上限3獸，可重複同種）"+(army.beasts.length>=3?"<b>—已滿編</b>":"")+"："+Object.keys(BEASTS).map(t=>
-          "<button "+(G.gold.P<recruitCost(army,t)||army.beasts.length>=3?"disabled":"")+
+        panel+="招募（上限"+beastCap("P")+"獸，契約研究Lv2可帶4獸）"+(army.beasts.length>=beastCap("P")?"<b>—已滿編</b>":"")+"："+Object.keys(BEASTS).map(t=>
+          "<button "+(G.gold.P<recruitCost(army,t)||army.beasts.length>=beastCap("P")?"disabled":"")+
           " onclick=\"recruit(armyById(selArmy),'"+t+"');renderStrategic()\">"+BEASTS[t].name+" "+recruitCost(army,t)+"金</button>").join("")+"<br>";
-        panel+="<button "+(G.gold.P<30||armyFullHp(army)?"disabled":"")+" onclick=\"healArmy(armyById(selArmy));renderStrategic()\">休整回復 30金"+(armyFullHp(army)?"（已滿血）":"")+"</button>";
+        panel+="<button "+(G.gold.P<healCost(army)||armyFullHp(army)?"disabled":"")+" onclick=\"healArmy(armyById(selArmy));renderStrategic()\">休整回復 "+healCost(army)+"金"+(armyFullHp(army)?"（已滿血）":"")+"</button>";
+        if(!G.explored[b.id])
+          panel+="<button onclick=\"exploreBase('"+b.id+"')\">探索據點（寶藏／裝備／獸卵）</button>";
       }
     }
     if(b.owner==="P"&&!b.building&&!G.over){
@@ -1692,28 +2064,55 @@ function renderStrategic(){
         " onclick=\"buildAt('"+b.id+"','"+k+"')\">"+BUILDINGS[k].name+" "+BUILDINGS[k].cost+"金（"+BUILDINGS[k].desc+"）</button>").join("");
     }
   }
+  if(!G.over){
+    panel+="<hr>外交："+FIDS.filter(f=>f!=="P").map(f=>{
+      const st=dipState("P",f);
+      return FACTIONS[f].short+(st?"（"+(st==="alliance"?"結盟":"停戰")+"至第"+G.diplomacy[dipKey("P",f)].until+"旬）":"")+
+        " <button "+(G.gold.P<40||st?"disabled":"")+" onclick=\"proposeDiplomacy('"+f+"','truce')\">停戰40金</button>"+
+        " <button "+(G.gold.P<80||st!=="truce"?"disabled":"")+" onclick=\"proposeDiplomacy('"+f+"','alliance')\">結盟80金</button>"+
+        " <button onclick=\"demandTribute('"+f+"')\">索貢</button>"+
+        " <button onclick=\"jointWar('"+f+"')\">共同宣戰</button>"+
+        (st?" <button onclick=\"breakDiplomacy('"+f+"')\">毀約</button>":"");
+    }).join("<br>")+"<br>";
+    panel+="研究："+Object.keys(RESEARCH).map(k=>{
+      const lv=researchLv("P",k);
+      return RESEARCH[k].name+" Lv"+lv+" <button "+(lv>=3||G.gold.P<RESEARCH_COST[lv]?"disabled":"")+
+        " onclick=\"doResearch('P','"+k+"');renderStrategic()\">"+(lv>=3?"已滿":RESEARCH_COST[lv]+"金")+"</button><small>"+RESEARCH[k].desc+"</small>";
+    }).join("　")+"<br>";
+  }
   const standings=FIDS.map(f=>FACTIONS[f].short+" "+basesOf(f)).join("　");
   showScreen("<h1>大陸戰役</h1>"+
-   "<p>第 "+G.turn+" 旬　金幣 "+G.gold.P+"　糧秣 "+G.grain.P+"　據點："+standings+"</p>"+
-   "<div id='stratLayout'><div id='stratMap'><svg id='stratRoads' viewBox='0 0 100 100' preserveAspectRatio='none'>"+
+   "<p>第 "+G.turn+" 旬（"+["春耕・糧+20%","夏戰・金+10%","秋收・糧+30%","冬休・維護+50%"][(G.turn-1)%4]+"）　"+FACTIONS.P.name+"　金幣 "+G.gold.P+"　糧秣 "+G.grain.P+"　據點："+standings+"</p>"+
+   "<p>地圖縮放 <button onclick='stratZoom=Math.max(1,stratZoom-0.25);renderStrategic()'>－</button>"+
+   "<button onclick='stratZoom=Math.min(2,stratZoom+0.25);renderStrategic()'>＋</button> "+Math.round(stratZoom*100)+"%</p>"+
+   "<div id='stratLayout'><div id='stratMap' style='overflow:auto'><div style='position:relative;width:"+(stratZoom*100)+"%;height:"+(stratZoom*100)+"%;min-height:100%'><svg id='stratRoads' viewBox='0 0 100 100' preserveAspectRatio='none'>"+
    EDGES.map(e=>{const a=baseById(e[0]),b=baseById(e[1]);
      return "<line x1='"+a.x+"' y1='"+a.y+"' x2='"+b.x+"' y2='"+b.y+"' stroke='rgba(200,180,140,.45)' stroke-width='0.7' stroke-dasharray='1.6 1.2'/>";}).join("")+
-   "</svg>"+baseHtml+"</div>"+
+   "</svg>"+baseHtml+"</div></div>"+
    "<div id='stratPanel'>"+panel+
-   "<div id='stratFoot'>"+(G.over?"<b>"+(G.winner==="P"?"勝利！霜鐵同盟統一誓約諸國":"敗北，霜鐵同盟覆滅")+"</b>":
+   "<div id='stratFoot'>"+(G.over?"<b>"+(G.winner==="P"?"勝利！"+FACTIONS.P.name+"統一誓約諸國":"敗北，"+FACTIONS.P.name+"覆滅")+"</b>":
      "<button class='primary' style='width:100%;font-size:16px;padding:12px' onclick='endPlayerTurn()'>結束本旬（各勢力行動）</button>")+"</div>"+
    "<p><button onclick='saveCampaign();alert(\"已存檔\")'>存檔</button>"+
+   [1,2,3].map(n=>"<button onclick='saveSlot("+n+")'>存欄"+n+"</button><button onclick='loadSlot("+n+")'>讀欄"+n+"</button>").join("")+
    "<button onclick='exportSave()'>匯出存檔碼</button>"+
    "<button onclick='importSave()'>匯入存檔碼</button>"+
    "<button onclick='showMenu()'>主選單</button></p>"+
+   (G.lastReport&&G.lastReport.length?"<details><summary>戰報回顧（上旬）</summary>"+
+     G.lastReport.map(m=>"<div>"+m+"</div>").join("")+"</details>":"")+
    "<div style='color:#9fb0d0;font-size:12.5px;max-height:130px;overflow-y:auto'>"+
    G.log.slice(-14).map(m=>"<div>"+m+"</div>").join("")+"</div></div></div>");
   const logEl=document.querySelector("#stratPanel div[style]");
   if(logEl)logEl.scrollTop=logEl.scrollHeight;
+  const sm=document.getElementById("stratMap");
+  if(sm){let drag=null;
+    sm.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,l:sm.scrollLeft,t:sm.scrollTop};};
+    sm.onpointermove=e=>{if(drag){sm.scrollLeft=drag.l-(e.clientX-drag.x);
+      sm.scrollTop=drag.t-(e.clientY-drag.y);}};
+    sm.onpointerup=sm.onpointercancel=()=>drag=null;}
 }
 
 /* 測試介面 */
-window.__A1={get S(){return S},get G(){return G},startGame,aiActivate,reachable,hexDist,hasLOS,calcDamage,alive,newCampaign,aiFactionPrep,aiArmyAct,checkCampaignEnd,armyPower,basesOf,
+window.__A1={get S(){return S},get G(){return G},startGame,aiActivate,reachable,hexDist,hasLOS,calcDamage,alive,newCampaign,aiFactionPrep,aiArmyAct,checkCampaignEnd,armyPower,basesOf,doResearch,proposeDiplomacy,exploreBase,dipState,rollEvent,normalizeG,demandTribute,breakDiplomacy,jointWar,campaignScore,BEASTS,FACTIONS,applyFactionSwap,beastCap,
   setHeadless(v){S.headless=v;}};
 
 </script>
